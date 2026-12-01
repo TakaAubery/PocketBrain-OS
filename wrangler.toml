@@ -1,0 +1,13 @@
+name = "pocketbrain-os"
+pages_build_output_dir = "./pages-dist"
+compatibility_date = "2025-01-01"
+
+# ⚠️ 安全规范：请勿在此文件中填写任何私人 Token 或 Table ID！
+# 部署至 Cloudflare Pages 时，请通过 `npx wrangler pages secret put <KEY>` 注入加密环境变量：
+#   - FEISHU_PERSONAL_BASE_TOKEN
+#   - FEISHU_APP_TOKEN
+#   - TABLE_ID_CORPUS
+#   - TABLE_ID_IDEAS
+#   - TABLE_ID_REFLECTIONS
+#   - DEEPSEEK_API_KEY
+#   - ACCESS_PIN (可选，手机端访问解锁口令)

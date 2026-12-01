@@ -1,0 +1,26 @@
+{
+  "name": "PocketBrain OS · 个人全维知识库",
+  "short_name": "PocketBrain",
+  "description": "AI 驱动的英语翻转闪卡、技术搞钱灵感库与人生随想复盘馆",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090E1A",
+  "theme_color": "#090E1A",
+  "orientation": "portrait",
+  "shortcuts": [
+    {
+      "name": "⚡ 极速记一笔（AI自动分流）",
+      "short_name": "记一笔",
+      "url": "/?capture=1",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

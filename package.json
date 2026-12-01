@@ -1,0 +1,23 @@
+{
+  "name": "pocketbrain-os",
+  "version": "1.0.0",
+  "description": "Zero-cost AI Second Brain OS (English Flip-Cards + Idea Lab + Life Reflections) powered by Feishu Base, DeepSeek, and Cloudflare Pages PWA.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "init-feishu": "node scripts/init-feishu-tables.mjs",
+    "build": "node scripts/build-worker.mjs",
+    "deploy": "node scripts/build-worker.mjs && npx wrangler pages deploy pages-dist --branch=main"
+  },
+  "keywords": [
+    "second-brain",
+    "pwa",
+    "flashcards",
+    "feishu-bitable",
+    "deepseek",
+    "cloudflare-pages",
+    "ielts",
+    "cet6"
+  ],
+  "license": "MIT"
+}
