@@ -736,35 +736,47 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true, card: normalizeCorpus(refreshed.record) });
     }
 
-    // 7. Idea Status / Notes Update (with Stage Transition Audit Trail!) & Delete
+    // 7. Idea Status / Notes Update (with Stage Transition Audit Trail! Single-roundtrip fast path) & Delete
     const ideaUpdateMatch = pathname.match(/^\/api\/ideas\/([a-zA-Z0-9_-]+)\/update$/);
     if (request.method === 'POST' && ideaUpdateMatch) {
       const recId = ideaUpdateMatch[1];
       const body = await request.json();
-      const existingData = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`);
-      const existingIdea = normalizeIdea(existingData.record);
+      let prevStatus = body.prevStatus;
+      let prevHistory = Array.isArray(body.stageHistory) ? body.stageHistory : null;
+
+      if (body.status && (!prevStatus || !prevHistory)) {
+        const existingData = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`);
+        const existingIdea = normalizeIdea(existingData.record);
+        prevStatus = prevStatus || existingIdea.status;
+        prevHistory = prevHistory || existingIdea.stageHistory;
+      }
 
       const now = Date.now();
       const fields = { '最后推进时间': now };
+      let nextHist = prevHistory || [];
       if (body.status) {
         fields['推进状态'] = body.status;
-        if (body.status !== existingIdea.status) {
-          const nextHist = [
-            ...existingIdea.stageHistory,
-            { from: existingIdea.status, to: body.status, at: fmtMmDd(now), ts: now },
+        if (body.status !== prevStatus) {
+          nextHist = [
+            ...nextHist,
+            { from: prevStatus || '🌱 刚冒头', to: body.status, at: fmtMmDd(now), ts: now },
           ];
           fields['状态流转轨迹'] = JSON.stringify(nextHist);
         }
       }
       if (body.notes !== undefined) fields['后续追加笔记'] = String(body.notes);
 
-      await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`, {
+      const putData = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields }),
       });
-      const refreshed = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`);
-      return jsonResp(200, { ok: true, item: normalizeIdea(refreshed.record) });
+      const updated = normalizeIdea(putData.record);
+      if (body.status) updated.status = body.status;
+      if (body.notes !== undefined) updated.notes = String(body.notes);
+      updated.updatedAt = now;
+      updated.stageHistory = nextHist;
+      return jsonResp(200, { ok: true, item: updated });
     }
 
     const ideaDelMatch = pathname.match(/^\/api\/ideas\/([a-zA-Z0-9_-]+)$/);
@@ -773,20 +785,21 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true });
     }
 
-    // 8. Reflection Star Update & Delete
+    // 8. Reflection Star Update (Single-roundtrip fast path) & Delete
     const refUpdateMatch = pathname.match(/^\/api\/reflections\/([a-zA-Z0-9_-]+)\/update$/);
     if (request.method === 'POST' && refUpdateMatch) {
       const recId = refUpdateMatch[1];
       const body = await request.json();
       const fields = {};
       if (body.starred !== undefined) fields['收藏星标'] = Boolean(body.starred);
-      await feishuJson(`${tblUrl(TBL_REFLECTIONS)}/records/${recId}`, {
+      const putData = await feishuJson(`${tblUrl(TBL_REFLECTIONS)}/records/${recId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields }),
       });
-      const refreshed = await feishuJson(`${tblUrl(TBL_REFLECTIONS)}/records/${recId}`);
-      return jsonResp(200, { ok: true, item: normalizeReflection(refreshed.record) });
+      const updated = normalizeReflection(putData.record);
+      if (body.starred !== undefined) updated.starred = Boolean(body.starred);
+      return jsonResp(200, { ok: true, item: updated });
     }
 
     const refDelMatch = pathname.match(/^\/api\/reflections\/([a-zA-Z0-9_-]+)$/);

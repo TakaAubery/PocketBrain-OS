@@ -15,7 +15,7 @@
     /* =========================================================================
        5 Curated Open-Source Design Palettes (0ms Pure CSS Variable Theme Engine)
        1. Flexoki Paper (kepano/flexoki — Warm Ink on Paper, Default)
-       2.Claude Parchment (Editorial Sand & Terracotta)
+       2. Claude Parchment (Editorial Sand & Terracotta)
        3. Flexoki Ink (Warm Carbon Dark)
        4. Basecoat Mono (Linear / shadcn Pure Zinc Monochrome)
        5. Rosé Pine (Soho Low-Contrast Pine Night)
@@ -44,6 +44,7 @@
       --info: #205EA6;
       --info-soft: rgba(32, 94, 166, 0.1);
       --shadow: 0 2px 10px rgba(16, 15, 15, 0.04), 0 1px 2px rgba(16, 15, 15, 0.05);
+      --shadow-lg: 0 12px 34px rgba(16, 15, 15, 0.08), 0 2px 6px rgba(16, 15, 15, 0.04);
       --font-display: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
       --is-dark: 0;
     }
@@ -71,15 +72,16 @@
       --info: #3B6E8C;
       --info-soft: rgba(59, 110, 140, 0.12);
       --shadow: 0 4px 16px rgba(31, 30, 29, 0.05);
+      --shadow-lg: 0 14px 36px rgba(31, 30, 29, 0.09);
       --font-display: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
       --is-dark: 0;
     }
 
     :root[data-theme="flexoki-dark"] {
       --bg: #100F0F;
-      --bg-subtle: #1C1B1A;
+      --bg-subtle: #161514;
       --surface: #1C1B1A;
-      --surface-alt: #282726;
+      --surface-alt: #262524;
       --border: #2D2B28;
       --border-strong: #403E3C;
       --ink: #CECDC3;
@@ -98,15 +100,16 @@
       --info: #4385BE;
       --info-soft: rgba(67, 133, 190, 0.16);
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
       --font-display: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
       --is-dark: 1;
     }
 
     :root[data-theme="basecoat-mono"] {
       --bg: #09090B;
-      --bg-subtle: #121215;
-      --surface: #121215;
-      --surface-alt: #18181B;
+      --bg-subtle: #111114;
+      --surface: #141417;
+      --surface-alt: #1C1C20;
       --border: #27272A;
       --border-strong: #3F3F46;
       --ink: #FAFAFA;
@@ -125,6 +128,7 @@
       --info: #38BDF8;
       --info-soft: rgba(56, 189, 248, 0.14);
       --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 42px rgba(0, 0, 0, 0.58);
       --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
       --is-dark: 1;
     }
@@ -132,10 +136,10 @@
     :root[data-theme="rose-pine"] {
       --bg: #191724;
       --bg-subtle: #1F1D2E;
-      --surface: #1F1D2E;
-      --surface-alt: #26233A;
-      --border: #2E2B44;
-      --border-strong: #403D52;
+      --surface: #232034;
+      --surface-alt: #2A273F;
+      --border: #312E49;
+      --border-strong: #44415A;
       --ink: #E0DEF4;
       --ink-sub: #908CAA;
       --ink-muted: #6E6A86;
@@ -152,6 +156,7 @@
       --info: #31748F;
       --info-soft: rgba(49, 116, 143, 0.22);
       --shadow: 0 8px 24px rgba(10, 9, 16, 0.42);
+      --shadow-lg: 0 18px 44px rgba(10, 9, 16, 0.58);
       --font-display: "Songti SC", "STSong", Georgia, serif;
       --is-dark: 1;
     }
@@ -176,7 +181,7 @@
       font-variant-numeric: tabular-nums;
       overflow: hidden;
       user-select: none;
-      transition: background-color 0.18s ease, color 0.18s ease;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
     .ico {
@@ -191,17 +196,57 @@
     }
     .ico-lg { width: 18px; height: 18px; }
 
-    .app {
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+    }
+
+    /* =========================================================================
+       DUAL-SHELL LAYOUT:
+       - Mobile (< 960px): One-handed compact column + bottom tab bar
+       - Desktop (>= 960px): Persistent Left Sidebar + Widescreen Multi-Pane Studio
+       ========================================================================= */
+    .shell {
+      display: flex;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .desk-sidebar {
+      display: none;
+    }
+
+    .main-frame {
+      flex: 1;
+      min-width: 0;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
-      height: 100dvh;
       max-width: 600px;
       margin: 0 auto;
       padding: calc(var(--safe-top) + 10px) 16px calc(var(--safe-bottom) + 10px);
       gap: 10px;
     }
 
-    /* Header */
+    .desk-header {
+      display: none;
+    }
+
+    /* Mobile Header */
     .topbar {
       display: flex;
       align-items: center;
@@ -239,6 +284,26 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .sync-dot.busy {
+      background: var(--warn);
+      animation: pulseSync 0.9s infinite alternate;
+    }
+    @keyframes pulseSync {
+      from { opacity: 0.35; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.2); }
     }
 
     .top-actions {
@@ -248,6 +313,7 @@
       flex-shrink: 0;
     }
 
+    /* Buttons */
     .btn {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -262,21 +328,27 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
     }
     .btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
     .btn:active { transform: scale(0.97); }
     .btn[disabled] { opacity: 0.35; pointer-events: none; }
-
     .btn-icon-only { width: 34px; padding: 0; }
 
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
       color: var(--primary-fg);
-      padding: 0 12px;
+      padding: 0 13px;
     }
-    .btn-primary:hover { opacity: 0.9; background: var(--primary); }
+    .btn-primary:hover { opacity: 0.91; background: var(--primary); border-color: var(--primary); }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-sub);
+    }
+    .btn-ghost:hover { background: var(--bg-subtle); border-color: var(--border); color: var(--ink); }
 
     /* Sub-nav Filter Strip */
     .subnav {
@@ -305,14 +377,13 @@
       gap: 5px;
       transition: all 0.14s ease;
     }
-
+    .tab-pill:hover { border-color: var(--border-strong); color: var(--ink); }
     .tab-pill.active {
       background: var(--ink);
       color: var(--bg);
       border-color: var(--ink);
       font-weight: 600;
     }
-
     .tab-pill.outline-accent {
       border-color: var(--accent);
       color: var(--accent);
@@ -320,10 +391,7 @@
       font-weight: 600;
     }
 
-    .cnt {
-      font-size: 10.5px;
-      opacity: 0.78;
-    }
+    .cnt { font-size: 10.5px; opacity: 0.78; }
 
     /* Progress Bar Row */
     .progress-row {
@@ -343,12 +411,11 @@
       border-radius: 99px;
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
       background: var(--ink);
       border-radius: 99px;
-      transition: width 0.25s ease;
+      transition: width 0.22s ease;
     }
 
     .text-btn {
@@ -362,7 +429,9 @@
       align-items: center;
       gap: 4px;
       padding: 2px 4px;
+      border-radius: 5px;
     }
+    .text-btn:hover { color: var(--ink); background: var(--bg-subtle); }
 
     /* Main Workspace */
     .workspace {
@@ -373,22 +442,51 @@
       position: relative;
     }
 
-    /* ===== SPACE 1: TACTILE INDEX FLIP CARD ===== */
+    /* ===== SPACE 1: ZERO-LATENCY FLIP CARD + OPTIONAL DIRECTORY ===== */
+    .corpus-layout {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .corpus-main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .corpus-side-drawer {
+      display: none;
+    }
+
     .stage {
       flex: 1;
       min-height: 0;
-      perspective: 1500px;
+      perspective: 1600px;
       position: relative;
       display: flex;
       flex-direction: column;
     }
+
+    @keyframes cardAdvanceNext {
+      from { opacity: 0.42; transform: translateX(16px) scale(0.992); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes cardAdvancePrev {
+      from { opacity: 0.42; transform: translateX(-16px) scale(0.992); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .stage.anim-next { animation: cardAdvanceNext 0.16s cubic-bezier(0.2, 0.9, 0.3, 1); }
+    .stage.anim-prev { animation: cardAdvancePrev 0.16s cubic-bezier(0.2, 0.9, 0.3, 1); }
 
     .card-scene {
       flex: 1;
       width: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .card-scene.is-flipped { transform: rotateY(180deg); }
 
@@ -404,6 +502,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .card-front { padding: 20px; cursor: pointer; pointer-events: auto; }
@@ -424,7 +523,6 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-
     .badges-left {
       display: flex;
       align-items: center;
@@ -442,7 +540,6 @@
       gap: 4px;
       border: 1px solid transparent;
     }
-
     .tag-p0 { background: var(--danger-soft); color: var(--danger); border-color: rgba(175, 48, 41, 0.22); }
     .tag-p1 { background: var(--warn-soft); color: var(--warn); border-color: rgba(173, 131, 1, 0.22); }
     .tag-p2 { background: var(--info-soft); color: var(--info); border-color: rgba(32, 94, 166, 0.22); }
@@ -476,7 +573,7 @@
       color: var(--ink);
       max-width: 92%;
       word-break: break-word;
-      transition: filter 0.22s ease;
+      transition: filter 0.2s ease;
     }
     .intent-text.blurred { filter: blur(8px); opacity: 0.55; }
 
@@ -495,12 +592,16 @@
     }
 
     .flip-hint {
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 11px;
       color: var(--ink-muted);
       border-top: 1px solid var(--border);
       padding-top: 10px;
     }
+
+    .desk-only-inline { display: none; }
 
     .back-header {
       display: flex;
@@ -513,7 +614,7 @@
     }
 
     .raw-text {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.38;
@@ -557,7 +658,7 @@
 
     .sec-content {
       font-size: 13.5px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
@@ -575,7 +676,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 6px;
+      padding: 9px 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -583,13 +684,19 @@
       gap: 2px;
       color: var(--ink);
       box-shadow: var(--shadow);
-      transition: transform 0.1s ease, border-color 0.14s ease;
+      position: relative;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+    .rate-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
     .rate-btn:active { transform: scale(0.96); }
     .rate-btn.forgot { border-bottom: 3px solid var(--danger); }
     .rate-btn.fuzzy { border-bottom: 3px solid var(--warn); }
     .rate-btn.know { border-bottom: 3px solid var(--ok); }
-    .rate-main { font-size: 13.5px; font-weight: 700; }
+    .rate-main { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
     .rate-sub { font-size: 10.5px; color: var(--ink-muted); }
 
     /* ===== FEED CARDS (IDEAS, REFLECTIONS, REVIEWS) ===== */
@@ -603,7 +710,7 @@
       -webkit-overflow-scrolling: touch;
       user-select: text;
     }
-    .feed-list::-webkit-scrollbar { width: 4px; }
+    .feed-list::-webkit-scrollbar { width: 5px; }
     .feed-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
 
     .paper-card {
@@ -633,7 +740,7 @@
     .quote-block {
       font-size: 13.5px;
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.62;
       background: var(--surface-alt);
       padding: 10px 12px;
       border-radius: 8px;
@@ -676,6 +783,7 @@
       font-size: 12px;
       font-weight: 600;
       outline: none;
+      cursor: pointer;
     }
 
     /* ===== SPACE 4: PERIODIC REVIEW DASHBOARD ===== */
@@ -688,7 +796,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 10px 14px;
     }
 
     .kpi-grid {
@@ -701,14 +809,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 11px 10px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
-
     .kpi-label { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
-    .kpi-val { font-size: 20px; font-weight: 800; color: var(--ink); display: flex; align-items: baseline; gap: 5px; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--ink); display: flex; align-items: baseline; gap: 6px; }
     .kpi-delta { font-size: 11px; font-weight: 700; }
     .delta-up { color: var(--ok); }
     .delta-down { color: var(--danger); }
@@ -727,7 +834,7 @@
       padding: 9px 11px;
       border-radius: 8px;
       font-size: 12.5px;
-      line-height: 1.5;
+      line-height: 1.52;
     }
     .shift-before {
       background: var(--bg-subtle);
@@ -740,7 +847,18 @@
       border: 1px solid rgba(102, 128, 11, 0.28);
     }
 
-    /* Bottom 4-Space Primary Navigation */
+    .review-bento-cols {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Mobile Bottom 4-Space Primary Navigation */
     .space-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -766,9 +884,8 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
-
     .space-btn.active {
       background: var(--bg-subtle);
       color: var(--ink);
@@ -791,38 +908,695 @@
       gap: 12px;
     }
 
-    /* Sheets & Modals */
+    /* =========================================================================
+       WIDESCREEN DESKTOP ARCHITECTURAL STUDIO (>= 960px)
+       Inspired by Linear, Readwise Reader & Craft — Minimalist, Atmospheric, Tactile
+       ========================================================================= */
+    @media (min-width: 960px) {
+      .topbar,
+      .space-nav {
+        display: none !important;
+      }
+
+      .desk-only-inline {
+        display: inline-flex;
+      }
+
+      /* Left Persistent Sidebar Rail */
+      .desk-sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 248px;
+        flex-shrink: 0;
+        background: var(--bg-subtle);
+        border-right: 1px solid var(--border);
+        padding: 18px 14px 14px;
+        gap: 14px;
+        z-index: 10;
+      }
+
+      .side-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 2px 4px;
+      }
+      .side-brand .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+      .side-brand-title {
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        color: var(--ink);
+      }
+
+      .side-capture-cta {
+        width: 100%;
+        height: 38px;
+        background: var(--primary);
+        color: var(--primary-fg);
+        border: 1px solid var(--primary);
+        border-radius: 9px;
+        padding: 0 12px;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        transition: opacity 0.14s ease, transform 0.08s ease;
+      }
+      .side-capture-cta:hover { opacity: 0.92; }
+      .side-capture-cta:active { transform: scale(0.985); }
+      .side-capture-cta kbd {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: inherit;
+      }
+
+      .side-cmd-trigger {
+        width: 100%;
+        height: 34px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0 10px;
+        font-size: 12px;
+        color: var(--ink-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: border-color 0.14s ease, color 0.14s ease;
+      }
+      .side-cmd-trigger:hover {
+        border-color: var(--border-strong);
+        color: var(--ink);
+      }
+
+      .side-nav-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .side-group-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--ink-muted);
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 4px 8px 2px;
+      }
+
+      .side-nav-btn {
+        width: 100%;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        padding: 9px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        color: var(--ink-sub);
+        text-align: left;
+        transition: all 0.13s ease;
+      }
+      .side-nav-btn:hover {
+        background: var(--surface-alt);
+        color: var(--ink);
+      }
+      .side-nav-btn.active {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--ink);
+        box-shadow: var(--shadow);
+      }
+      .side-nav-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+      }
+      .side-nav-name {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .side-nav-desc {
+        font-size: 10.5px;
+        color: var(--ink-muted);
+        margin-top: 1px;
+      }
+      .side-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 99px;
+        background: var(--bg-subtle);
+        color: var(--ink-sub);
+        border: 1px solid var(--border);
+      }
+      .side-nav-btn.active .side-badge {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+
+      .side-spacer { flex: 1; }
+
+      .side-footer {
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .side-palette-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
+      }
+      .side-swatches {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .side-swatch-btn {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border-strong);
+        cursor: pointer;
+        padding: 0;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .side-swatch-btn:hover { transform: scale(1.16); }
+      .side-swatch-btn.active {
+        box-shadow: 0 0 0 2px var(--bg-subtle), 0 0 0 3.5px var(--ink);
+      }
+
+      .side-tools-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .side-tool-btn {
+        height: 30px;
+        font-size: 11.5px;
+        border-radius: 7px;
+      }
+
+      /* Main Studio Frame */
+      .main-frame {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        background: var(--bg);
+      }
+
+      /* Desktop Top Studio Bar */
+      .desk-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 60px;
+        padding: 0 28px;
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+        background: var(--bg);
+      }
+      .desk-header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+      }
+      .desk-space-title {
+        font-family: var(--font-display);
+        font-size: 19px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .desk-divider {
+        width: 1px;
+        height: 18px;
+        background: var(--border-strong);
+        flex-shrink: 0;
+      }
+      .desk-header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      /* Hide mobile standalone subnav/progress rows when moved or styled cleanly */
+      #subNavBar {
+        padding: 12px 28px 0;
+      }
+      #corpusProgressRow {
+        padding: 10px 28px 0;
+      }
+
+      .workspace {
+        padding: 16px 28px 24px;
+      }
+
+      /* ===== DESKTOP SPACE 1: STUDIO STAGE + RIGHT CORPUS DIRECTORY ===== */
+      .corpus-layout {
+        flex-direction: row;
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .corpus-main {
+        flex: 1;
+        min-width: 0;
+        max-width: 820px;
+        margin: 0 auto;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stage {
+        max-height: 540px;
+      }
+
+      .card-face {
+        border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+      }
+      .card-front { padding: 28px 36px; }
+      .card-back { padding: 22px 28px; }
+
+      .intent-text {
+        font-size: 30px;
+        max-width: 82%;
+      }
+
+      .back-sections-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .back-sections-grid .sec-span-full {
+        grid-column: 1 / -1;
+      }
+
+      .dock {
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .rate-btn {
+        padding: 12px 14px;
+        border-radius: 12px;
+      }
+      .rate-main { font-size: 14.5px; }
+
+      .stage-nav-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--ink-muted);
+      }
+
+      /* Right Corpus Directory Drawer */
+      .corpus-side-drawer.open {
+        display: flex;
+        flex-direction: column;
+        width: 332px;
+        flex-shrink: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .drawer-head {
+        padding: 13px 14px 10px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .mastery-bar {
+        display: flex;
+        height: 6px;
+        border-radius: 99px;
+        overflow: hidden;
+        background: var(--bg-subtle);
+        gap: 2px;
+      }
+      .m-seg-done { background: var(--ok); }
+      .m-seg-learn { background: var(--info); }
+      .m-seg-new { background: var(--border-strong); }
+
+      .drawer-search {
+        width: 100%;
+        height: 32px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 0 10px;
+        font-size: 12px;
+        color: var(--ink);
+        outline: none;
+      }
+      .drawer-search:focus { border-color: var(--ink); }
+
+      .drawer-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .drawer-list::-webkit-scrollbar { width: 4px; }
+      .drawer-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+      .deck-row {
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        transition: background 0.12s ease;
+      }
+      .deck-row:hover { background: var(--surface-alt); }
+      .deck-row.active {
+        background: var(--bg-subtle);
+        border-color: var(--border-strong);
+      }
+      .deck-row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .deck-row-raw {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .deck-row-sub {
+        font-size: 11px;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* ===== DESKTOP SPACE 2: INTERACTIVE KANBAN BOARD + INSPECTOR ===== */
+      .ideas-studio {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        gap: 18px;
+      }
+
+      .kanban-board {
+        flex: 1;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(205px, 1fr));
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .kanban-col {
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .kanban-col.drag-over {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .kanban-col-head {
+        padding: 11px 12px 9px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+
+      .kanban-cards {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .k-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 12px;
+        cursor: grab;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      }
+      .k-card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+      .k-card.selected {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 1px var(--ink), var(--shadow);
+      }
+      .k-card:active { cursor: grabbing; }
+
+      .idea-inspector {
+        width: 380px;
+        flex-shrink: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        user-select: text;
+      }
+
+      .ideas-grid-feed {
+        flex: 1;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: 14px;
+        align-content: start;
+        padding-bottom: 16px;
+      }
+
+      /* ===== DESKTOP SPACE 3: TWO-COLUMN EDITORIAL READER ===== */
+      .reflections-studio {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+      }
+
+      .ref-index-pane {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .ref-reader-pane {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow-y: auto;
+        padding: 32px 44px;
+        user-select: text;
+      }
+      .ref-reader-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .ref-editorial-title {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--ink);
+      }
+      .ref-dual-insights {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 14px;
+      }
+
+      /* ===== DESKTOP SPACE 4: EXECUTIVE BENTO DASHBOARD ===== */
+      .reviews-container {
+        max-width: 1180px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .kpi-val { font-size: 26px; }
+      .review-bento-cols {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 16px;
+        align-items: start;
+      }
+    }
+
+    /* =========================================================================
+       MODALS, COMMAND PALETTE (⌘K), & TOAST
+       ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 15, 15, 0.55);
+      background: rgba(16, 15, 15, 0.52);
       backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 80;
+      z-index: 90;
     }
     .modal-backdrop.open { display: flex; }
 
     .sheet {
       width: 100%;
-      max-width: 600px;
+      max-width: 580px;
       max-height: 90dvh;
       overflow-y: auto;
       background: var(--surface);
-      color: var(--ink);
-      border-top: 1px solid var(--border-strong);
+      border-top: 1px solid var(--border);
       border-radius: 20px 20px 0 0;
-      padding: 18px 18px calc(var(--safe-bottom) + 18px);
+      padding: 20px 18px calc(var(--safe-bottom) + 20px);
       display: flex;
       flex-direction: column;
-      gap: 13px;
-      animation: slideUp 0.18s ease-out;
+      gap: 14px;
+      box-shadow: var(--shadow-lg);
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
+    @media (min-width: 700px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+      .sheet {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px 24px;
+      }
+    }
+
+    /* Command Palette Modal (Top-aligned Spotlight) */
+    .cmd-backdrop {
+      align-items: flex-start;
+      padding-top: 11vh;
+    }
+    .cmd-box {
+      width: 94%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    .cmd-results {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cmd-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .cmd-item:hover,
+    .cmd-item.selected {
+      background: var(--bg-subtle);
+    }
+    .cmd-foot {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
     }
 
     .sheet-head {
@@ -878,7 +1652,7 @@
       border-radius: 9px;
       color: var(--ink);
       padding: 10px 12px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-family: inherit;
       outline: none;
     }
@@ -901,6 +1675,7 @@
       font-size: 11px;
       cursor: pointer;
     }
+    .chip:hover { border-color: var(--border-strong); color: var(--ink); }
 
     /* Theme Swatch Grid */
     .theme-grid {
@@ -967,7 +1742,7 @@
     /* Toast */
     .toast {
       position: fixed;
-      top: calc(var(--safe-top) + 54px);
+      top: calc(var(--safe-top) + 22px);
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: var(--ink);
@@ -990,78 +1765,222 @@
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- Topbar -->
-    <header class="topbar">
-      <div class="brand">
-        <img src="/icon-light.svg" alt="PocketBrain" class="brand-logo" id="brandLogoImg" />
+  <div class="shell">
+    <!-- ==================== DESKTOP LEFT PERSISTENT SIDEBAR (>= 960px) ==================== -->
+    <aside class="desk-sidebar">
+      <div class="side-brand">
+        <img src="/icon-light.svg" alt="PocketBrain" class="brand-logo" id="deskBrandLogoImg" />
         <div style="min-width:0;">
-          <div class="brand-title">PocketBrain</div>
-          <div class="brand-sub" id="syncSubtitle">同步中...</div>
+          <div class="side-brand-title">PocketBrain OS</div>
+          <div class="brand-sub">
+            <span class="sync-dot" id="deskSyncDot"></span>
+            <span id="deskSyncText">云端就绪</span>
+          </div>
         </div>
       </div>
-      <div class="top-actions">
-        <button class="btn btn-icon-only" id="undoBtn" disabled title="撤回上一张打卡 (Z)">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
-        </button>
-        <button class="btn btn-icon-only" id="openThemeBtn" title="切换视觉主题">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-        </button>
-        <button class="btn btn-icon-only" id="refreshBtn" title="同步数据">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-        </button>
-        <button class="btn" id="openBatchBtn" title="批量导入语料">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>批量</span>
-        </button>
-        <button class="btn btn-primary" id="openCaptureBtn">
+
+      <button class="side-capture-cta" id="deskCaptureBtn">
+        <span style="display:inline-flex;align-items:center;gap:6px;">
           <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>记一笔</span>
+          <span>记一笔 · 智能分流</span>
+        </span>
+        <kbd>N</kbd>
+      </button>
+
+      <button class="side-cmd-trigger" id="deskCmdBtn">
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>全局搜索 / 指令...</span>
+        </span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <div class="side-nav-group" id="deskSpaceNav">
+        <div class="side-group-label">知识生命周期空间</div>
+        <button class="side-nav-btn active" data-space="corpus">
+          <div class="side-nav-left">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <div>
+              <div class="side-nav-name">语料闪卡</div>
+              <div class="side-nav-desc">六级 · 雅思记忆引擎</div>
+            </div>
+          </div>
+          <span class="side-badge" id="deskCntCorpus">0</span>
+        </button>
+
+        <button class="side-nav-btn" data-space="ideas">
+          <div class="side-nav-left">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+            <div>
+              <div class="side-nav-name">灵感实验室</div>
+              <div class="side-nav-desc">看板拖拽与立项孵化</div>
+            </div>
+          </div>
+          <span class="side-badge" id="deskCntIdeas">0</span>
+        </button>
+
+        <button class="side-nav-btn" data-space="reflections">
+          <div class="side-nav-left">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+            <div>
+              <div class="side-nav-name">随想复盘馆</div>
+              <div class="side-nav-desc">认知镜像与人生信条</div>
+            </div>
+          </div>
+          <span class="side-badge" id="deskCntReflections">0</span>
+        </button>
+
+        <button class="side-nav-btn" data-space="reviews">
+          <div class="side-nav-left">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <div>
+              <div class="side-nav-name">周期进化复盘</div>
+              <div class="side-nav-desc">月 / 季 / 年对比审计</div>
+            </div>
+          </div>
+          <span class="side-badge" id="deskCntReviews">0</span>
         </button>
       </div>
-    </header>
 
-    <!-- Sub-Navigation Bar -->
-    <nav class="subnav" id="subNavBar"></nav>
+      <div class="side-spacer"></div>
 
-    <!-- Corpus Progress Bar -->
-    <div class="progress-row" id="corpusProgressRow">
-      <span id="progressText">准备就绪</span>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      <!-- Sidebar Instant Theme & Studio Controls -->
+      <div class="side-footer">
+        <div class="side-palette-row">
+          <span style="font-size:11px;font-weight:600;color:var(--ink-muted);">纸墨主题</span>
+          <div class="side-swatches" id="deskInlineSwatches"></div>
+        </div>
+        <div class="side-tools-grid">
+          <button class="btn side-tool-btn" id="deskBatchBtn">批量导入</button>
+          <button class="btn side-tool-btn" id="deskAccentBtn">美音 US</button>
+          <button class="btn side-tool-btn" id="deskRefreshBtn">立即同步</button>
+          <button class="btn side-tool-btn" id="deskHelpBtn">快捷键 ?</button>
+        </div>
       </div>
-      <button class="text-btn" id="accentBtn">
-        <svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <span id="accentLabel">美音 US</span>
-      </button>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE FRAME ==================== -->
+    <div class="main-frame">
+      <!-- Mobile Header (< 960px) -->
+      <header class="topbar">
+        <div class="brand">
+          <img src="/icon-light.svg" alt="PocketBrain" class="brand-logo" id="brandLogoImg" />
+          <div style="min-width:0;">
+            <div class="brand-title">PocketBrain</div>
+            <div class="brand-sub">
+              <span class="sync-dot" id="mobSyncDot"></span>
+              <span id="syncSubtitle">同步中...</span>
+            </div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-icon-only" id="undoBtn" disabled title="撤回打卡 (Z)">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+          </button>
+          <button class="btn btn-icon-only" id="openThemeBtn" title="切换视觉主题">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <button class="btn btn-icon-only" id="refreshBtn" title="同步数据">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </button>
+          <button class="btn" id="openBatchBtn" title="批量导入语料">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>批量</span>
+          </button>
+          <button class="btn btn-primary" id="openCaptureBtn">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>记一笔</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Desktop Top Studio Header (>= 960px) -->
+      <header class="desk-header">
+        <div class="desk-header-left">
+          <div class="desk-space-title" id="deskHeaderTitle">语料闪卡工作台</div>
+          <div class="desk-divider"></div>
+          <div id="deskContextSubtitle" style="font-size:12.5px;color:var(--ink-muted);"></div>
+        </div>
+        <div class="desk-header-right" id="deskHeaderActions"></div>
+      </header>
+
+      <!-- Sub-Navigation Bar -->
+      <nav class="subnav" id="subNavBar"></nav>
+
+      <!-- Corpus Progress Bar -->
+      <div class="progress-row" id="corpusProgressRow">
+        <span id="progressText">准备就绪</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <button class="text-btn" id="accentBtn">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span id="accentLabel">美音 US</span>
+        </button>
+      </div>
+
+      <!-- Main Dynamic Workspace -->
+      <main class="workspace" id="workspaceArea"></main>
+
+      <!-- Mobile Bottom 4-Space Navigation (< 960px) -->
+      <nav class="space-nav" id="spaceNav">
+        <button class="space-btn active" data-space="corpus">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>语料</span>
+          <span class="cnt" id="navCntCorpus">0</span>
+        </button>
+        <button class="space-btn" data-space="ideas">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          <span>灵感</span>
+          <span class="cnt" id="navCntIdeas">0</span>
+        </button>
+        <button class="space-btn" data-space="reflections">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+          <span>随想</span>
+          <span class="cnt" id="navCntReflections">0</span>
+        </button>
+        <button class="space-btn" data-space="reviews">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>复盘</span>
+          <span class="cnt" id="navCntReviews">0</span>
+        </button>
+      </nav>
     </div>
+  </div>
 
-    <!-- Main Dynamic Workspace -->
-    <main class="workspace" id="workspaceArea"></main>
+  <!-- Global Command & Cross-Space Search Palette (⌘K) -->
+  <div class="modal-backdrop cmd-backdrop" id="cmdModal">
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <svg class="ico ico-lg" style="color:var(--ink-muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="cmd-input" id="cmdInput" placeholder="搜索 160+ 英语语料、灵感点子、随想，或输入指令..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-foot">
+        <span>↑↓ 选择 · Enter 直达</span>
+        <span>PocketBrain Spotlight</span>
+      </div>
+    </div>
+  </div>
 
-    <!-- Bottom 4-Space Navigation -->
-    <nav class="space-nav" id="spaceNav">
-      <button class="space-btn active" data-space="corpus">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        <span>语料</span>
-        <span class="cnt" id="navCntCorpus">0</span>
-      </button>
-      <button class="space-btn" data-space="ideas">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-        <span>灵感</span>
-        <span class="cnt" id="navCntIdeas">0</span>
-      </button>
-      <button class="space-btn" data-space="reflections">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
-        <span>随想</span>
-        <span class="cnt" id="navCntReflections">0</span>
-      </button>
-      <button class="space-btn" data-space="reviews">
-        <svg class="ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-        <span>复盘</span>
-        <span class="cnt" id="navCntReviews">0</span>
-      </button>
-    </nav>
+  <!-- Keyboard Shortcuts Cheat Sheet Modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="sheet" style="max-width:460px;">
+      <div class="sheet-head">
+        <div class="sheet-title">电脑端效率快捷键指南</div>
+        <button class="btn btn-icon-only" id="closeHelpBtn">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span>全局搜索 / 指令面板</span><span><kbd>⌘K</kbd> 或 <kbd>Ctrl+K</kbd></span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span>随时新建一笔闪念</span><span><kbd>N</kbd></span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span>语料卡片正反面翻转</span><span><kbd>Space</kbd> / <kbd>Enter</kbd></span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span>零延迟打卡：忘了 / 模糊 / 秒懂</span><span><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span>自由前后翻阅卡片 / 切换随想</span><span><kbd>←</kbd> <kbd>→</kbd> / <kbd>↑</kbd> <kbd>↓</kbd></span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span>朗读当前语料或播放原声</span><span><kbd>R</kbd></span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;"><span>连续撤回上一张打卡（最高20步）</span><span><kbd>Z</kbd></span></div>
+      </div>
+    </div>
   </div>
 
   <!-- Theme Switcher Sheet -->
@@ -1169,7 +2088,7 @@
     </div>
   </div>
 
-  <!-- Idea Note Modal -->
+  <!-- Idea Note Modal (Mobile & Quick Fallback) -->
   <div class="modal-backdrop" id="noteModal">
     <div class="sheet">
       <div class="sheet-head">
@@ -1196,13 +2115,14 @@
 
   <script>
     const THEMES = [
-      { id: 'flexoki-light', name: 'Flexoki 纸墨', sub: '暖白书卷 · 默认推荐', colors: ['#FFFCF0', '#100F0F', '#AF3029'], dark: false, meta: '#FFFCF0' },
-      { id: 'claude-sand', name: '羊皮纸暖砂', sub: '人文手账 · 陶土点缀', colors: ['#F5F2EB', '#1F1E1D', '#C96442'], dark: false, meta: '#F5F2EB' },
-      { id: 'flexoki-dark', name: 'Flexoki 墨黑', sub: '温润炭黑 · 暗金墨眼', colors: ['#100F0F', '#CECDC3', '#D0A215'], dark: true, meta: '#100F0F' },
-      { id: 'basecoat-mono', name: '极简几何碳黑', sub: 'Linear / shadcn 纯粹黑白', colors: ['#09090B', '#FAFAFA', '#27272A'], dark: true, meta: '#09090B' },
-      { id: 'rose-pine', name: 'Rosé Pine 松烟', sub: '低饱和度深夜护眼', colors: ['#191724', '#EBBCBA', '#9CCFD8'], dark: true, meta: '#191724' },
+      { id: 'flexoki-light', name: 'Flexoki 纸墨', sub: '暖白书卷 · 默认推荐', colors: ['#FFFCF0', '#100F0F', '#AF3029'], swatch: '#FFFCF0', dark: false, meta: '#FFFCF0' },
+      { id: 'claude-sand', name: '羊皮纸暖砂', sub: '人文手账 · 陶土点缀', colors: ['#F5F2EB', '#1F1E1D', '#C96442'], swatch: '#E8DFD1', dark: false, meta: '#F5F2EB' },
+      { id: 'flexoki-dark', name: 'Flexoki 墨黑', sub: '温润炭黑 · 暗金墨眼', colors: ['#100F0F', '#CECDC3', '#D0A215'], swatch: '#282726', dark: true, meta: '#100F0F' },
+      { id: 'basecoat-mono', name: '极简几何碳黑', sub: 'Linear / shadcn 纯粹黑白', colors: ['#09090B', '#FAFAFA', '#27272A'], swatch: '#09090B', dark: true, meta: '#09090B' },
+      { id: 'rose-pine', name: 'Rosé Pine 松烟', sub: '低饱和度深夜护眼', colors: ['#191724', '#EBBCBA', '#9CCFD8'], swatch: '#2A273F', dark: true, meta: '#191724' },
     ];
 
+    const LEVELS = ['Lv0-新入库', 'Lv1-隔天', 'Lv2-4天', 'Lv3-7天', 'Lv4-15天', 'Lv5-已内化'];
     const LEVEL_NEXT_HINT = {
       'Lv0-新入库': '隔天 (Lv1)',
       'Lv1-隔天': '4天后 (Lv2)',
@@ -1214,6 +2134,7 @@
 
     const PRIORITY_RANK = { 'P0-核心必背': 0, 'P1-高频话题': 1, 'P2-听读识义': 2, 'P2-亮点加分': 2, 'P3-生活储蓄': 3 };
     const IDEA_STATUSES = ['🌱 刚冒头', '🔍 验证中', '🚀 实操推进', '💰 已落地', '🧊 冷冻库'];
+    const KANBAN_MAIN_COLS = ['🌱 刚冒头', '🔍 验证中', '🚀 实操推进', '💰 已落地'];
 
     const CAP_CONFIG = {
       auto: {
@@ -1242,34 +2163,51 @@
       },
     };
 
-    // State
+    // ================= STATE =================
     let currentTheme = localStorage.getItem('pb_theme') || 'flexoki-light';
-    let activeSpace = 'corpus'; // corpus | ideas | reflections | reviews
+    let activeSpace = 'corpus';
     let corpusCards = [];
     let ideaItems = [];
     let reflectionItems = [];
     let reviewItems = [];
 
+    // Corpus Studio State
     let corpusMode = 'sprint';
     let cramAllInSprint = false;
     let currentIndex = 0;
     let isFlipped = false;
     let blindHintRevealed = false;
     let sessionReviewed = 0;
-    let lastUndoState = null;
+    let undoStack = []; // Multi-step 0ms optimistic undo stack!
+    let lastCardAnim = ''; // 'next' | 'prev' | ''
+    let corpusDrawerOpen = localStorage.getItem('pb_drawer') !== '0';
+    let corpusSearchQuery = '';
 
+    // Desktop Interactive States
     let ideaFilter = 'all';
+    let ideaViewMode = localStorage.getItem('pb_idea_view') || 'kanban'; // 'kanban' | 'list'
+    let showFrozenCol = false;
+    let selectedIdeaId = '';
+
     let reflectionFilter = 'all';
+    let reflectionSearchQuery = '';
+    let selectedReflectionId = '';
     let randomSpotlightId = null;
 
-    let reviewPeriodType = 'monthly'; // monthly | quarterly | yearly
+    let reviewPeriodType = 'monthly';
     let selectedReviewId = '';
 
+    // Background Sync Queue State (for 0ms Optimistic UI)
+    let pendingSyncCount = 0;
+    let syncChain = Promise.resolve();
+
+    // Audio & Auth
     let slowAudio = false;
     let ttsLang = localStorage.getItem('corpus_tts_lang') || 'en-US';
     let activeAudioEl = null;
     let accessPin = localStorage.getItem('corpus_access_pin') || '';
 
+    // Capture State
     let captureMode = 'auto';
     let mediaRecorder = null;
     let recChunks = [];
@@ -1277,18 +2215,38 @@
     let pendingAudioName = '';
     let editingIdeaId = null;
 
-    // Apply Theme Immediately
+    const isDesktopViewport = () => window.matchMedia('(min-width: 960px)').matches;
+
+    // ================= THEME ENGINE (0ms) =================
+    function renderSidebarSwatches() {
+      const box = document.getElementById('deskInlineSwatches');
+      if (!box) return;
+      box.innerHTML = THEMES.map(
+        (t) => `<button type="button" class="side-swatch-btn ${t.id === currentTheme ? 'active' : ''}" data-fast-theme="${t.id}" title="${t.name}（${t.sub}）" style="background:${t.swatch}"></button>`
+      ).join('');
+      box.querySelectorAll('[data-fast-theme]').forEach((b) => {
+        b.onclick = () => {
+          applyTheme(b.dataset.fastTheme);
+          showToast(`主题：${THEMES.find((x) => x.id === b.dataset.fastTheme)?.name}`);
+        };
+      });
+    }
+
     function applyTheme(themeId) {
       const found = THEMES.find((t) => t.id === themeId) || THEMES[0];
       currentTheme = found.id;
       document.documentElement.setAttribute('data-theme', found.id);
       localStorage.setItem('pb_theme', found.id);
       document.getElementById('metaThemeColor').setAttribute('content', found.meta);
-      document.getElementById('brandLogoImg').src = found.dark ? '/icon.svg' : '/icon-light.svg';
+      const logoSrc = found.dark ? '/icon.svg' : '/icon-light.svg';
+      document.getElementById('brandLogoImg').src = logoSrc;
+      const deskLogo = document.getElementById('deskBrandLogoImg');
+      if (deskLogo) deskLogo.src = logoSrc;
+      renderSidebarSwatches();
     }
     applyTheme(currentTheme);
 
-    document.getElementById('openThemeBtn').onclick = () => {
+    function openThemeModal() {
       const grid = document.getElementById('themeGrid');
       grid.innerHTML = THEMES.map(
         (t) => `
@@ -1310,9 +2268,44 @@
         };
       });
       document.getElementById('themeModal').classList.add('open');
-    };
+    }
+    document.getElementById('openThemeBtn').onclick = openThemeModal;
     document.getElementById('closeThemeBtn').onclick = () => document.getElementById('themeModal').classList.remove('open');
 
+    // ================= BACKGROUND SYNC QUEUE (ZERO UI BLOCKING) =================
+    function updateSyncIndicators() {
+      const mobDot = document.getElementById('mobSyncDot');
+      const deskDot = document.getElementById('deskSyncDot');
+      const deskText = document.getElementById('deskSyncText');
+      const busy = pendingSyncCount > 0;
+      if (mobDot) mobDot.classList.toggle('busy', busy);
+      if (deskDot) deskDot.classList.toggle('busy', busy);
+      if (deskText) {
+        deskText.textContent = busy ? `云端静默保存 (${pendingSyncCount})...` : '云端实时同步';
+      }
+      if (!busy) {
+        document.getElementById('syncSubtitle').textContent =
+          `语料 ${corpusCards.length} · 灵感 ${ideaItems.length} · 随想 ${reflectionItems.length} · 复盘 ${reviewItems.length}`;
+      }
+    }
+
+    function enqueueBgSync(taskFn, onRollback) {
+      pendingSyncCount += 1;
+      updateSyncIndicators();
+      syncChain = syncChain
+        .then(() => taskFn())
+        .catch((err) => {
+          console.error('[BgSync Failed]', err);
+          if (onRollback) onRollback(err);
+          showToast(`后台同步异常，已回滚: ${err.message}`);
+        })
+        .finally(() => {
+          pendingSyncCount = Math.max(0, pendingSyncCount - 1);
+          updateSyncIndicators();
+        });
+    }
+
+    // ================= HELPERS & API =================
     const toastEl = document.getElementById('toast');
     const pinModal = document.getElementById('pinModal');
 
@@ -1320,7 +2313,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
     }
 
     function escapeHtml(str) {
@@ -1332,7 +2325,6 @@
     }
 
     function cleanLabel(str) {
-      // Strip leading decorative emoji when displaying clean badges if desired, or keep semantic clarity
       return String(str || '').replace(/^[^\w\u4e00-\u9fa5+#-]+/u, '').trim() || String(str || '');
     }
 
@@ -1411,9 +2403,12 @@
       }
     }
 
-    // ================= DATA SYNC =================
+    // ================= DATA BOOTSTRAP =================
     async function loadBootstrap(silent = false) {
-      if (!silent) document.getElementById('syncSubtitle').textContent = '正在同步云端数据...';
+      if (!silent) {
+        document.getElementById('syncSubtitle').textContent = '正在同步云端数据...';
+        document.getElementById('deskSyncText').textContent = '正在拉取最新数据...';
+      }
       try {
         const res = await apiJson('/api/bootstrap');
         if (!res.ok) throw new Error(res.message || '同步失败');
@@ -1421,10 +2416,14 @@
         ideaItems = (res.ideas || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         reflectionItems = (res.reflections || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         reviewItems = (res.reviews || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (!selectedIdeaId && ideaItems[0]) selectedIdeaId = ideaItems[0].id;
+        if (!selectedReflectionId && reflectionItems[0]) selectedReflectionId = reflectionItems[0].id;
+        updateSyncIndicators();
         renderAll();
-        if (!silent) showToast('全维知识库同步完成');
+        if (!silent) showToast('全维知识库已同步');
       } catch (err) {
         document.getElementById('syncSubtitle').textContent = '等待验证或点击同步';
+        document.getElementById('deskSyncText').textContent = '等待口令验证';
         showToast(err.message);
       }
     }
@@ -1492,28 +2491,114 @@
     // ================= MASTER RENDER =================
     function renderAll() {
       const dueCorpus = corpusCards.filter((c) => !c.priority.startsWith('P3') && c.status.includes('今日待刷')).length;
-      document.getElementById('navCntCorpus').textContent = dueCorpus || corpusCards.length;
+      const corpusBadge = dueCorpus || corpusCards.length;
+
+      // Update both Mobile & Desktop counters
+      document.getElementById('navCntCorpus').textContent = corpusBadge;
       document.getElementById('navCntIdeas').textContent = ideaItems.length;
       document.getElementById('navCntReflections').textContent = reflectionItems.length;
       document.getElementById('navCntReviews').textContent = reviewItems.length;
 
-      document.getElementById('syncSubtitle').textContent =
-        `语料 ${corpusCards.length} · 灵感 ${ideaItems.length} · 随想 ${reflectionItems.length} · 复盘 ${reviewItems.length}`;
+      document.getElementById('deskCntCorpus').textContent = corpusBadge;
+      document.getElementById('deskCntIdeas').textContent = ideaItems.length;
+      document.getElementById('deskCntReflections').textContent = reflectionItems.length;
+      document.getElementById('deskCntReviews').textContent = reviewItems.length;
 
-      document.querySelectorAll('.space-btn').forEach((b) => {
+      updateSyncIndicators();
+
+      document.querySelectorAll('.space-btn, .side-nav-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.space === activeSpace);
       });
 
       const isCorpus = activeSpace === 'corpus';
       document.getElementById('corpusProgressRow').style.display = isCorpus ? 'flex' : 'none';
       document.getElementById('undoBtn').style.display = isCorpus ? 'inline-flex' : 'none';
+      document.getElementById('undoBtn').disabled = undoStack.length === 0;
       document.getElementById('openBatchBtn').style.display = isCorpus ? 'inline-flex' : 'none';
 
+      renderDesktopHeader();
       renderSubNav();
+
       if (activeSpace === 'corpus') renderCorpusWorkspace();
       else if (activeSpace === 'ideas') renderIdeasWorkspace();
       else if (activeSpace === 'reflections') renderReflectionsWorkspace();
       else renderReviewsWorkspace();
+    }
+
+    function renderDesktopHeader() {
+      const titleEl = document.getElementById('deskHeaderTitle');
+      const subEl = document.getElementById('deskContextSubtitle');
+      const actEl = document.getElementById('deskHeaderActions');
+      if (!titleEl || !actEl) return;
+
+      if (activeSpace === 'corpus') {
+        const mastered = corpusCards.filter((c) => ['Lv4-15天', 'Lv5-已内化'].includes(c.level)).length;
+        titleEl.textContent = '语料闪卡工作台';
+        subEl.textContent = `总库 ${corpusCards.length} 条 · 已深度内化 ${mastered} 条 · 支持键盘 1 / 2 / 3 极速零延迟连刷`;
+        actEl.innerHTML = `
+          <button class="btn" id="deskUndoBtn" ${undoStack.length === 0 ? 'disabled' : ''} title="连续撤回打卡 (Z)">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+            <span>撤回 ${undoStack.length ? `(${undoStack.length})` : ''}</span>
+            <kbd>Z</kbd>
+          </button>
+          <button class="btn ${corpusDrawerOpen ? 'btn-primary' : ''}" id="deskToggleDrawerBtn">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+            <span>${corpusDrawerOpen ? '收起语料目录' : '展开语料目录'}</span>
+          </button>
+        `;
+        document.getElementById('deskUndoBtn').onclick = triggerOptimisticUndo;
+        document.getElementById('deskToggleDrawerBtn').onclick = () => {
+          corpusDrawerOpen = !corpusDrawerOpen;
+          localStorage.setItem('pb_drawer', corpusDrawerOpen ? '1' : '0');
+          renderAll();
+        };
+      } else if (activeSpace === 'ideas') {
+        titleEl.textContent = '灵感与商业孵化实验室';
+        subEl.textContent = '在看板中直接拖拽卡片即可推进立项状态，自动留痕至月度复盘漏斗';
+        actEl.innerHTML = `
+          <button class="btn ${showFrozenCol ? 'btn-primary' : ''}" id="deskToggleFrozenBtn" style="${ideaViewMode === 'kanban' ? '' : 'display:none;'}">
+            <span>${showFrozenCol ? '隐藏冷冻库' : '显示冷冻库'}</span>
+          </button>
+          <div style="display:inline-flex;background:var(--bg-subtle);padding:3px;border-radius:8px;border:1px solid var(--border);">
+            <button class="btn ${ideaViewMode === 'kanban' ? 'btn-primary' : 'btn-ghost'}" style="height:28px;border:none;" data-iview="kanban">四栏看板</button>
+            <button class="btn ${ideaViewMode === 'list' ? 'btn-primary' : 'btn-ghost'}" style="height:28px;border:none;" data-iview="list">双列卡片</button>
+          </div>
+        `;
+        const fzBtn = document.getElementById('deskToggleFrozenBtn');
+        if (fzBtn) fzBtn.onclick = () => { showFrozenCol = !showFrozenCol; renderAll(); };
+        actEl.querySelectorAll('[data-iview]').forEach((b) => {
+          b.onclick = () => {
+            ideaViewMode = b.dataset.iview;
+            localStorage.setItem('pb_idea_view', ideaViewMode);
+            renderAll();
+          };
+        });
+      } else if (activeSpace === 'reflections') {
+        const starCnt = reflectionItems.filter((r) => r.starred).length;
+        titleEl.textContent = '随想与人生复盘馆';
+        subEl.textContent = `共沉淀 ${reflectionItems.length} 篇思考 · ${starCnt} 条核心人生信条 · 支持 ↑↓ 键切换阅读`;
+        actEl.innerHTML = `
+          <button class="btn" id="deskRandomRefBtn">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <span>随机漫步重温</span>
+          </button>
+        `;
+        document.getElementById('deskRandomRefBtn').onclick = triggerRandomReflection;
+      } else {
+        titleEl.textContent = '多维周期进化复盘';
+        subEl.textContent = '双窗口基线校准 · 思想成长 Before ➔ After · 心理韧性 · 搞钱执行漏斗';
+        actEl.innerHTML = `<button class="btn" id="deskOpenThemeBtn">切换主题配色</button>`;
+        document.getElementById('deskOpenThemeBtn').onclick = openThemeModal;
+      }
+    }
+
+    function triggerRandomReflection() {
+      if (!reflectionItems.length) return showToast('暂无随想记录');
+      const pick = reflectionItems[Math.floor(Math.random() * reflectionItems.length)];
+      randomSpotlightId = pick.id;
+      selectedReflectionId = pick.id;
+      renderAll();
+      showToast('已随机抽取一条过往感悟');
     }
 
     function renderSubNav() {
@@ -1528,6 +2613,7 @@
           { id: 'listen', label: '盲听精听', cnt: getCorpusDeck('listen').length },
           { id: 'error', label: '高频错题', cnt: getCorpusDeck('error').length },
           { id: 'ielts', label: '口语储蓄', cnt: getCorpusDeck('ielts').length },
+          { id: 'all_browse', label: '全库总览', cnt: corpusCards.length },
         ];
         bar.innerHTML = tabs
           .map((t) => `<button class="tab-pill ${corpusMode === t.id ? 'active' : ''}" data-cfilter="${t.id}"><span>${t.label}</span><span class="cnt">${t.cnt}</span></button>`)
@@ -1540,16 +2626,17 @@
             currentIndex = 0;
             isFlipped = false;
             blindHintRevealed = false;
+            lastCardAnim = '';
             renderAll();
             if (corpusMode === 'listen') {
-              const d = getCorpusDeck();
-              if (d[0]) setTimeout(() => playAttachmentOrTts(d[0]), 220);
+              const d = getActiveCorpusList();
+              if (d[0]) setTimeout(() => playAttachmentOrTts(d[0]), 180);
             }
           };
         });
       } else if (activeSpace === 'ideas') {
         const tabs = [
-          { id: 'all', label: '按评分排序' },
+          { id: 'all', label: '全部灵感' },
           { id: 'active', label: '实操推进中' },
           { id: 'tech', label: '技术开发' },
           { id: 'money', label: '商业副业' },
@@ -1575,13 +2662,7 @@
           tabs
             .map((t) => `<button class="tab-pill ${reflectionFilter === t.id && !randomSpotlightId ? 'active' : ''}" data-rfilter="${t.id}">${t.label}</button>`)
             .join('');
-        document.getElementById('btnRandomWalk').onclick = () => {
-          if (!reflectionItems.length) return showToast('暂无随想记录');
-          const pick = reflectionItems[Math.floor(Math.random() * reflectionItems.length)];
-          randomSpotlightId = pick.id;
-          renderReflectionsWorkspace();
-          showToast('已随机抽取一条过往感悟');
-        };
+        document.getElementById('btnRandomWalk').onclick = triggerRandomReflection;
         bar.querySelectorAll('[data-rfilter]').forEach((btn) => {
           btn.onclick = () => { randomSpotlightId = null; reflectionFilter = btn.dataset.rfilter; renderAll(); };
         });
@@ -1604,32 +2685,45 @@
       }
     }
 
-    // ================= SPACE 1: CORPUS =================
+    function getActiveCorpusList() {
+      if (corpusMode === 'all_browse') {
+        return [...corpusCards].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      return getCorpusDeck(corpusMode);
+    }
+
+    // ================= SPACE 1: ZERO-LATENCY CORPUS STUDIO =================
     function renderCorpusWorkspace() {
       const ws = document.getElementById('workspaceArea');
-      const deck = getCorpusDeck();
+      const deck = getActiveCorpusList();
       if (currentIndex >= deck.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = Math.max(0, deck.length - 1);
 
       const total = deck.length + sessionReviewed;
       const pct = total > 0 ? Math.min(100, Math.round((sessionReviewed / total) * 100)) : 100;
       document.getElementById('progressFill').style.width = `${pct}%`;
       document.getElementById('progressText').textContent =
-        deck.length > 0 ? `待刷 ${deck.length} · 已完成 ${sessionReviewed}` : `本轮已完成 ${sessionReviewed}`;
+        deck.length > 0 ? `当前队列 ${currentIndex + 1} / ${deck.length} · 本次已刷 ${sessionReviewed}` : `本轮已完成 ${sessionReviewed}`;
 
       if (deck.length === 0) {
         const isSprintDone = corpusMode === 'sprint' && !cramAllInSprint && corpusCards.some((c) => !c.priority.startsWith('P3'));
         ws.innerHTML = `
           <div class="empty-state">
-            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;">
-              ${isSprintDone ? '今日到期语料已全部完成' : '当前分类暂无语料卡片'}
+            <div style="font-family:var(--font-display);font-size:22px;font-weight:700;">
+              ${isSprintDone ? '今日到期语料已全部清空' : '当前分类暂无语料卡片'}
             </div>
-            <div style="font-size:13px;color:var(--ink-sub);max-width:290px;line-height:1.6;">
-              ${isSprintDone ? '所有今日待复习词块均已进入艾宾浩斯冷却周期。' : '点击右上角「记一笔」或「批量」添加你的专属语料。'}
+            <div style="font-size:13.5px;color:var(--ink-sub);max-width:340px;line-height:1.6;">
+              ${isSprintDone ? '所有今日待复习词块均已进入艾宾浩斯冷却周期，后台已静默同步至飞书多维表格。' : '按 N 键或点击「记一笔 / 批量导入」添加你的专属语料。'}
             </div>
-            ${isSprintDone ? '<button class="btn btn-primary" id="cramAllBtn" style="margin-top:4px;">提前加练全部考场语料</button>' : ''}
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              ${isSprintDone ? '<button class="btn btn-primary" id="cramAllBtn">提前加练全部考场语料</button>' : ''}
+              ${undoStack.length ? '<button class="btn" id="emptyUndoBtn">撤回上一张打卡 (Z)</button>' : ''}
+            </div>
           </div>`;
         const cramBtn = document.getElementById('cramAllBtn');
         if (cramBtn) cramBtn.onclick = () => { cramAllInSprint = true; currentIndex = 0; renderCorpusWorkspace(); };
+        const eUndo = document.getElementById('emptyUndoBtn');
+        if (eUndo) eUndo.onclick = triggerOptimisticUndo;
         return;
       }
 
@@ -1639,106 +2733,164 @@
       const shouldBlurIntent = isListenMode && !blindHintRevealed;
       const sec = card.sections || {};
       const hasStructured = sec.upgrade || sec.register || sec.sound || sec.example;
+      const animClass = lastCardAnim === 'next' ? 'anim-next' : lastCardAnim === 'prev' ? 'anim-prev' : '';
+      lastCardAnim = '';
+
+      // Mastery distribution for Desktop Right Drawer
+      const cntDone = corpusCards.filter((c) => ['Lv4-15天', 'Lv5-已内化'].includes(c.level)).length;
+      const cntLearn = corpusCards.filter((c) => ['Lv1-隔天', 'Lv2-4天', 'Lv3-7天'].includes(c.level)).length;
+      const cntNew = Math.max(0, corpusCards.length - cntDone - cntLearn);
+      const totAll = Math.max(1, corpusCards.length);
+
+      const qLower = corpusSearchQuery.trim().toLowerCase();
+      const filteredDeckWithIdx = deck
+        .map((c, idx) => ({ c, idx }))
+        .filter(({ c }) => !qLower || c.raw.toLowerCase().includes(qLower) || (c.intent || '').toLowerCase().includes(qLower) || (c.source || '').toLowerCase().includes(qLower));
 
       ws.innerHTML = `
-        <div class="stage">
-          <div class="card-scene ${isFlipped ? 'is-flipped' : ''}" id="cardScene">
-            <!-- FRONT -->
-            <section class="card-face card-front" id="cardFront">
-              <div class="badge-row">
-                <div class="badges-left">
-                  <span class="tag ${priorityTagClass(card.priority)}">${escapeHtml(card.priority)}</span>
-                  ${card.module ? `<span class="tag tag-neutral">${escapeHtml(cleanLabel(card.module))}</span>` : ''}
-                  ${card.relapseCount > 0 ? `<span class="tag tag-p0">复发 ${card.relapseCount}</span>` : ''}
-                </div>
-                <span class="tag tag-neutral">${escapeHtml(card.level)}</span>
-              </div>
+        <div class="corpus-layout">
+          <div class="corpus-main">
+            <div class="stage ${animClass}" id="cardStage">
+              <div class="card-scene ${isFlipped ? 'is-flipped' : ''}" id="cardScene">
+                <!-- FRONT -->
+                <section class="card-face card-front" id="cardFront">
+                  <div class="badge-row">
+                    <div class="badges-left">
+                      <span class="tag ${priorityTagClass(card.priority)}">${escapeHtml(card.priority)}</span>
+                      ${card.module ? `<span class="tag tag-neutral">${escapeHtml(cleanLabel(card.module))}</span>` : ''}
+                      ${card.relapseCount > 0 ? `<span class="tag tag-p0">复发 ${card.relapseCount}</span>` : ''}
+                    </div>
+                    <span class="tag tag-neutral">${escapeHtml(card.level)}</span>
+                  </div>
 
-              <div class="front-body">
-                <div class="kicker">${isListenMode ? 'BLIND LISTENING · 先辨音后回想' : 'ACTIVE RECALL · 看意图想英文'}</div>
-                <div class="intent-text ${shouldBlurIntent ? 'blurred' : ''}" id="frontIntent">${escapeHtml(card.intent || card.raw)}</div>
-                ${shouldBlurIntent ? '<div style="font-size:12px;color:var(--info);" id="revealHintBtn">轻触此处揭晓中文提示</div>' : ''}
-                ${card.source ? `<div class="source-caption">${escapeHtml(card.source)}</div>` : ''}
+                  <div class="front-body">
+                    <div class="kicker">${isListenMode ? 'BLIND LISTENING · 先辨音后回想' : 'ACTIVE RECALL · 看中文意图想地道英文'}</div>
+                    <div class="intent-text ${shouldBlurIntent ? 'blurred' : ''}" id="frontIntent">${escapeHtml(card.intent || card.raw)}</div>
+                    ${shouldBlurIntent ? '<div style="font-size:12px;color:var(--info);" id="revealHintBtn">点击此处揭晓中文提示</div>' : ''}
+                    ${card.source ? `<div class="source-caption">${escapeHtml(card.source)}</div>` : ''}
 
-                <div class="audio-bar" id="frontAudioBar">
-                  <button type="button" class="btn btn-primary" id="frontPlayBtn">
-                    <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <span>${hasRealAudio ? '播放原声切片' : '朗读英文'}</span>
-                  </button>
-                  <button type="button" class="btn" id="frontSpeedBtn">${slowAudio ? '0.75x 慢速' : '1.0x 原速'}</button>
-                </div>
-              </div>
-              <div class="flip-hint">轻触卡片空白处翻转核对解析 · 快捷键 Space</div>
-            </section>
+                    <div class="audio-bar" id="frontAudioBar">
+                      <button type="button" class="btn btn-primary" id="frontPlayBtn">
+                        <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>${hasRealAudio ? '播放原声切片' : '朗读英文'}</span>
+                        <kbd class="desk-only-inline" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.25);color:inherit;">R</kbd>
+                      </button>
+                      <button type="button" class="btn" id="frontSpeedBtn">${slowAudio ? '0.75x 慢速' : '1.0x 原速'}</button>
+                    </div>
+                  </div>
+                  <div class="flip-hint">
+                    <span>点击卡片空白处翻转核对五维解析</span>
+                    <span class="desk-only-inline" style="gap:5px;align-items:center;"><kbd>Space</kbd> 翻转 · <kbd>←</kbd><kbd>→</kbd> 前后切卡</span>
+                  </div>
+                </section>
 
-            <!-- BACK -->
-            <section class="card-face card-back">
-              <div class="back-header" id="backFlipHeader">
-                <div style="flex:1;">
-                  <div style="font-size:11px;color:var(--ink-muted);margin-bottom:2px;">原始记录</div>
-                  <div class="raw-text">${escapeHtml(card.raw)}</div>
-                </div>
-                <button type="button" class="btn" style="height:28px;font-size:11px;" id="speakRawBtn">朗读</button>
-              </div>
+                <!-- BACK -->
+                <section class="card-face card-back">
+                  <div class="back-header" id="backFlipHeader">
+                    <div style="flex:1;">
+                      <div style="font-size:11px;color:var(--ink-muted);margin-bottom:2px;">原始记录 · 点击标题栏翻回正面</div>
+                      <div class="raw-text">${escapeHtml(card.raw)}</div>
+                    </div>
+                    <button type="button" class="btn" style="height:30px;font-size:11.5px;" id="speakRawBtn">朗读原句</button>
+                  </div>
 
-              <div class="scroll-area">
-                ${hasStructured ? `
-                  ${sec.upgrade ? `
-                    <div class="sec-block">
-                      <div class="sec-head">
-                        <span class="sec-title">地道升级与纠错</span>
-                        <button type="button" class="text-btn" id="speakUpgradeBtn">跟读</button>
+                  <div class="scroll-area">
+                    ${hasStructured ? `
+                      <div class="back-sections-grid">
+                        ${sec.upgrade ? `
+                          <div class="sec-block">
+                            <div class="sec-head">
+                              <span class="sec-title">地道升级与纠错</span>
+                              <button type="button" class="text-btn" id="speakUpgradeBtn">跟读</button>
+                            </div>
+                            <div class="sec-content">${escapeHtml(sec.upgrade)}</div>
+                          </div>` : ''}
+                        ${sec.register ? `
+                          <div class="sec-block">
+                            <div class="sec-head"><span class="sec-title">语域边界（考场 vs 口语）</span></div>
+                            <div class="sec-content">${escapeHtml(sec.register)}</div>
+                          </div>` : ''}
+                        ${sec.sound ? `
+                          <div class="sec-block ${!sec.register ? 'sec-span-full' : ''}">
+                            <div class="sec-head"><span class="sec-title">声音记忆（连读 / 弱读 / 失爆）</span></div>
+                            <div class="sec-content">${escapeHtml(sec.sound)}</div>
+                          </div>` : ''}
+                        ${sec.example ? `
+                          <div class="sec-block sec-span-full">
+                            <div class="sec-head">
+                              <span class="sec-title">真题语境高分例句</span>
+                              <button type="button" class="text-btn" id="speakExampleBtn">朗读例句</button>
+                            </div>
+                            <div class="sec-content">${escapeHtml(sec.example)}</div>
+                          </div>` : ''}
                       </div>
-                      <div class="sec-content">${escapeHtml(sec.upgrade)}</div>
-                    </div>` : ''}
-                  ${sec.register ? `
-                    <div class="sec-block">
-                      <div class="sec-head"><span class="sec-title">语域边界（考场 vs 口语）</span></div>
-                      <div class="sec-content">${escapeHtml(sec.register)}</div>
-                    </div>` : ''}
-                  ${sec.sound ? `
-                    <div class="sec-block">
-                      <div class="sec-head"><span class="sec-title">声音记忆（连读 / 弱读 / 失爆）</span></div>
-                      <div class="sec-content">${escapeHtml(sec.sound)}</div>
-                    </div>` : ''}
-                  ${sec.example ? `
-                    <div class="sec-block">
-                      <div class="sec-head">
-                        <span class="sec-title">真题语境例句</span>
-                        <button type="button" class="text-btn" id="speakExampleBtn">朗读例句</button>
-                      </div>
-                      <div class="sec-content">${escapeHtml(sec.example)}</div>
-                    </div>` : ''}
-                ` : `<div class="sec-block"><div class="sec-content">${escapeHtml(card.analysis || '解析同步中...')}</div></div>`}
-              </div>
+                    ` : `<div class="sec-block"><div class="sec-content">${escapeHtml(card.analysis || '解析同步中...')}</div></div>`}
+                  </div>
 
-              <div class="card-footer" style="padding-top:7px;">
-                <div style="display:flex;gap:6px;">
-                  ${hasRealAudio ? `<button type="button" class="btn" style="height:28px;font-size:11px;" id="backRealAudioBtn">播放原声</button>` : ''}
-                  <button type="button" class="btn" style="height:28px;font-size:11px;" id="attachAudioBtn">绑定原声</button>
-                </div>
-                <span style="font-size:11.5px;color:var(--ink-muted);cursor:pointer;" id="flipBackHint">翻回正面</span>
+                  <div class="card-footer" style="padding-top:7px;">
+                    <div style="display:flex;gap:6px;">
+                      ${hasRealAudio ? `<button type="button" class="btn" style="height:28px;font-size:11px;" id="backRealAudioBtn">播放原声</button>` : ''}
+                      <button type="button" class="btn" style="height:28px;font-size:11px;" id="attachAudioBtn">绑定原声</button>
+                    </div>
+                    <span style="font-size:11.5px;color:var(--ink-muted);cursor:pointer;" id="flipBackHint">翻回正面 (Space)</span>
+                  </div>
+                </section>
               </div>
-            </section>
+            </div>
+
+            <!-- ZERO-LATENCY RATING DOCK -->
+            <div class="dock">
+              <button class="rate-btn forgot" id="btnForgot">
+                <span class="rate-main"><span>忘了</span><kbd class="desk-only-inline">1</kbd></span>
+                <span class="rate-sub">重置 Lv0 · 复发+1</span>
+              </button>
+              <button class="rate-btn fuzzy" id="btnFuzzy">
+                <span class="rate-main"><span>模糊</span><kbd class="desk-only-inline">2</kbd></span>
+                <span class="rate-sub">${card.level === 'Lv0-新入库' ? '明天巩固' : '降一级巩固'}</span>
+              </button>
+              <button class="rate-btn know" id="btnKnow">
+                <span class="rate-main"><span>秒懂</span><kbd class="desk-only-inline">3</kbd></span>
+                <span class="rate-sub">秒升 ${LEVEL_NEXT_HINT[card.level] || '下一级'}</span>
+              </button>
+            </div>
+
+            <div class="stage-nav-strip desk-only-inline" style="justify-content:space-between;">
+              <button class="text-btn" id="prevCardBtn">‹ 上一张 (←)</button>
+              <span>零延迟极速切卡已开启 · 飞书云端后台静默落盘</span>
+              <button class="text-btn" id="nextCardBtn">下一张 (→) ›</button>
+            </div>
           </div>
-        </div>
 
-        <div class="dock">
-          <button class="rate-btn forgot" id="btnForgot">
-            <span class="rate-main">忘了</span>
-            <span class="rate-sub">明天重刷 · 复发+1</span>
-          </button>
-          <button class="rate-btn fuzzy" id="btnFuzzy">
-            <span class="rate-main">模糊</span>
-            <span class="rate-sub">${card.level === 'Lv0-新入库' ? '明天巩固' : '降级巩固'}</span>
-          </button>
-          <button class="rate-btn know" id="btnKnow">
-            <span class="rate-main">秒懂</span>
-            <span class="rate-sub">晋升 ${LEVEL_NEXT_HINT[card.level] || '下一级'}</span>
-          </button>
+          <!-- DESKTOP RIGHT CORPUS DIRECTORY & MASTERY PANEL -->
+          <aside class="corpus-side-drawer ${corpusDrawerOpen ? 'open' : ''}">
+            <div class="drawer-head">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;">
+                <span style="font-weight:700;">内化进度分布</span>
+                <span style="color:var(--ink-muted);">巩固 ${cntLearn} · 通关 ${cntDone}</span>
+              </div>
+              <div class="mastery-bar" title="新入库 ${cntNew} / 巩固中 ${cntLearn} / 已内化 ${cntDone}">
+                <div class="m-seg-done" style="width:${(cntDone / totAll) * 100}%"></div>
+                <div class="m-seg-learn" style="width:${(cntLearn / totAll) * 100}%"></div>
+                <div class="m-seg-new" style="width:${(cntNew / totAll) * 100}%"></div>
+              </div>
+              <input class="drawer-search" id="inpCorpusFilter" placeholder="筛选当前列表词块 / 中文意图..." value="${escapeHtml(corpusSearchQuery)}" />
+            </div>
+            <div class="drawer-list" id="corpusDrawerList">
+              ${filteredDeckWithIdx.slice(0, 220).map(({ c, idx }) => `
+                <div class="deck-row ${idx === currentIndex ? 'active' : ''}" data-jump-idx="${idx}">
+                  <div class="deck-row-top">
+                    <span class="deck-row-raw">${escapeHtml(c.raw)}</span>
+                    <span style="font-size:10px;color:var(--ink-muted);flex-shrink:0;">${escapeHtml(c.level.split('-')[0])}</span>
+                  </div>
+                  <div class="deck-row-sub">${escapeHtml(c.intent || c.source || '')}</div>
+                </div>
+              `).join('')}
+            </div>
+          </aside>
         </div>
       `;
 
+      // Event Wiring
       document.getElementById('cardFront').onclick = (e) => {
         if (e.target.closest('#frontAudioBar')) return;
         if (e.target.closest('#revealHintBtn') || (shouldBlurIntent && e.target.closest('#frontIntent'))) {
@@ -1762,6 +2914,35 @@
       if (exBtn) exBtn.onclick = () => speakText(sec.example);
       const realBtn = document.getElementById('backRealAudioBtn');
       if (realBtn) realBtn.onclick = () => playAttachmentOrTts(card);
+
+      const prevBtn = document.getElementById('prevCardBtn');
+      const nextBtn = document.getElementById('nextCardBtn');
+      if (prevBtn) prevBtn.onclick = () => stepBrowseCard(-1);
+      if (nextBtn) nextBtn.onclick = () => stepBrowseCard(1);
+
+      // Right Drawer Search & Jump
+      const searchInp = document.getElementById('inpCorpusFilter');
+      if (searchInp) {
+        searchInp.oninput = (e) => {
+          const pos = e.target.selectionStart;
+          corpusSearchQuery = e.target.value;
+          renderCorpusWorkspace();
+          const reInp = document.getElementById('inpCorpusFilter');
+          if (reInp) { reInp.focus(); reInp.setSelectionRange(pos, pos); }
+        };
+      }
+      ws.querySelectorAll('[data-jump-idx]').forEach((row) => {
+        row.onclick = () => {
+          stopAudio();
+          currentIndex = Number(row.dataset.jumpIdx) || 0;
+          isFlipped = false;
+          blindHintRevealed = false;
+          lastCardAnim = 'next';
+          renderCorpusWorkspace();
+        };
+      });
+      const activeRow = ws.querySelector('.deck-row.active');
+      if (activeRow) activeRow.scrollIntoView({ block: 'nearest' });
 
       document.getElementById('attachAudioBtn').onclick = () => {
         const inp = document.getElementById('attachExistingAudioInput');
@@ -1792,91 +2973,361 @@
       document.getElementById('btnKnow').onclick = () => submitCorpusReview('know');
     }
 
-    async function submitCorpusReview(action) {
-      const deck = getCorpusDeck();
+    function stepBrowseCard(delta) {
+      const deck = getActiveCorpusList();
       if (!deck.length) return;
-      const card = deck[currentIndex];
       stopAudio();
-      const prevSnapshot = { level: card.level, relapseCount: card.relapseCount, lastReview: card.lastReview };
+      currentIndex = (currentIndex + delta + deck.length) % deck.length;
       isFlipped = false;
       blindHintRevealed = false;
-      sessionReviewed += 1;
-
-      try {
-        const res = await apiJson(`/api/cards/${card.id}/review`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action,
-            level: prevSnapshot.level,
-            relapseCount: prevSnapshot.relapseCount,
-            lastReview: prevSnapshot.lastReview,
-            priority: card.priority,
-            prevStatus: card.status,
-          }),
-        });
-        if (!res.ok) throw new Error(res.message);
-        replaceCorpusCard(res.card);
-        lastUndoState = { id: card.id, prev: res.prev };
-        document.getElementById('undoBtn').disabled = false;
-        if (cramAllInSprint || corpusMode !== 'sprint') {
-          currentIndex = (currentIndex + 1) % Math.max(1, getCorpusDeck().length);
-        }
-        renderAll();
-      } catch (err) {
-        sessionReviewed = Math.max(0, sessionReviewed - 1);
-        showToast(err.message);
+      lastCardAnim = delta >= 0 ? 'next' : 'prev';
+      renderCorpusWorkspace();
+      if (corpusMode === 'listen' && deck[currentIndex]) {
+        setTimeout(() => playAttachmentOrTts(deck[currentIndex]), 120);
       }
     }
 
-    document.getElementById('undoBtn').onclick = async () => {
-      if (!lastUndoState) return;
-      const { id, prev } = lastUndoState;
-      try {
+    // =========================================================================
+    // ZERO-LATENCY OPTIMISTIC REVIEW CHECK-IN (< 16ms UI transition!)
+    // =========================================================================
+    function submitCorpusReview(action) {
+      const deck = getActiveCorpusList();
+      if (!deck.length) return;
+      const card = deck[currentIndex];
+      stopAudio();
+
+      // 1. Capture exact pre-review snapshot for 0ms multi-step undo & rollback
+      const prevSnapshot = {
+        level: card.level || 'Lv0-新入库',
+        relapseCount: Number(card.relapseCount || 0) || 0,
+        lastReview: card.lastReview ?? null,
+        status: card.status || '🔥 今日待刷',
+        priority: card.priority || 'P1-高频话题',
+      };
+
+      // 2. Compute deterministic next state locally (mirrors src/router.mjs 100%)
+      const curIdx = Math.max(0, LEVELS.indexOf(prevSnapshot.level));
+      let nextLevel = prevSnapshot.level;
+      let nextRelapse = prevSnapshot.relapseCount;
+      if (action === 'forgot') {
+        nextLevel = 'Lv0-新入库';
+        nextRelapse = prevSnapshot.relapseCount + 1;
+      } else if (action === 'fuzzy') {
+        nextLevel = LEVELS[Math.max(0, curIdx - 1)];
+      } else if (action === 'know') {
+        nextLevel = LEVELS[Math.min(LEVELS.length - 1, curIdx + 1)];
+      }
+
+      const now = Date.now();
+      const nextStatus = nextLevel === 'Lv5-已内化' ? '🏆 已通关' : '⏳ 冷却中';
+      const nextPriority = nextRelapse >= 2 && !prevSnapshot.priority.startsWith('P3')
+        ? 'P0-核心必背'
+        : prevSnapshot.priority;
+
+      // 3. Apply immediately in memory (0ms!)
+      replaceCorpusCard({
+        id: card.id,
+        level: nextLevel,
+        relapseCount: nextRelapse,
+        lastReview: now,
+        status: nextStatus,
+        priority: nextPriority,
+      });
+
+      undoStack.push({ id: card.id, prev: prevSnapshot });
+      if (undoStack.length > 20) undoStack.shift();
+
+      isFlipped = false;
+      blindHintRevealed = false;
+      sessionReviewed += 1;
+      lastCardAnim = 'next';
+
+      // Advance index cleanly if card stays in current list (e.g., cram/listen/error/all_browse)
+      const updatedDeck = getActiveCorpusList();
+      if (updatedDeck.some((c) => c.id === card.id)) {
+        currentIndex = (currentIndex + 1) % Math.max(1, updatedDeck.length);
+      } else if (currentIndex >= updatedDeck.length) {
+        currentIndex = 0;
+      }
+
+      // 4. Render next card IMMEDIATELY without waiting for network!
+      renderAll();
+      if (corpusMode === 'listen' && updatedDeck[currentIndex]) {
+        setTimeout(() => playAttachmentOrTts(updatedDeck[currentIndex]), 120);
+      }
+
+      // 5. Sync to Cloudflare + Feishu silently in background queue
+      enqueueBgSync(
+        async () => {
+          const res = await apiJson(`/api/cards/${card.id}/review`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action,
+              level: prevSnapshot.level,
+              relapseCount: prevSnapshot.relapseCount,
+              lastReview: prevSnapshot.lastReview,
+              priority: prevSnapshot.priority,
+              prevStatus: prevSnapshot.status,
+            }),
+          });
+          if (!res.ok) throw new Error(res.message || '打卡同步失败');
+        },
+        () => {
+          replaceCorpusCard({ id: card.id, ...prevSnapshot });
+          sessionReviewed = Math.max(0, sessionReviewed - 1);
+          renderAll();
+        }
+      );
+    }
+
+    function triggerOptimisticUndo() {
+      if (!undoStack.length) return;
+      stopAudio();
+      const { id, prev } = undoStack.pop();
+
+      // Restore immediately in memory (0ms!)
+      replaceCorpusCard({ id, ...prev });
+      sessionReviewed = Math.max(0, sessionReviewed - 1);
+      isFlipped = false;
+      blindHintRevealed = false;
+      lastCardAnim = 'prev';
+
+      const newDeck = getActiveCorpusList();
+      const restoredIdx = newDeck.findIndex((c) => c.id === id);
+      if (restoredIdx >= 0) currentIndex = restoredIdx;
+
+      renderAll();
+      showToast('已秒撤回上一张打卡');
+
+      enqueueBgSync(async () => {
         const res = await apiJson(`/api/cards/${id}/restore`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(prev),
         });
-        if (!res.ok) throw new Error(res.message);
-        replaceCorpusCard(res.card);
-        lastUndoState = null;
-        document.getElementById('undoBtn').disabled = true;
-        sessionReviewed = Math.max(0, sessionReviewed - 1);
-        isFlipped = false;
-        currentIndex = 0;
-        renderAll();
-        showToast('已撤回上一张打卡');
-      } catch (err) {
-        showToast(err.message);
-      }
-    };
+        if (!res.ok) throw new Error(res.message || '撤回同步失败');
+      });
+    }
 
-    // ================= SPACE 2: IDEA LAB =================
-    function renderIdeasWorkspace() {
-      const ws = document.getElementById('workspaceArea');
+    document.getElementById('undoBtn').onclick = triggerOptimisticUndo;
+
+    // ================= SPACE 2: IDEA LAB (KANBAN DRAG & DROP + INSPECTOR) =================
+    function getFilteredIdeas() {
       let list = [...ideaItems];
       if (ideaFilter === 'active') list = list.filter((x) => ['🔍 验证中', '🚀 实操推进'].includes(x.status));
       else if (ideaFilter === 'tech') list = list.filter((x) => x.track.includes('技术'));
       else if (ideaFilter === 'money') list = list.filter((x) => x.track.includes('搞钱'));
       else if (ideaFilter === 'ai') list = list.filter((x) => x.track.includes('AI') || x.track.includes('效率'));
+      list.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.createdAt || 0) - (a.createdAt || 0));
+      return list;
+    }
 
-      if (ideaFilter === 'all') {
-        list.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.createdAt || 0) - (a.createdAt || 0));
-      }
+    function optimisticMoveIdeaStatus(ideaId, newStatus) {
+      const idx = ideaItems.findIndex((x) => x.id === ideaId);
+      if (idx < 0) return;
+      const cur = ideaItems[idx];
+      if (cur.status === newStatus) return;
+
+      const prevCopy = { ...cur, stageHistory: [...(cur.stageHistory || [])] };
+      const now = Date.now();
+      const mmdd = `${String(new Date(now).getMonth() + 1).padStart(2, '0')}-${String(new Date(now).getDate()).padStart(2, '0')}`;
+      cur.stageHistory = [...(cur.stageHistory || []), { from: cur.status, to: newStatus, at: mmdd, ts: now }];
+      cur.status = newStatus;
+      cur.updatedAt = now;
+
+      renderAll();
+      showToast(`已流转至「${cleanLabel(newStatus)}」`);
+
+      enqueueBgSync(
+        async () => {
+          const res = await apiJson(`/api/ideas/${ideaId}/update`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              status: newStatus,
+              prevStatus: prevCopy.status,
+              stageHistory: prevCopy.stageHistory,
+            }),
+          });
+          if (!res.ok) throw new Error(res.message);
+          ideaItems[idx] = res.item;
+        },
+        () => {
+          ideaItems[idx] = prevCopy;
+          renderAll();
+        }
+      );
+    }
+
+    function renderIdeasWorkspace() {
+      const ws = document.getElementById('workspaceArea');
+      const list = getFilteredIdeas();
 
       if (!list.length) {
         ws.innerHTML = `
           <div class="empty-state">
-            <div style="font-family:var(--font-display);font-size:19px;font-weight:700;">灵感与商业实验室</div>
-            <div style="font-size:13px;color:var(--ink-sub);max-width:290px;line-height:1.6;">
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;">灵感与商业孵化实验室</div>
+            <div style="font-size:13px;color:var(--ink-sub);max-width:320px;line-height:1.6;">
               记录任何软件开发点子、痛点观察或变现思路。系统将进行客观可行性评分、风险预警并拆出 48 小时最小验证动作。
             </div>
           </div>`;
         return;
       }
 
-      ws.innerHTML = `<div class="feed-list">${list
+      // Desktop Kanban Board + Right Detail Inspector
+      if (isDesktopViewport() && ideaViewMode === 'kanban') {
+        const cols = showFrozenCol ? [...KANBAN_MAIN_COLS, '🧊 冷冻库'] : KANBAN_MAIN_COLS;
+        const selected = list.find((x) => x.id === selectedIdeaId) || ideaItems.find((x) => x.id === selectedIdeaId) || list[0];
+        if (selected) selectedIdeaId = selected.id;
+
+        ws.innerHTML = `
+          <div class="ideas-studio">
+            <div class="kanban-board" style="grid-template-columns: repeat(${cols.length}, minmax(195px, 1fr));">
+              ${cols.map((st) => {
+                const colItems = list.filter((it) => it.status === st);
+                return `
+                <div class="kanban-col" data-kcol="${st}">
+                  <div class="kanban-col-head">
+                    <span>${cleanLabel(st)}</span>
+                    <span class="tag tag-neutral">${colItems.length}</span>
+                  </div>
+                  <div class="kanban-cards">
+                    ${colItems.map((it) => {
+                      const scoreCls = it.score >= 8 ? 'tag-p3' : it.score >= 6.5 ? 'tag-p1' : 'tag-neutral';
+                      return `
+                      <div class="k-card ${selected && selected.id === it.id ? 'selected' : ''}" draggable="true" data-kid="${it.id}">
+                        <div class="badge-row">
+                          <span class="tag ${scoreCls}">${it.score ? it.score.toFixed(1) : '-'} 分</span>
+                          <span style="font-size:10.5px;color:var(--ink-muted);">${escapeHtml(cleanLabel(it.track))}</span>
+                        </div>
+                        <div style="font-family:var(--font-display);font-size:14.5px;font-weight:700;line-height:1.35;">${escapeHtml(it.title)}</div>
+                        <div style="font-size:12px;color:var(--ink-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;">${escapeHtml(it.raw)}</div>
+                        ${it.notes ? `<div style="font-size:11px;color:var(--ok);font-weight:600;">✓ 已有推进记录</div>` : ''}
+                      </div>`;
+                    }).join('')}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+
+            ${selected ? `
+            <aside class="idea-inspector">
+              <div class="badge-row">
+                <div class="badges-left">
+                  <span class="tag tag-p3">评分 ${selected.score ? selected.score.toFixed(1) : '-'}</span>
+                  <span class="tag tag-neutral">${escapeHtml(cleanLabel(selected.track))}</span>
+                </div>
+                <span style="font-size:11px;color:var(--ink-muted);">${formatDate(selected.createdAt)}</span>
+              </div>
+
+              <div class="card-headline" style="font-size:20px;">${escapeHtml(selected.title)}</div>
+              <div class="quote-block">${escapeHtml(selected.raw)}</div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="font-size:12px;font-weight:600;color:var(--ink-sub);">当前孵化阶段</span>
+                <select class="native-select" id="inspIdeaStatus">
+                  ${IDEA_STATUSES.map((st) => `<option value="${st}" ${selected.status === st ? 'selected' : ''}>${cleanLabel(st)}</option>`).join('')}
+                </select>
+              </div>
+
+              ${selected.critique ? `
+                <div class="sec-block">
+                  <div class="sec-head"><span class="sec-title">可行性与风险评估</span></div>
+                  <div class="sec-content">${escapeHtml(selected.critique)}</div>
+                </div>` : ''}
+
+              ${selected.mvpAction ? `
+                <div class="callout callout-ok">
+                  <div style="font-weight:700;font-size:11.5px;margin-bottom:3px;color:var(--ok);">48 小时最小验证行动（MVP）</div>
+                  <div>${escapeHtml(selected.mvpAction)}</div>
+                </div>` : ''}
+
+              <div>
+                <label class="field-label">项目推进实战笔记（直接编辑保存）</label>
+                <textarea class="textarea" id="inspIdeaNotes" style="min-height:84px;" placeholder="记录市场验证数据、小红书咨询反馈或开发进展...">${escapeHtml(selected.notes || '')}</textarea>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                  <button class="btn" style="color:var(--danger);height:30px;" id="inspIdeaDelBtn">删除此点子</button>
+                  <button class="btn btn-primary" style="height:30px;" id="inspSaveNotesBtn">保存进展笔记</button>
+                </div>
+              </div>
+
+              ${(selected.stageHistory || []).length ? `
+                <div style="border-top:1px solid var(--border);padding-top:10px;font-size:11.5px;color:var(--ink-muted);">
+                  <div style="font-weight:700;margin-bottom:4px;">状态流转留痕</div>
+                  ${selected.stageHistory.map((h) => `<div>• [${escapeHtml(h.at || '')}] ${escapeHtml(cleanLabel(h.from || '创建'))} ➔ ${escapeHtml(cleanLabel(h.to))}</div>`).join('')}
+                </div>` : ''}
+            </aside>` : ''}
+          </div>
+        `;
+
+        // Drag & Drop Wiring
+        let draggedIdeaId = null;
+        ws.querySelectorAll('.k-card').forEach((cardEl) => {
+          cardEl.onclick = () => {
+            selectedIdeaId = cardEl.dataset.kid;
+            renderIdeasWorkspace();
+          };
+          cardEl.ondragstart = (e) => {
+            draggedIdeaId = cardEl.dataset.kid;
+            e.dataTransfer.effectAllowed = 'move';
+          };
+        });
+
+        ws.querySelectorAll('.kanban-col').forEach((colEl) => {
+          colEl.ondragover = (e) => {
+            e.preventDefault();
+            colEl.classList.add('drag-over');
+          };
+          colEl.ondragleave = () => colEl.classList.remove('drag-over');
+          colEl.ondrop = (e) => {
+            e.preventDefault();
+            colEl.classList.remove('drag-over');
+            if (draggedIdeaId) {
+              optimisticMoveIdeaStatus(draggedIdeaId, colEl.dataset.kcol);
+              draggedIdeaId = null;
+            }
+          };
+        });
+
+        const inspSel = document.getElementById('inspIdeaStatus');
+        if (inspSel && selected) {
+          inspSel.onchange = () => optimisticMoveIdeaStatus(selected.id, inspSel.value);
+        }
+        const inspSave = document.getElementById('inspSaveNotesBtn');
+        if (inspSave && selected) {
+          inspSave.onclick = async () => {
+            const notes = document.getElementById('inspIdeaNotes').value.trim();
+            inspSave.disabled = true;
+            try {
+              const res = await apiJson(`/api/ideas/${selected.id}/update`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ notes }),
+              });
+              if (!res.ok) throw new Error(res.message);
+              const idx = ideaItems.findIndex((x) => x.id === selected.id);
+              if (idx >= 0) ideaItems[idx] = res.item;
+              showToast('推进进展笔记已保存');
+            } catch (err) { showToast(err.message); } finally { inspSave.disabled = false; }
+          };
+        }
+        const inspDel = document.getElementById('inspIdeaDelBtn');
+        if (inspDel && selected) {
+          inspDel.onclick = async () => {
+            if (!confirm('确定删除这条灵感记录？')) return;
+            await apiJson(`/api/ideas/${selected.id}`, { method: 'DELETE' });
+            ideaItems = ideaItems.filter((x) => x.id !== selected.id);
+            selectedIdeaId = ideaItems[0]?.id || '';
+            renderAll();
+          };
+        }
+        return;
+      }
+
+      // Mobile Feed OR Desktop 2-Column Grid Feed
+      const listCls = isDesktopViewport() ? 'ideas-grid-feed' : 'feed-list';
+      ws.innerHTML = `<div class="${listCls}">${list
         .map((it) => {
           const scoreCls = it.score >= 8 ? 'tag-p3' : it.score >= 6.5 ? 'tag-p1' : 'tag-neutral';
           return `
@@ -1930,20 +3381,7 @@
         btn.onclick = () => { const f = ideaItems.find((x) => x.id === btn.dataset.playIdea); if (f) playAttachmentOrTts(f); };
       });
       ws.querySelectorAll('[data-idea-status]').forEach((sel) => {
-        sel.onchange = async () => {
-          const id = sel.dataset.ideaStatus;
-          try {
-            const res = await apiJson(`/api/ideas/${id}/update`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ status: sel.value }),
-            });
-            if (!res.ok) throw new Error(res.message);
-            const idx = ideaItems.findIndex((x) => x.id === id);
-            if (idx >= 0) ideaItems[idx] = res.item;
-            showToast(`已切换至「${cleanLabel(sel.value)}」并记录流转时间`);
-          } catch (err) { showToast(err.message); }
-        };
+        sel.onchange = () => optimisticMoveIdeaStatus(sel.dataset.ideaStatus, sel.value);
       });
       ws.querySelectorAll('[data-idea-note]').forEach((btn) => {
         btn.onclick = () => {
@@ -1985,29 +3423,164 @@
       } catch (err) { showToast(err.message); } finally { btn.disabled = false; }
     };
 
-    // ================= SPACE 3: REFLECTIONS =================
-    function renderReflectionsWorkspace() {
-      const ws = document.getElementById('workspaceArea');
+    // ================= SPACE 3: REFLECTIONS (TWO-COLUMN EDITORIAL READER ON DESKTOP) =================
+    function getFilteredReflections() {
       let list = [...reflectionItems];
-
-      if (randomSpotlightId) list = list.filter((x) => x.id === randomSpotlightId);
-      else if (reflectionFilter === 'starred') list = list.filter((x) => x.starred);
+      if (randomSpotlightId && !isDesktopViewport()) {
+        list = list.filter((x) => x.id === randomSpotlightId);
+      } else if (reflectionFilter === 'starred') list = list.filter((x) => x.starred);
       else if (reflectionFilter === 'interpersonal') list = list.filter((x) => x.dimension.includes('人际'));
       else if (reflectionFilter === 'emotion') list = list.filter((x) => x.dimension.includes('情感') || x.dimension.includes('树洞'));
       else if (reflectionFilter === 'self') list = list.filter((x) => x.dimension.includes('觉察'));
       else if (reflectionFilter === 'model') list = list.filter((x) => x.dimension.includes('认知'));
 
-      if (!list.length) {
+      const q = reflectionSearchQuery.trim().toLowerCase();
+      if (q) {
+        list = list.filter((x) => (x.thesis || '').toLowerCase().includes(q) || (x.raw || '').toLowerCase().includes(q) || (x.anchor || '').toLowerCase().includes(q));
+      }
+      return list;
+    }
+
+    function optimisticToggleReflectionStar(id) {
+      const idx = reflectionItems.findIndex((x) => x.id === id);
+      if (idx < 0) return;
+      const nextVal = !reflectionItems[idx].starred;
+      reflectionItems[idx].starred = nextVal;
+      renderAll();
+      showToast(nextVal ? '已列入核心人生信条' : '已取消信条星标');
+
+      enqueueBgSync(
+        async () => {
+          const res = await apiJson(`/api/reflections/${id}/update`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ starred: nextVal }),
+          });
+          if (!res.ok) throw new Error(res.message);
+        },
+        () => {
+          reflectionItems[idx].starred = !nextVal;
+          renderAll();
+        }
+      );
+    }
+
+    function renderReflectionsWorkspace() {
+      const ws = document.getElementById('workspaceArea');
+      const list = getFilteredReflections();
+
+      if (!list.length && !reflectionSearchQuery) {
         ws.innerHTML = `
           <div class="empty-state">
-            <div style="font-family:var(--font-display);font-size:19px;font-weight:700;">随想与人生复盘馆</div>
-            <div style="font-size:13px;color:var(--ink-sub);max-width:290px;line-height:1.6;">
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;">随想与人生复盘馆</div>
+            <div style="font-size:13px;color:var(--ink-sub);max-width:320px;line-height:1.6;">
               记录人际交往体会、情绪起伏或片刻顿悟。系统将客观剖析背后的心理机制与认知盲区，沉淀你的个人原则。
             </div>
           </div>`;
         return;
       }
 
+      // Desktop Two-Column Master-Detail Editorial Reader
+      if (isDesktopViewport()) {
+        const active = list.find((x) => x.id === selectedReflectionId) || list[0] || null;
+        if (active) selectedReflectionId = active.id;
+
+        ws.innerHTML = `
+          <div class="reflections-studio">
+            <aside class="ref-index-pane">
+              <div class="drawer-head">
+                <input class="drawer-search" id="inpRefSearch" placeholder="搜索随想命题 / 原文关键词..." value="${escapeHtml(reflectionSearchQuery)}" />
+              </div>
+              <div class="drawer-list">
+                ${list.map((it) => `
+                  <div class="deck-row ${active && active.id === it.id ? 'active' : ''}" data-sel-ref="${it.id}" style="padding:10px 11px;">
+                    <div class="deck-row-top">
+                      <span class="tag tag-neutral" style="font-size:10px;padding:1px 6px;">${escapeHtml(cleanLabel(it.dimension))}</span>
+                      <span style="font-size:10.5px;color:var(--ink-muted);">${it.starred ? '★ ' : ''}${formatDate(it.createdAt).split(' ')[0]}</span>
+                    </div>
+                    <div class="deck-row-raw" style="margin-top:3px;">${escapeHtml(it.thesis || it.raw)}</div>
+                    <div class="deck-row-sub">${escapeHtml(it.raw)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </aside>
+
+            <section class="ref-reader-pane">
+              ${active ? `
+                <div class="ref-reader-inner">
+                  <div class="badge-row">
+                    <div class="badges-left">
+                      <span class="tag tag-p2">${escapeHtml(cleanLabel(active.dimension))}</span>
+                      ${active.context ? `<span class="tag tag-neutral">${escapeHtml(active.context)}</span>` : ''}
+                      ${active.starred ? `<span class="tag tag-p1">★ 核心人生信条</span>` : ''}
+                    </div>
+                    <span style="font-size:12px;color:var(--ink-muted);">${formatDate(active.createdAt)}</span>
+                  </div>
+
+                  <div class="ref-editorial-title">${escapeHtml(active.thesis)}</div>
+
+                  <div class="quote-block" style="font-size:15px;line-height:1.78;padding:16px 20px;">${escapeHtml(active.raw)}</div>
+
+                  ${active.audios?.length ? `<div><button class="btn" id="deskPlayRefBtn">倾听当时语音独白</button></div>` : ''}
+
+                  <div class="ref-dual-insights">
+                    ${active.insight ? `
+                      <div class="sec-block" style="padding:14px 16px;">
+                        <div class="sec-head"><span class="sec-title">认知与心理镜像剖析</span></div>
+                        <div class="sec-content" style="font-size:14px;line-height:1.7;">${escapeHtml(active.insight)}</div>
+                      </div>` : ''}
+
+                    ${active.anchor ? `
+                      <div class="callout" style="padding:14px 16px;display:flex;flex-direction:column;justify-content:center;">
+                        <div style="font-weight:700;font-size:12px;margin-bottom:6px;color:var(--accent);">破局原则 / 微习惯锚点</div>
+                        <div style="font-size:14px;line-height:1.68;font-weight:500;">${escapeHtml(active.anchor)}</div>
+                      </div>` : ''}
+                  </div>
+
+                  <div class="card-footer" style="margin-top:8px;">
+                    <button class="btn" style="${active.starred ? 'border-color:var(--warn);color:var(--warn);' : ''}" id="deskStarRefBtn">
+                      ${active.starred ? '★ 已列入人生信条（点击取消）' : '☆ 设为人生信条'}
+                    </button>
+                    <button class="btn" style="color:var(--danger);" id="deskDelRefBtn">删除此篇随想</button>
+                  </div>
+                </div>
+              ` : `<div style="color:var(--ink-muted);text-align:center;margin-top:80px;">没有匹配的随想记录</div>`}
+            </section>
+          </div>
+        `;
+
+        const refInp = document.getElementById('inpRefSearch');
+        if (refInp) {
+          refInp.oninput = (e) => {
+            const pos = e.target.selectionStart;
+            reflectionSearchQuery = e.target.value;
+            renderReflectionsWorkspace();
+            const re = document.getElementById('inpRefSearch');
+            if (re) { re.focus(); re.setSelectionRange(pos, pos); }
+          };
+        }
+        ws.querySelectorAll('[data-sel-ref]').forEach((row) => {
+          row.onclick = () => {
+            selectedReflectionId = row.dataset.selRef;
+            renderReflectionsWorkspace();
+          };
+        });
+        if (active) {
+          const playB = document.getElementById('deskPlayRefBtn');
+          if (playB) playB.onclick = () => playAttachmentOrTts(active);
+          document.getElementById('deskStarRefBtn').onclick = () => optimisticToggleReflectionStar(active.id);
+          document.getElementById('deskDelRefBtn').onclick = async () => {
+            if (!confirm('确定删除这条随想？')) return;
+            await apiJson(`/api/reflections/${active.id}`, { method: 'DELETE' });
+            reflectionItems = reflectionItems.filter((x) => x.id !== active.id);
+            selectedReflectionId = reflectionItems[0]?.id || '';
+            renderAll();
+          };
+        }
+        return;
+      }
+
+      // Mobile Single-Column Feed
       ws.innerHTML = `<div class="feed-list">${list
         .map(
           (it) => `
@@ -2051,21 +3624,7 @@
         btn.onclick = () => { const f = reflectionItems.find((x) => x.id === btn.dataset.playRef); if (f) playAttachmentOrTts(f); };
       });
       ws.querySelectorAll('[data-ref-star]').forEach((btn) => {
-        btn.onclick = async () => {
-          const id = btn.dataset.refStar;
-          const found = reflectionItems.find((x) => x.id === id);
-          if (!found) return;
-          const res = await apiJson(`/api/reflections/${id}/update`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ starred: !found.starred }),
-          });
-          if (res.ok) {
-            const idx = reflectionItems.findIndex((x) => x.id === id);
-            if (idx >= 0) reflectionItems[idx] = res.item;
-            renderReflectionsWorkspace();
-          }
-        };
+        btn.onclick = () => optimisticToggleReflectionStar(btn.dataset.refStar);
       });
       ws.querySelectorAll('[data-ref-del]').forEach((btn) => {
         btn.onclick = async () => {
@@ -2078,7 +3637,7 @@
       });
     }
 
-    // ================= SPACE 4: PERIODIC MULTI-DIMENSIONAL REVIEW =================
+    // ================= SPACE 4: PERIODIC REVIEW BENTO DASHBOARD =================
     function getDefaultPeriodKey(pType) {
       const now = new Date();
       const y = now.getFullYear();
@@ -2090,7 +3649,7 @@
 
     function fmtDelta(val, suffix = '') {
       const n = Number(val || 0);
-      if (!n) return `<span class="kpi-delta" style="color:var(--ink-muted);">基线</span>`;
+      if (!n) return `<span class="kpi-delta" style="color:var(--ink-muted);">首期基线</span>`;
       const sign = n > 0 ? '+' : '';
       const cls = n > 0 ? 'delta-up' : 'delta-down';
       return `<span class="kpi-delta ${cls}">${sign}${n}${suffix}</span>`;
@@ -2107,8 +3666,8 @@
       if (!current || !current.report) {
         reportHtml = `
           <div class="empty-state">
-            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;">尚未生成${typeLabel}进化复盘报告</div>
-            <div style="font-size:13px;color:var(--ink-sub);max-width:320px;line-height:1.6;">
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;">尚未生成${typeLabel}进化复盘报告</div>
+            <div style="font-size:13.5px;color:var(--ink-sub);max-width:360px;line-height:1.65;">
               系统将自动汇总该周期内的「思想随想」、「心理波动」与「商业 Idea 执行轨迹」，并与上一周期基线逐项比对，直观呈现你的点滴进步与待破局卡点。
             </div>
             <button class="btn btn-primary" id="btnGenFirstReview" style="height:38px;padding:0 18px;margin-top:4px;">
@@ -2132,8 +3691,8 @@
                 ${current.comparedPeriodKey ? `<span class="tag tag-p2">对照上期 ${escapeHtml(current.comparedPeriodKey)}</span>` : '<span class="tag tag-neutral">首期基线存档</span>'}
               </div>
             </div>
-            <div class="card-headline" style="font-size:19px;">${escapeHtml(rep.executive_summary?.headline || current.headline)}</div>
-            <div style="font-size:13.5px;color:var(--ink-sub);line-height:1.65;">${escapeHtml(rep.executive_summary?.evolution_verdict || '')}</div>
+            <div class="card-headline" style="font-size:22px;">${escapeHtml(rep.executive_summary?.headline || current.headline)}</div>
+            <div style="font-size:14px;color:var(--ink-sub);line-height:1.68;">${escapeHtml(rep.executive_summary?.evolution_verdict || '')}</div>
             ${(rep.executive_summary?.key_milestones || []).length ? `
               <div class="sec-block">
                 <div class="sec-head"><span class="sec-title">本期关键进步里程碑</span></div>
@@ -2157,116 +3716,123 @@
             </div>
           </section>
 
-          <!-- Dimension 1: Cognitive Growth (Before -> After) -->
-          <section class="paper-card">
-            <div class="card-headline">一、认知与思想成长对比（Before ➔ After）</div>
-            ${(cog.mindset_shifts || []).map((s) => `
-              <div class="sec-block">
-                <div class="badge-row" style="margin-bottom:4px;">
-                  <span style="font-size:13px;font-weight:700;">${escapeHtml(s.topic)}</span>
-                  <span class="tag tag-p3">${escapeHtml(s.status || '进化中')}</span>
-                </div>
+          <!-- Widescreen 2-Column Bento Dashboard on Desktop -->
+          <div class="review-bento-cols">
+            <div class="review-col">
+              <!-- Dimension 1: Cognitive Growth (Before -> After) -->
+              <section class="paper-card">
+                <div class="card-headline">一、认知与思想成长对比（Before ➔ After）</div>
+                ${(cog.mindset_shifts || []).map((s) => `
+                  <div class="sec-block">
+                    <div class="badge-row" style="margin-bottom:4px;">
+                      <span style="font-size:13px;font-weight:700;">${escapeHtml(s.topic)}</span>
+                      <span class="tag tag-p3">${escapeHtml(s.status || '进化中')}</span>
+                    </div>
+                    <div class="shift-grid">
+                      <div class="shift-col shift-before">
+                        <div style="font-size:10.5px;font-weight:700;margin-bottom:3px;color:var(--ink-muted);">过去惯性 / 旧认知</div>
+                        <div>${escapeHtml(s.before_state)}</div>
+                      </div>
+                      <div class="shift-col shift-after">
+                        <div style="font-size:10.5px;font-weight:700;margin-bottom:3px;color:var(--ok);">本期突破 / 新决策</div>
+                        <div>${escapeHtml(s.after_state)}</div>
+                      </div>
+                    </div>
+                    ${(s.evidence_quotes || []).length ? `<div style="font-size:11.5px;color:var(--ink-muted);margin-top:6px;">实证锚点：${escapeHtml(s.evidence_quotes.join(' ； '))}</div>` : ''}
+                  </div>
+                `).join('')}
+
+                ${(cog.blindspot_tracker || []).length ? `
+                  <div class="sec-block">
+                    <div class="sec-head"><span class="sec-title">思维盲区消退追踪</span></div>
+                    <div class="sec-content">${cog.blindspot_tracker.map((b) => `【${escapeHtml(b.blindspot_name)} · ${escapeHtml(b.trend)}】${escapeHtml(b.analysis)}\n  ↳ 纠偏处方：${escapeHtml(b.antidote)}`).join('\n\n')}</div>
+                  </div>` : ''}
+
+                ${(cog.crystallized_principles || []).length ? `
+                  <div class="callout">
+                    <div style="font-weight:700;font-size:11.5px;margin-bottom:3px;color:var(--accent);">本期凝结的个人原则</div>
+                    <div>${cog.crystallized_principles.map((p) => `• ${escapeHtml(p)}`).join('<br/>')}</div>
+                  </div>` : ''}
+              </section>
+
+              <!-- Dimension 2: Psychological State -->
+              <section class="paper-card">
+                <div class="card-headline">二、心理状态与情绪能量审计</div>
+                <div class="quote-block">主基调：${escapeHtml(psy.dominant_weather || '-')}</div>
                 <div class="shift-grid">
                   <div class="shift-col shift-before">
-                    <div style="font-size:10.5px;font-weight:700;margin-bottom:3px;color:var(--ink-muted);">过去惯性 / 旧认知</div>
-                    <div>${escapeHtml(s.before_state)}</div>
+                    <div style="font-size:11px;font-weight:700;color:var(--danger);margin-bottom:4px;">主要耗能内耗源</div>
+                    <div>${(psy.trigger_audit?.energy_drainers || ['暂无明显耗能记录']).map((x) => `• ${escapeHtml(x)}`).join('<br/>')}</div>
                   </div>
                   <div class="shift-col shift-after">
-                    <div style="font-size:10.5px;font-weight:700;margin-bottom:3px;color:var(--ok);">本期突破 / 新决策</div>
-                    <div>${escapeHtml(s.after_state)}</div>
+                    <div style="font-size:11px;font-weight:700;color:var(--ok);margin-bottom:4px;">真实回血心流源</div>
+                    <div>${(psy.trigger_audit?.energy_chargers || ['暂无记录']).map((x) => `• ${escapeHtml(x)}`).join('<br/>')}</div>
                   </div>
                 </div>
-                ${(s.evidence_quotes || []).length ? `<div style="font-size:11.5px;color:var(--ink-muted);margin-top:6px;">实证锚点：${escapeHtml(s.evidence_quotes.join(' ； '))}</div>` : ''}
-              </div>
-            `).join('')}
-
-            ${(cog.blindspot_tracker || []).length ? `
-              <div class="sec-block">
-                <div class="sec-head"><span class="sec-title">思维盲区消退追踪</span></div>
-                <div class="sec-content">${cog.blindspot_tracker.map((b) => `【${escapeHtml(b.blindspot_name)} · ${escapeHtml(b.trend)}】${escapeHtml(b.analysis)}\n  ↳ 纠偏处方：${escapeHtml(b.antidote)}`).join('\n\n')}</div>
-              </div>` : ''}
-
-            ${(cog.crystallized_principles || []).length ? `
-              <div class="callout">
-                <div style="font-weight:700;font-size:11.5px;margin-bottom:3px;color:var(--accent);">本期凝结的个人原则</div>
-                <div>${cog.crystallized_principles.map((p) => `• ${escapeHtml(p)}`).join('<br/>')}</div>
-              </div>` : ''}
-          </section>
-
-          <!-- Dimension 2: Psychological State -->
-          <section class="paper-card">
-            <div class="card-headline">二、心理状态与情绪能量审计</div>
-            <div class="quote-block">主基调：${escapeHtml(psy.dominant_weather || '-')}</div>
-            <div class="shift-grid">
-              <div class="shift-col shift-before">
-                <div style="font-size:11px;font-weight:700;color:var(--danger);margin-bottom:4px;">主要耗能内耗源</div>
-                <div>${(psy.trigger_audit?.energy_drainers || ['暂无明显耗能记录']).map((x) => `• ${escapeHtml(x)}`).join('<br/>')}</div>
-              </div>
-              <div class="shift-col shift-after">
-                <div style="font-size:11px;font-weight:700;color:var(--ok);margin-bottom:4px;">真实回血心流源</div>
-                <div>${(psy.trigger_audit?.energy_chargers || ['暂无记录']).map((x) => `• ${escapeHtml(x)}`).join('<br/>')}</div>
-              </div>
-            </div>
-            <div class="sec-block">
-              <div class="sec-head"><span class="sec-title">情绪恢复力变化 & 人际边界复盘</span></div>
-              <div class="sec-content">${escapeHtml(psy.trigger_audit?.recovery_upgrade || '')}\n\n${escapeHtml(psy.interpersonal_review || '')}</div>
-            </div>
-          </section>
-
-          <!-- Dimension 3: Idea & Monetization Execution -->
-          <section class="paper-card">
-            <div class="card-headline">三、商业 Idea 与搞钱执行落地追踪</div>
-            ${(exe.project_movements || []).map((pm) => `
-              <div class="sec-block">
-                <div class="badge-row" style="margin-bottom:4px;">
-                  <span style="font-size:13px;font-weight:700;">《${escapeHtml(pm.title)}》</span>
-                  <span class="tag tag-p2">${escapeHtml(cleanLabel(pm.from_stage))} ➔ ${escapeHtml(cleanLabel(pm.to_stage))}</span>
+                <div class="sec-block">
+                  <div class="sec-head"><span class="sec-title">情绪恢复力变化 & 人际边界复盘</span></div>
+                  <div class="sec-content">${escapeHtml(psy.trigger_audit?.recovery_upgrade || '')}\n\n${escapeHtml(psy.interpersonal_review || '')}</div>
                 </div>
-                <div class="sec-content">${escapeHtml(pm.verdict)}</div>
-              </div>
-            `).join('')}
-            <div class="sec-block">
-              <div class="sec-head"><span class="sec-title">执行力冷酷诊断</span></div>
-              <div class="sec-content">${escapeHtml(exe.execution_diagnosis || '')}</div>
-            </div>
-            ${(exe.zombie_ideas_to_kill || []).length ? `
-              <div class="sec-block">
-                <div class="sec-head"><span class="sec-title" style="color:var(--danger);">建议果断冷冻止损的点子</span></div>
-                <div class="sec-content">${exe.zombie_ideas_to_kill.map((z) => `• ${escapeHtml(z)}`).join('\n')}</div>
-              </div>` : ''}
-            ${exe.highest_roi_bet ? `
-              <div class="callout callout-ok">
-                <div style="font-weight:700;font-size:11.5px;margin-bottom:3px;color:var(--ok);">下阶段唯一最高赔率主线（集中 80% 精力）</div>
-                <div>${escapeHtml(exe.highest_roi_bet)}</div>
-              </div>` : ''}
-          </section>
-
-          <!-- Cross-Domain Insight & Carryover -->
-          <section class="paper-card">
-            <div class="card-headline">四、跨维度联动洞察 & 下期追踪锚点</div>
-            <div class="quote-block">${escapeHtml(rep.cross_domain_insight || '')}</div>
-            <div class="sec-block">
-              <div class="sec-head"><span class="sec-title">已写入下期复盘自动核验清单（Carryover）</span></div>
-              <div class="sec-content">【待破局卡点】${(carry.unresolved_bottlenecks || []).join('；') || '无'}\n【承诺 MVP】${(carry.committed_mvp_flags || []).join('；') || '无'}\n【停止内耗清单】${(carry.stop_doing_list || []).join('；') || '无'}</div>
+              </section>
             </div>
 
-            <div>
-              <label class="field-label">我的当期手记批注（写给未来的自己）</label>
-              <textarea class="textarea" id="inpReviewPostscript" style="min-height:76px;" placeholder="读完这份周期对比报告，写下你此刻的真实感受或决心...">${escapeHtml(current.postscript || '')}</textarea>
-              <button class="btn" style="margin-top:7px;" id="btnSavePostscript" data-rev-id="${current.id}">保存手记批注</button>
+            <div class="review-col">
+              <!-- Dimension 3: Idea & Monetization Execution -->
+              <section class="paper-card">
+                <div class="card-headline">三、商业 Idea 与搞钱执行落地追踪</div>
+                ${(exe.project_movements || []).map((pm) => `
+                  <div class="sec-block">
+                    <div class="badge-row" style="margin-bottom:4px;">
+                      <span style="font-size:13px;font-weight:700;">《${escapeHtml(pm.title)}》</span>
+                      <span class="tag tag-p2">${escapeHtml(cleanLabel(pm.from_stage))} ➔ ${escapeHtml(cleanLabel(pm.to_stage))}</span>
+                    </div>
+                    <div class="sec-content">${escapeHtml(pm.verdict)}</div>
+                  </div>
+                `).join('')}
+                <div class="sec-block">
+                  <div class="sec-head"><span class="sec-title">执行力冷酷诊断</span></div>
+                  <div class="sec-content">${escapeHtml(exe.execution_diagnosis || '')}</div>
+                </div>
+                ${(exe.zombie_ideas_to_kill || []).length ? `
+                  <div class="sec-block">
+                    <div class="sec-head"><span class="sec-title" style="color:var(--danger);">建议果断冷冻止损的点子</span></div>
+                    <div class="sec-content">${exe.zombie_ideas_to_kill.map((z) => `• ${escapeHtml(z)}`).join('\n')}</div>
+                  </div>` : ''}
+                ${exe.highest_roi_bet ? `
+                  <div class="callout callout-ok">
+                    <div style="font-weight:700;font-size:11.5px;margin-bottom:3px;color:var(--ok);">下阶段唯一最高赔率主线（集中 80% 精力）</div>
+                    <div>${escapeHtml(exe.highest_roi_bet)}</div>
+                  </div>` : ''}
+              </section>
+
+              <!-- Cross-Domain Insight & Carryover -->
+              <section class="paper-card">
+                <div class="card-headline">四、跨维度联动洞察 & 下期追踪锚点</div>
+                <div class="quote-block">${escapeHtml(rep.cross_domain_insight || '')}</div>
+                <div class="sec-block">
+                  <div class="sec-head"><span class="sec-title">已写入下期复盘自动核验清单（Carryover）</span></div>
+                  <div class="sec-content">【待破局卡点】${(carry.unresolved_bottlenecks || []).join('；') || '无'}\n【承诺 MVP】${(carry.committed_mvp_flags || []).join('；') || '无'}\n【停止内耗清单】${(carry.stop_doing_list || []).join('；') || '无'}</div>
+                </div>
+
+                <div>
+                  <label class="field-label">我的当期手记批注（写给未来的自己）</label>
+                  <textarea class="textarea" id="inpReviewPostscript" style="min-height:80px;" placeholder="读完这份周期对比报告，写下你此刻的真实感受或决心...">${escapeHtml(current.postscript || '')}</textarea>
+                  <button class="btn btn-primary" style="margin-top:8px;" id="btnSavePostscript" data-rev-id="${current.id}">保存手记批注</button>
+                </div>
+              </section>
             </div>
-          </section>
+          </div>
         `;
       }
 
       ws.innerHTML = `
-        <div class="feed-list">
+        <div class="feed-list reviews-container">
           <div class="review-toolbar">
             <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-size:12px;font-weight:700;">历史存档：</span>
+              <span style="font-size:12.5px;font-weight:700;">历史复盘归档：</span>
               <select class="native-select" id="selReviewArchive">
                 ${matching.length
-                  ? matching.map((r) => `<option value="${r.id}" ${current && r.id === current.id ? 'selected' : ''}>${r.periodKey} · ${r.headline.slice(0, 12)}</option>`).join('')
+                  ? matching.map((r) => `<option value="${r.id}" ${current && r.id === current.id ? 'selected' : ''}>${r.periodKey} · ${r.headline.slice(0, 16)}</option>`).join('')
                   : `<option value="">暂无存档</option>`}
               </select>
             </div>
@@ -2331,45 +3897,246 @@
       }
     }
 
-    // ================= NAVIGATION & CONTROLS =================
-    document.getElementById('spaceNav').onclick = (e) => {
-      const btn = e.target.closest('.space-btn');
-      if (!btn) return;
+    // ================= GLOBAL COMMAND & SEARCH PALETTE (⌘K) =================
+    const cmdModal = document.getElementById('cmdModal');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdResults = document.getElementById('cmdResults');
+    let cmdList = [];
+    let cmdSelectedIdx = 0;
+
+    function openCommandPalette() {
+      cmdModal.classList.add('open');
+      cmdInput.value = '';
+      cmdSelectedIdx = 0;
+      renderCommandResults();
+      setTimeout(() => cmdInput.focus(), 50);
+    }
+
+    function closeCommandPalette() {
+      cmdModal.classList.remove('open');
+    }
+
+    function renderCommandResults() {
+      const q = cmdInput.value.trim().toLowerCase();
+      cmdList = [];
+
+      if (!q) {
+        cmdList = [
+          { type: '快捷指令', title: '记一笔闪念（AI 自动分流）', sub: '支持英语语料 / 技术搞钱点子 / 随想', run: () => openCaptureSheet('auto') },
+          { type: '快捷指令', title: '随机漫步重温一条过往随想', sub: '跳转至随想馆并随机抽卡', run: () => { activeSpace = 'reflections'; triggerRandomReflection(); } },
+          { type: '快捷指令', title: '批量导入历史英语笔记', sub: '零飞书自动化额度并发导入', run: () => document.getElementById('batchModal').classList.add('open') },
+          { type: '快捷指令', title: '前往周期进化复盘看板', sub: '月度 / 季度 / 年度双窗口对比', run: () => { activeSpace = 'reviews'; renderAll(); } },
+          ...THEMES.map((t) => ({
+            type: '切换主题',
+            title: `应用配色：${t.name}`,
+            sub: t.sub,
+            run: () => { applyTheme(t.id); showToast(`已切换为「${t.name}」`); },
+          })),
+        ];
+      } else {
+        corpusCards
+          .filter((c) => c.raw.toLowerCase().includes(q) || (c.intent || '').toLowerCase().includes(q))
+          .slice(0, 10)
+          .forEach((c) => {
+            cmdList.push({
+              type: '语料闪卡',
+              title: c.raw,
+              sub: `${c.intent || ''} · ${c.level}`,
+              run: () => {
+                activeSpace = 'corpus';
+                corpusMode = 'all_browse';
+                renderAll();
+                const deck = getActiveCorpusList();
+                const idx = deck.findIndex((x) => x.id === c.id);
+                if (idx >= 0) currentIndex = idx;
+                isFlipped = false;
+                renderAll();
+              },
+            });
+          });
+
+        ideaItems
+          .filter((it) => (it.title || '').toLowerCase().includes(q) || (it.raw || '').toLowerCase().includes(q))
+          .slice(0, 6)
+          .forEach((it) => {
+            cmdList.push({
+              type: '灵感实验',
+              title: it.title,
+              sub: `${cleanLabel(it.status)} · 评分 ${it.score || '-'}`,
+              run: () => {
+                activeSpace = 'ideas';
+                ideaFilter = 'all';
+                selectedIdeaId = it.id;
+                renderAll();
+              },
+            });
+          });
+
+        reflectionItems
+          .filter((r) => (r.thesis || '').toLowerCase().includes(q) || (r.raw || '').toLowerCase().includes(q))
+          .slice(0, 6)
+          .forEach((r) => {
+            cmdList.push({
+              type: '随想感悟',
+              title: r.thesis || r.raw.slice(0, 24),
+              sub: cleanLabel(r.dimension),
+              run: () => {
+                activeSpace = 'reflections';
+                reflectionFilter = 'all';
+                selectedReflectionId = r.id;
+                renderAll();
+              },
+            });
+          });
+      }
+
+      if (cmdSelectedIdx >= cmdList.length) cmdSelectedIdx = 0;
+
+      cmdResults.innerHTML = cmdList.length
+        ? cmdList.map((item, idx) => `
+            <button type="button" class="cmd-item ${idx === cmdSelectedIdx ? 'selected' : ''}" data-cidx="${idx}">
+              <div style="min-width:0;">
+                <div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
+                <div style="font-size:11.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.sub)}</div>
+              </div>
+              <span class="tag tag-neutral" style="flex-shrink:0;">${escapeHtml(item.type)}</span>
+            </button>
+          `).join('')
+        : `<div style="padding:24px;text-align:center;font-size:13px;color:var(--ink-muted);">未找到匹配的语料、灵感或随想</div>`;
+
+      cmdResults.querySelectorAll('[data-cidx]').forEach((btn) => {
+        btn.onclick = () => {
+          const picked = cmdList[Number(btn.dataset.cidx)];
+          closeCommandPalette();
+          if (picked) picked.run();
+        };
+      });
+    }
+
+    cmdInput.addEventListener('input', () => { cmdSelectedIdx = 0; renderCommandResults(); });
+    cmdInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx + 1) % Math.max(1, cmdList.length);
+        renderCommandResults();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx - 1 + Math.max(1, cmdList.length)) % Math.max(1, cmdList.length);
+        renderCommandResults();
+      } else if (e.key === 'Enter' && cmdList[cmdSelectedIdx]) {
+        e.preventDefault();
+        const picked = cmdList[cmdSelectedIdx];
+        closeCommandPalette();
+        picked.run();
+      } else if (e.key === 'Escape') {
+        closeCommandPalette();
+      }
+    });
+    cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) closeCommandPalette(); });
+
+    // ================= NAVIGATION, SIDEBAR & KEYBOARD CONTROLS =================
+    function switchSpace(sp) {
       stopAudio();
-      activeSpace = btn.dataset.space;
+      activeSpace = sp;
       randomSpotlightId = null;
       renderAll();
+    }
+
+    document.getElementById('spaceNav').onclick = (e) => {
+      const btn = e.target.closest('.space-btn');
+      if (btn) switchSpace(btn.dataset.space);
+    };
+    document.getElementById('deskSpaceNav').onclick = (e) => {
+      const btn = e.target.closest('.side-nav-btn');
+      if (btn) switchSpace(btn.dataset.space);
     };
 
     document.getElementById('refreshBtn').onclick = () => loadBootstrap(false);
+    document.getElementById('deskRefreshBtn').onclick = () => loadBootstrap(false);
+    document.getElementById('deskCmdBtn').onclick = openCommandPalette;
+    document.getElementById('deskCaptureBtn').onclick = () => openCaptureSheet('auto');
+    document.getElementById('deskBatchBtn').onclick = () => document.getElementById('batchModal').classList.add('open');
+    document.getElementById('deskHelpBtn').onclick = () => document.getElementById('helpModal').classList.add('open');
+    document.getElementById('closeHelpBtn').onclick = () => document.getElementById('helpModal').classList.remove('open');
 
-    const accentBtn = document.getElementById('accentBtn');
-    const accentLabel = document.getElementById('accentLabel');
-    function syncAccentLabel() { accentLabel.textContent = ttsLang === 'en-GB' ? '英音 UK' : '美音 US'; }
+    function syncAccentLabel() {
+      const txt = ttsLang === 'en-GB' ? '英音 UK' : '美音 US';
+      document.getElementById('accentLabel').textContent = txt;
+      document.getElementById('deskAccentBtn').textContent = txt;
+    }
     syncAccentLabel();
-    accentBtn.onclick = () => {
+
+    function toggleAccent() {
       ttsLang = ttsLang === 'en-US' ? 'en-GB' : 'en-US';
       localStorage.setItem('corpus_tts_lang', ttsLang);
       syncAccentLabel();
       showToast(ttsLang === 'en-GB' ? '已切换为英式发音' : '已切换为美式发音');
-    };
+    }
+    document.getElementById('accentBtn').onclick = toggleAccent;
+    document.getElementById('deskAccentBtn').onclick = toggleAccent;
+
+    // Re-adapt layout cleanly when resizing across desktop/mobile breakpoint
+    window.matchMedia('(min-width: 960px)').addEventListener('change', () => renderAll());
 
     window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdModal.classList.contains('open')) closeCommandPalette();
+        else openCommandPalette();
+        return;
+      }
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        return;
+      }
       if (document.querySelector('.modal-backdrop.open')) return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-      if (activeSpace !== 'corpus') return;
-      if (e.code === 'Space' || e.code === 'Enter') {
+
+      if (e.key.toLowerCase() === 'n') {
         e.preventDefault();
-        isFlipped = !isFlipped;
-        document.getElementById('cardScene')?.classList.toggle('is-flipped', isFlipped);
-      } else if (e.key === '1') submitCorpusReview('forgot');
-      else if (e.key === '2') submitCorpusReview('fuzzy');
-      else if (e.key === '3') submitCorpusReview('know');
-      else if (e.key.toLowerCase() === 'r') {
-        const d = getCorpusDeck();
-        if (d[currentIndex]) playAttachmentOrTts(d[currentIndex]);
-      } else if (e.key.toLowerCase() === 'z' && !document.getElementById('undoBtn').disabled) {
-        document.getElementById('undoBtn').click();
+        openCaptureSheet('auto');
+        return;
+      }
+      if (e.key === '?') {
+        e.preventDefault();
+        document.getElementById('helpModal').classList.add('open');
+        return;
+      }
+
+      if (activeSpace === 'corpus') {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          isFlipped = !isFlipped;
+          document.getElementById('cardScene')?.classList.toggle('is-flipped', isFlipped);
+        } else if (e.key === '1') submitCorpusReview('forgot');
+        else if (e.key === '2') submitCorpusReview('fuzzy');
+        else if (e.key === '3') submitCorpusReview('know');
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepBrowseCard(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepBrowseCard(-1); }
+        else if (e.key.toLowerCase() === 'r') {
+          const d = getActiveCorpusList();
+          if (d[currentIndex]) playAttachmentOrTts(d[currentIndex]);
+        } else if (e.key.toLowerCase() === 'z') {
+          triggerOptimisticUndo();
+        }
+      } else if (activeSpace === 'reflections' && isDesktopViewport()) {
+        if (e.key === 'ArrowDown' || e.key.toLowerCase() === 'j') {
+          e.preventDefault();
+          const list = getFilteredReflections();
+          const idx = list.findIndex((x) => x.id === selectedReflectionId);
+          if (list.length) {
+            selectedReflectionId = list[(idx + 1) % list.length].id;
+            renderReflectionsWorkspace();
+          }
+        } else if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const list = getFilteredReflections();
+          const idx = list.findIndex((x) => x.id === selectedReflectionId);
+          if (list.length) {
+            selectedReflectionId = list[(idx - 1 + list.length) % list.length].id;
+            renderReflectionsWorkspace();
+          }
+        }
       }
     });
 
@@ -2392,7 +4159,7 @@
       captureMode = defaultMode;
       syncCaptureFormUI();
       captureModal.classList.add('open');
-      setTimeout(() => document.getElementById('inpCapRaw').focus(), 120);
+      setTimeout(() => document.getElementById('inpCapRaw').focus(), 100);
     }
 
     document.getElementById('openCaptureBtn').onclick = () => openCaptureSheet('auto');
@@ -2490,12 +4257,14 @@
           showToast('已归入【英语语料库】');
         } else if (res.category === 'idea') {
           ideaItems.unshift(res.item);
+          selectedIdeaId = res.item.id;
           activeSpace = 'ideas';
           ideaFilter = 'all';
           renderAll();
           showToast(`已归入【灵感实验室】· 评分 ${res.item.score || '-'}`);
         } else {
           reflectionItems.unshift(res.item);
+          selectedReflectionId = res.item.id;
           activeSpace = 'reflections';
           reflectionFilter = 'all';
           randomSpotlightId = null;
