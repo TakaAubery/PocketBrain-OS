@@ -1,26 +1,32 @@
 {
-  "name": "PocketBrain OS · 个人全维知识库",
+  "name": "PocketBrain OS · 个人全维第二大脑",
   "short_name": "PocketBrain",
-  "description": "AI 驱动的英语翻转闪卡、技术搞钱灵感库与人生随想复盘馆",
+  "description": "AI 驱动的英语翻转闪卡、技术搞钱灵感库、随想复盘馆与多维周期进化复盘系统",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090E1A",
-  "theme_color": "#090E1A",
+  "background_color": "#FFFCF0",
+  "theme_color": "#FFFCF0",
   "orientation": "portrait",
   "shortcuts": [
     {
-      "name": "⚡ 极速记一笔（AI自动分流）",
+      "name": "极速记一笔（AI自动分流）",
       "short_name": "记一笔",
       "url": "/?capture=1",
-      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "/icon-light.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ],
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "/icon-light.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

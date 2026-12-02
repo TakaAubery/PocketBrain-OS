@@ -1,5 +1,5 @@
 /**
- * PocketBrain-OS · Unified Serverless & Node API Router
+ * PocketBrain-OS · Unified Serverless & Node API Router (v2.0 · 4-Space Edition)
  * Zero external dependencies · 100% environment-variable driven (no hardcoded secrets)
  */
 
@@ -54,6 +54,77 @@ export const PROMPTS = {
     { "raw": "英文表达（若原文附有简短中文释义或错误标注可保留在括号内）", "source": "若原文提到了出处则提取，否则留空字符串" }
   ]
 }`,
+
+  periodicReview: `你是用户的私人终身成长复盘官兼首席战略幕僚（融合认知行为心理学 CBT、斯多葛哲学与硅谷精益创业思维）。
+请基于用户真实的周期记录、确定性统计数据与上期基线，生成一份兼具「锋利实证洞察」与「清晰前后对比进步感」的结构化周期复盘 JSON 报告。
+
+### 核心复盘铁律：
+1. **证据锚定（零幻觉）**：每一项进步、思维转变或盲区诊断，必须引用真实记录的 [MM-DD] 日期与关键词佐证。若某子维度（如人际或情感）本期无记录，直接如实注明“本期未触发相关记录”，严禁凭空编造。
+2. **显式对比（Before -> After 看见微小进步）**：
+   - 若有上期遗留卡点与 Flag，必须逐项核验本期是否破局；
+   - 若为首次建档，对比本期记录中所反映的“旧惯性心态”与“新觉察/新行动”，帮用户清晰看见自己的进化。
+3. **反鸡汤 & 反收藏癖**：心理复盘拆解情绪触发源与恢复速度；商业/Idea 复盘冷酷区分“只记脑洞的多巴胺幻觉”与“真实推向市场验证的闭环执行力”，指出建议冷冻止损的点子与唯一最高赔率主线。
+4. **周期粒度适配**：monthly 聚焦微习惯与 48h MVP 闭环；quarterly 聚焦认知模型跃迁与项目转化漏斗；yearly 聚焦年度人格底色蜕变与可复利资产沉淀。
+
+请严格输出符合以下结构的 JSON 对象：
+{
+  "executive_summary": {
+    "headline": "20字以内的本期进化定调标题",
+    "evolution_verdict": "80~130字总评，点明本期最核心的蜕变与尚存短板",
+    "key_milestones": ["具体进步里程碑1（含日期/事实）", "里程碑2", "里程碑3"]
+  },
+  "cognitive_growth": {
+    "score": 8.4,
+    "mindset_shifts": [
+      {
+        "topic": "议题名称",
+        "before_state": "旧认知/过去惯性反应",
+        "after_state": "本期新认知/新决策动作",
+        "evidence_quotes": ["[MM-DD] 原话或行动证据"],
+        "status": "已破局 | 进化中 | 初步觉察"
+      }
+    ],
+    "blindspot_tracker": [
+      {
+        "blindspot_name": "思维盲区或惯性卡点名",
+        "trend": "明显消退 | 有所改善 | 反复拉锯 | 本期新暴露",
+        "analysis": "成因与本期表现剖析",
+        "antidote": "可执行纠偏动作"
+      }
+    ],
+    "crystallized_principles": ["沉淀出的个人方法论或信条1", "信条2"]
+  },
+  "psychological_state": {
+    "resilience_score": 8.2,
+    "dominant_weather": "情绪气象比喻 + 简明状态描述",
+    "trigger_audit": {
+      "energy_drainers": ["耗能内耗源1"],
+      "energy_chargers": ["回血心流源1"],
+      "recovery_upgrade": "面对焦虑或摩擦时的恢复速度与应对变化评估"
+    },
+    "interpersonal_review": "人际博弈与情感边界专项复盘（无相关记录则如实说明）"
+  },
+  "idea_execution": {
+    "project_movements": [
+      {
+        "title": "项目名",
+        "track": "赛道",
+        "from_stage": "起始状态",
+        "to_stage": "当前状态",
+        "verdict": "推进质量点评与下一步突破口"
+      }
+    ],
+    "execution_diagnosis": "执行力客观诊断（真闭环 vs 收藏吃灰）",
+    "zombie_ideas_to_kill": ["建议冷冻止损的点子（若无则空数组）"],
+    "highest_roi_bet": "下一阶段最值得集中80%火力打穿的唯一主线建议"
+  },
+  "cross_domain_insight": "跨维度洞察：剖析心理能量、英语/学习投入与商业执行力之间的隐秘联动规律",
+  "next_period_carryover": {
+    "unresolved_bottlenecks": ["下期重点攻克的卡点1"],
+    "committed_mvp_flags": ["下期必达成的最小验证目标1"],
+    "stop_doing_list": ["下期停止做的低效内耗行为1"]
+  }
+}`,
 };
 
 export function extractText(val) {
@@ -65,6 +136,15 @@ export function extractText(val) {
   }
   if (typeof val === 'object' && val.text) return String(val.text).trim();
   return '';
+}
+
+function safeJsonParse(str, fallback = null) {
+  if (!str) return fallback;
+  try {
+    return JSON.parse(str);
+  } catch (_) {
+    return fallback;
+  }
 }
 
 function parseXmlTag(xml, tag) {
@@ -118,7 +198,7 @@ export function normalizeCorpus(item) {
     kind: 'corpus',
     raw,
     source: extractText(f['来源锚点']),
-    createdAt: f['记录日期'] || Date.now(),
+    createdAt: Number(f['记录日期']) || Date.now(),
     intent: extractText(f['触发意图']) || parseXmlTag(aiRaw, '意图'),
     analysis,
     sections: parseAnalysisSections(analysis),
@@ -137,6 +217,9 @@ export function normalizeCorpus(item) {
 
 export function normalizeIdea(item) {
   const f = item.fields || {};
+  const createdAt = Number(f['记录时间']) || Date.now();
+  const updatedAt = Number(f['最后推进时间']) || createdAt;
+  const stageHistory = safeJsonParse(extractText(f['状态流转轨迹']), []);
   return {
     id: item.record_id || item.id,
     kind: 'idea',
@@ -149,7 +232,9 @@ export function normalizeIdea(item) {
     critique: extractText(f['AI毒舌评估']),
     mvpAction: extractText(f['48h最小行动']),
     notes: extractText(f['后续追加笔记']),
-    createdAt: f['记录时间'] || Date.now(),
+    createdAt,
+    updatedAt,
+    stageHistory: Array.isArray(stageHistory) ? stageHistory : [],
     audios: mapAttachments(f['语音备忘']),
   };
 }
@@ -166,9 +251,108 @@ export function normalizeReflection(item) {
     starred: Boolean(f['收藏星标']),
     insight: extractText(f['AI镜像洞察']),
     anchor: extractText(f['破局微习惯']),
-    createdAt: f['记录时间'] || Date.now(),
+    createdAt: Number(f['记录时间']) || Date.now(),
     audios: mapAttachments(f['语音独白']),
   };
+}
+
+export function normalizeReview(item) {
+  const f = item.fields || {};
+  return {
+    id: item.record_id || item.id,
+    kind: 'review',
+    periodKey: extractText(f['周期标识']),
+    periodType: extractText(f['周期维度']) || 'monthly',
+    periodStart: extractText(f['起始日期']),
+    periodEnd: extractText(f['结束日期']),
+    comparedPeriodKey: extractText(f['对照基线周期']),
+    headline: extractText(f['阶段进化定调']),
+    cognitiveScore: Number(f['认知破局分'] || 0) || 0,
+    resilienceScore: Number(f['心理韧性分'] || 0) || 0,
+    executionRate: Number(f['搞钱执行转化率'] || 0) || 0,
+    metrics: safeJsonParse(extractText(f['硬指标统计快照']), {}),
+    report: safeJsonParse(extractText(f['完整复盘结构化数据']), null),
+    carryover: safeJsonParse(extractText(f['下期追踪锚点']), null),
+    postscript: extractText(f['我的当期手记批注']),
+    createdAt: Number(f['生成时间']) || Date.now(),
+  };
+}
+
+// Compute exact UTC+8 period boundaries & previous period key
+function resolvePeriodWindow(periodType = 'monthly', customKey = '') {
+  const nowUtc8 = new Date(Date.now() + 8 * 3600 * 1000);
+  let year = nowUtc8.getUTCFullYear();
+  let month = nowUtc8.getUTCMonth() + 1; // 1..12
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const toUtc8Ms = (y, m, d, endOfDay = false) =>
+    Date.UTC(y, m - 1, d, endOfDay ? 23 : 0, endOfDay ? 59 : 0, endOfDay ? 59 : 0, endOfDay ? 999 : 0) -
+    8 * 3600 * 1000;
+  const lastDayOfMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+
+  if (periodType === 'monthly') {
+    const mMatch = customKey.match(/^(\d{4})-M(\d{1,2})$/i);
+    if (mMatch) {
+      year = Number(mMatch[1]);
+      month = Number(mMatch[2]);
+    }
+    const endDay = lastDayOfMonth(year, month);
+    const prevY = month === 1 ? year - 1 : year;
+    const prevM = month === 1 ? 12 : month - 1;
+    return {
+      periodType: 'monthly',
+      periodTypeCn: '月度复盘',
+      periodKey: `${year}-M${pad2(month)}`,
+      prevPeriodKey: `${prevY}-M${pad2(prevM)}`,
+      startStr: `${year}-${pad2(month)}-01`,
+      endStr: `${year}-${pad2(month)}-${pad2(endDay)}`,
+      startMs: toUtc8Ms(year, month, 1, false),
+      endMs: toUtc8Ms(year, month, endDay, true),
+    };
+  }
+
+  if (periodType === 'quarterly') {
+    let q = Math.ceil(month / 3);
+    const qMatch = customKey.match(/^(\d{4})-Q([1-4])$/i);
+    if (qMatch) {
+      year = Number(qMatch[1]);
+      q = Number(qMatch[2]);
+    }
+    const startM = (q - 1) * 3 + 1;
+    const endM = q * 3;
+    const endDay = lastDayOfMonth(year, endM);
+    const prevY = q === 1 ? year - 1 : year;
+    const prevQ = q === 1 ? 4 : q - 1;
+    return {
+      periodType: 'quarterly',
+      periodTypeCn: '季度复盘',
+      periodKey: `${year}-Q${q}`,
+      prevPeriodKey: `${prevY}-Q${prevQ}`,
+      startStr: `${year}-${pad2(startM)}-01`,
+      endStr: `${year}-${pad2(endM)}-${pad2(endDay)}`,
+      startMs: toUtc8Ms(year, startM, 1, false),
+      endMs: toUtc8Ms(year, endM, endDay, true),
+    };
+  }
+
+  // yearly
+  const yMatch = customKey.match(/^(\d{4})(?:-Y\d{4})?$/i) || customKey.match(/^(\d{4})-Y(\d{4})$/i);
+  if (yMatch) year = Number(yMatch[1]);
+  return {
+    periodType: 'yearly',
+    periodTypeCn: '年度复盘',
+    periodKey: `${year}-Y${year}`,
+    prevPeriodKey: `${year - 1}-Y${year - 1}`,
+    startStr: `${year}-01-01`,
+    endStr: `${year}-12-31`,
+    startMs: toUtc8Ms(year, 1, 1, false),
+    endMs: toUtc8Ms(year, 12, 31, true),
+  };
+}
+
+function fmtMmDd(ms) {
+  const d = new Date(Number(ms) + 8 * 3600 * 1000);
+  return `${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
 }
 
 function jsonResp(status, obj) {
@@ -191,6 +375,7 @@ export async function handleApiRequest(request, env) {
     const TBL_CORPUS = (env.TABLE_ID_CORPUS || env.FEISHU_TABLE_ID || '').trim();
     const TBL_IDEAS = (env.TABLE_ID_IDEAS || '').trim();
     const TBL_REFLECTIONS = (env.TABLE_ID_REFLECTIONS || '').trim();
+    const TBL_REVIEWS = (env.TABLE_ID_REVIEWS || '').trim();
     const DEEPSEEK_API_KEY = (env.DEEPSEEK_API_KEY || '').trim();
     const ACCESS_PIN = (env.ACCESS_PIN || '').trim();
 
@@ -240,7 +425,7 @@ export async function handleApiRequest(request, env) {
     }
 
     async function callDeepSeek(systemPrompt, userContent, jsonMode = false) {
-      if (!DEEPSEEK_API_KEY) return null;
+      if (!DEEPSEEK_API_KEY) throw new Error('尚未配置 DEEPSEEK_API_KEY');
       const payload = {
         model: 'deepseek-chat',
         temperature: jsonMode ? 0.25 : 0.3,
@@ -282,59 +467,42 @@ export async function handleApiRequest(request, env) {
       }
       if (xml) baseFields['AI原始返回'] = xml;
 
-      // Support both Formula-column tables (owner setup) and Native-text-column tables (client script setup)
-      const richFields = xml
-        ? {
-            ...baseFields,
-            '触发意图': parseXmlTag(xml, '意图'),
-            '地道表达与纠错解析': parseXmlTag(xml, '解析'),
-            '核心模块': parseXmlTag(xml, '模块'),
-            '题材与语域': parseXmlTag(xml, '题材'),
-            '初始优先级': parseXmlTag(xml, '优先级'),
-            '动态优先级': parseXmlTag(xml, '优先级') || 'P1-高频话题',
-            '今日状态': '🔥 今日待刷',
-          }
-        : baseFields;
+      const d = await feishuJson(`${tblUrl(TBL_CORPUS)}/records`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: baseFields }),
+      });
 
-      try {
-        const d = await feishuJson(`${tblUrl(TBL_CORPUS)}/records`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fields: baseFields }),
-        });
-        // Check if table uses native text columns (where formula didn't populate 触发意图)
-        if (xml && d.record?.fields && !d.record.fields['触发意图']) {
-          try {
-            await feishuJson(`${tblUrl(TBL_CORPUS)}/records/${d.record.record_id}`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                fields: {
-                  '触发意图': richFields['触发意图'],
-                  '地道表达与纠错解析': richFields['地道表达与纠错解析'],
-                  '核心模块': richFields['核心模块'],
-                  '题材与语域': richFields['题材与语域'],
-                  '初始优先级': richFields['初始优先级'],
-                  '动态优先级': richFields['动态优先级'],
-                  '今日状态': '🔥 今日待刷',
-                },
-              }),
-            });
-          } catch (_) {
-            // Formula columns are read-only; safe to ignore!
-          }
-        }
-        return normalizeCorpus(d.record);
-      } catch (err) {
-        throw err;
+      if (xml && d.record?.fields && !d.record.fields['触发意图']) {
+        try {
+          await feishuJson(`${tblUrl(TBL_CORPUS)}/records/${d.record.record_id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                '触发意图': parseXmlTag(xml, '意图'),
+                '地道表达与纠错解析': parseXmlTag(xml, '解析'),
+                '核心模块': parseXmlTag(xml, '模块'),
+                '题材与语域': parseXmlTag(xml, '题材'),
+                '初始优先级': parseXmlTag(xml, '优先级'),
+                '动态优先级': parseXmlTag(xml, '优先级') || 'P1-高频话题',
+                '今日状态': '🔥 今日待刷',
+              },
+            }),
+          });
+        } catch (_) {}
       }
+      return normalizeCorpus(d.record);
     }
 
     async function insertIdeaRecord({ raw, context, fileTokens, aiData }) {
       if (!TBL_IDEAS) throw new Error('尚未配置 TABLE_ID_IDEAS，请先运行初始化脚本');
+      const now = Date.now();
       const fields = {
         '灵感原话': raw,
         '推进状态': '🌱 刚冒头',
+        '最后推进时间': now,
+        '状态流转轨迹': JSON.stringify([{ from: '新建', to: '🌱 刚冒头', at: fmtMmDd(now), ts: now }]),
       };
       if (context) fields['触发场景'] = context;
       if (Array.isArray(fileTokens) && fileTokens.length > 0) {
@@ -387,18 +555,23 @@ export async function handleApiRequest(request, env) {
 
     // ================= ROUTES =================
 
-    // 1. GET /api/bootstrap — load all 3 spaces in parallel
+    // 1. GET /api/bootstrap — load all 4 spaces in parallel
     if (request.method === 'GET' && pathname === '/api/bootstrap') {
-      const [rawCorpus, rawIdeas, rawReflections] = await Promise.all([
+      const [rawCorpus, rawIdeas, rawReflections, rawReviews] = await Promise.all([
         listAllRecords(TBL_CORPUS),
         listAllRecords(TBL_IDEAS).catch(() => []),
         listAllRecords(TBL_REFLECTIONS).catch(() => []),
+        listAllRecords(TBL_REVIEWS).catch(() => []),
       ]);
       return jsonResp(200, {
         ok: true,
         corpus: rawCorpus.map(normalizeCorpus).filter((x) => x.raw.length > 0),
         ideas: rawIdeas.map(normalizeIdea).filter((x) => x.raw.length > 0),
         reflections: rawReflections.map(normalizeReflection).filter((x) => x.raw.length > 0),
+        reviews: rawReviews
+          .map(normalizeReview)
+          .filter((x) => x.periodKey.length > 0)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)),
       });
     }
 
@@ -409,13 +582,13 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true, total: cards.length, cards });
     }
 
-    // 2. POST /api/capture — Unified Quick Capture (supports mode: auto | corpus | idea | reflection)
+    // 2. POST /api/capture — Unified Quick Capture
     if (request.method === 'POST' && (pathname === '/api/capture' || pathname === '/api/cards')) {
       const body = await request.json();
       const raw = String(body.raw || '').trim();
       const context = String(body.context ?? body.source ?? '').trim();
       const fileTokens = Array.isArray(body.fileTokens) ? body.fileTokens : [];
-      let mode = pathname === '/api/cards' ? 'corpus' : (body.mode || 'auto');
+      const mode = pathname === '/api/cards' ? 'corpus' : (body.mode || 'auto');
 
       if (!raw) return jsonResp(400, { ok: false, message: '请输入要记录的内容' });
 
@@ -563,14 +736,28 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true, card: normalizeCorpus(refreshed.record) });
     }
 
-    // 7. Idea Status / Notes Update & Delete
+    // 7. Idea Status / Notes Update (with Stage Transition Audit Trail!) & Delete
     const ideaUpdateMatch = pathname.match(/^\/api\/ideas\/([a-zA-Z0-9_-]+)\/update$/);
     if (request.method === 'POST' && ideaUpdateMatch) {
       const recId = ideaUpdateMatch[1];
       const body = await request.json();
-      const fields = {};
-      if (body.status) fields['推进状态'] = body.status;
+      const existingData = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`);
+      const existingIdea = normalizeIdea(existingData.record);
+
+      const now = Date.now();
+      const fields = { '最后推进时间': now };
+      if (body.status) {
+        fields['推进状态'] = body.status;
+        if (body.status !== existingIdea.status) {
+          const nextHist = [
+            ...existingIdea.stageHistory,
+            { from: existingIdea.status, to: body.status, at: fmtMmDd(now), ts: now },
+          ];
+          fields['状态流转轨迹'] = JSON.stringify(nextHist);
+        }
+      }
       if (body.notes !== undefined) fields['后续追加笔记'] = String(body.notes);
+
       await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -608,7 +795,195 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true });
     }
 
-    // 9. Bulk Import (Extract & Batch)
+    // 9. PERIODIC MULTI-DIMENSIONAL REVIEW ENGINE (Monthly / Quarterly / Yearly)
+    if (request.method === 'POST' && pathname === '/api/reviews/generate') {
+      if (!TBL_REVIEWS) {
+        return jsonResp(400, { ok: false, message: '尚未配置 TABLE_ID_REVIEWS，请先运行 npm run init-feishu' });
+      }
+      const body = await request.json();
+      const win = resolvePeriodWindow(body.periodType || 'monthly', body.periodKey || '');
+
+      const [rawCorpus, rawIdeas, rawReflections, rawReviews] = await Promise.all([
+        listAllRecords(TBL_CORPUS),
+        listAllRecords(TBL_IDEAS).catch(() => []),
+        listAllRecords(TBL_REFLECTIONS).catch(() => []),
+        listAllRecords(TBL_REVIEWS).catch(() => []),
+      ]);
+
+      const allCorpus = rawCorpus.map(normalizeCorpus).filter((x) => x.raw.length > 0);
+      const allIdeas = rawIdeas.map(normalizeIdea).filter((x) => x.raw.length > 0);
+      const allReflections = rawReflections.map(normalizeReflection).filter((x) => x.raw.length > 0);
+      const allReviews = rawReviews.map(normalizeReview);
+
+      const inWin = (ts) => Number(ts) >= win.startMs && Number(ts) <= win.endMs;
+
+      const periodReflections = allReflections
+        .filter((r) => inWin(r.createdAt))
+        .sort((a, b) => a.createdAt - b.createdAt);
+
+      const periodIdeas = allIdeas
+        .filter((it) => inWin(it.createdAt) || inWin(it.updatedAt))
+        .sort((a, b) => a.createdAt - b.createdAt);
+
+      const periodCorpusNew = allCorpus.filter((c) => inWin(c.createdAt)).length;
+      const periodCorpusReviewed = allCorpus.filter((c) => c.lastReview && inWin(c.lastReview)).length;
+
+      if (periodReflections.length === 0 && periodIdeas.length === 0) {
+        return jsonResp(400, {
+          ok: false,
+          message: `${win.periodKey}（${win.startStr} ~ ${win.endStr}）暂无随想或灵感记录，先记录几条再来生成复盘吧！`,
+        });
+      }
+
+      const prevReview = allReviews.find((r) => r.periodKey === win.prevPeriodKey) || null;
+      const existingSamePeriod = allReviews.find((r) => r.periodKey === win.periodKey) || null;
+
+      // Deterministic Pre-Aggregation
+      const countDim = (kw) => periodReflections.filter((r) => r.dimension.includes(kw)).length;
+      const newIdeasCount = periodIdeas.filter((it) => inWin(it.createdAt)).length;
+      const stageValidating = periodIdeas.filter((it) => it.status.includes('验证中')).length;
+      const stageExecuting = periodIdeas.filter((it) => it.status.includes('实操推进')).length;
+      const stageShipped = periodIdeas.filter((it) => it.status.includes('已落地')).length;
+      const stageFrozen = periodIdeas.filter((it) => it.status.includes('冷冻')).length;
+      const progressedCount = stageValidating + stageExecuting + stageShipped;
+      const nonFrozenTotal = Math.max(1, periodIdeas.length - stageFrozen);
+      const executionRate = periodIdeas.length > 0 ? Math.round((progressedCount / nonFrozenTotal) * 100) : 0;
+      const stalledCount = allIdeas.filter(
+        (it) => it.status.includes('刚冒头') && Date.now() - it.createdAt > 14 * 86400 * 1000
+      ).length;
+
+      const prevRefCnt = prevReview?.metrics?.reflection_count ?? null;
+      const prevExecRate = prevReview?.executionRate ?? null;
+
+      const metrics = {
+        reflection_count: periodReflections.length,
+        reflection_delta: prevRefCnt != null ? periodReflections.length - prevRefCnt : 0,
+        starred_count: periodReflections.filter((r) => r.starred).length,
+        dim_interpersonal: countDim('人际'),
+        dim_emotion: countDim('情感'),
+        dim_self: countDim('觉察'),
+        dim_model: countDim('认知'),
+        dim_vent: countDim('树洞'),
+        ideas_active_total: periodIdeas.length,
+        ideas_new: newIdeasCount,
+        ideas_progressed: progressedCount,
+        stage_validating: stageValidating,
+        stage_executing: stageExecuting,
+        stage_shipped: stageShipped,
+        stage_frozen: stageFrozen,
+        ideas_stalled_14d: stalledCount,
+        execution_rate: executionRate,
+        execution_rate_delta: prevExecRate != null ? executionRate - prevExecRate : 0,
+        corpus_new: periodCorpusNew,
+        corpus_reviewed: periodCorpusReviewed,
+      };
+
+      // Assemble Dual-Window Context Payload
+      const refLines = periodReflections
+        .slice(0, 80)
+        .map(
+          (r) =>
+            `- [${fmtMmDd(r.createdAt)}] (维度:${r.dimension}${r.context ? ' | 场景:' + r.context : ''}${r.starred ? ' | ⭐星标信条' : ''})\n  原话：${r.raw}\n  当时命题与口诀：${r.thesis} -> ${r.anchor}`
+        )
+        .join('\n');
+
+      const ideaLines = periodIdeas
+        .slice(0, 50)
+        .map((it) => {
+          const firstStage = it.stageHistory?.[0]?.to || '🌱 刚冒头';
+          return `- [${fmtMmDd(it.createdAt)}] 《${it.title}》 (赛道:${it.track} | 初评:${it.score}分 | 阶段流转:${firstStage} ➔ ${it.status})\n  原话：${it.raw}\n  进展笔记：${it.notes || '暂无推进笔记'}`;
+        })
+        .join('\n');
+
+      const userPayload = `【复盘任务元数据】
+- 当前复盘周期：${win.periodKey}（粒度：${win.periodTypeCn}，${win.startStr} 至 ${win.endStr}）
+- 对照基线周期：${prevReview ? prevReview.periodKey : '无上期存档（首次基线建档，请重点对比本期内的旧惯性与新突破）'}
+
+【一、 代码实算硬指标与环比变化】
+- 随想复盘记录：本期 ${metrics.reflection_count} 条（较上期变化: ${metrics.reflection_delta >= 0 ? '+' : ''}${metrics.reflection_delta}）
+  - 维度分布：人际博弈 ${metrics.dim_interpersonal} | 情感关系 ${metrics.dim_emotion} | 自我觉察 ${metrics.dim_self} | 认知模型 ${metrics.dim_model} | 情绪树洞 ${metrics.dim_vent}
+  - 星标核心信条：${metrics.starred_count} 条
+- 商业与技术 Idea 漏斗：
+  - 本期涉及项目 ${metrics.ideas_active_total} 个（新捕捉 ${metrics.ideas_new} 个）
+  - 实质推进项目 ${metrics.ideas_progressed} 个（验证中 ${metrics.stage_validating} | 实操推进 ${metrics.stage_executing} | 已落地 ${metrics.stage_shipped} | 冷冻止损 ${metrics.stage_frozen}）
+  - 超过14天未推进的吃灰点子：${metrics.ideas_stalled_14d} 个
+  - 真实执行转化率：${metrics.execution_rate}%（较上期变化: ${metrics.execution_rate_delta >= 0 ? '+' : ''}${metrics.execution_rate_delta}%）
+- 英语学习侧面动态：本期新增语料 ${metrics.corpus_new} 条，完成复习打卡 ${metrics.corpus_reviewed} 张。
+
+【二、 上一周期遗留卡点与承诺 Flag】
+${prevReview?.carryover ? JSON.stringify(prevReview.carryover, null, 2) : '无上期遗留快照。'}
+
+【三、 本期「随想与人生复盘馆」原始记录明细】
+${refLines || '（本期暂无随想记录）'}
+
+【四、 本期「技术与搞钱灵感库」记录与推进明细】
+${ideaLines || '（本期暂无灵感记录）'}`;
+
+      const report = await callDeepSeek(PROMPTS.periodicReview, userPayload, true);
+
+      const cogScore = Number(report?.cognitive_growth?.score || 8.0);
+      const resScore = Number(report?.psychological_state?.resilience_score || 8.0);
+      if (report?.cognitive_growth) {
+        report.cognitive_growth.score_delta = prevReview
+          ? Number((cogScore - prevReview.cognitiveScore).toFixed(1))
+          : 0;
+      }
+      if (report?.psychological_state) {
+        report.psychological_state.score_delta = prevReview
+          ? Number((resScore - prevReview.resilienceScore).toFixed(1))
+          : 0;
+      }
+
+      const fields = {
+        '周期标识': win.periodKey,
+        '周期维度': win.periodType,
+        '起始日期': win.startStr,
+        '结束日期': win.endStr,
+        '对照基线周期': prevReview ? prevReview.periodKey : '',
+        '阶段进化定调': report?.executive_summary?.headline || `${win.periodKey} 进化复盘`,
+        '认知破局分': cogScore,
+        '心理韧性分': resScore,
+        '搞钱执行转化率': executionRate,
+        '硬指标统计快照': JSON.stringify(metrics),
+        '完整复盘结构化数据': JSON.stringify(report),
+        '下期追踪锚点': JSON.stringify(report?.next_period_carryover || {}),
+      };
+
+      let savedRecord;
+      if (existingSamePeriod) {
+        await feishuJson(`${tblUrl(TBL_REVIEWS)}/records/${existingSamePeriod.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields }),
+        });
+        const refreshed = await feishuJson(`${tblUrl(TBL_REVIEWS)}/records/${existingSamePeriod.id}`);
+        savedRecord = normalizeReview(refreshed.record);
+      } else {
+        const created = await feishuJson(`${tblUrl(TBL_REVIEWS)}/records`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields }),
+        });
+        savedRecord = normalizeReview(created.record);
+      }
+
+      return jsonResp(200, { ok: true, review: savedRecord });
+    }
+
+    const revPostscriptMatch = pathname.match(/^\/api\/reviews\/([a-zA-Z0-9_-]+)\/postscript$/);
+    if (request.method === 'POST' && revPostscriptMatch) {
+      const recId = revPostscriptMatch[1];
+      const body = await request.json();
+      await feishuJson(`${tblUrl(TBL_REVIEWS)}/records/${recId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { '我的当期手记批注': String(body.postscript || '') } }),
+      });
+      const refreshed = await feishuJson(`${tblUrl(TBL_REVIEWS)}/records/${recId}`);
+      return jsonResp(200, { ok: true, review: normalizeReview(refreshed.record) });
+    }
+
+    // 10. Bulk Import (Extract & Batch)
     if (request.method === 'POST' && pathname === '/api/import/extract') {
       const body = await request.json();
       const text = String(body.text || '').trim();
@@ -652,7 +1027,7 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true, createdCount: createdCards.length, cards: createdCards });
     }
 
-    // 10. Media Upload & Download
+    // 11. Media Upload & Download
     if (request.method === 'POST' && pathname === '/api/upload') {
       const ab = await request.arrayBuffer();
       if (!ab.byteLength) return jsonResp(400, { ok: false, message: '音频内容为空' });

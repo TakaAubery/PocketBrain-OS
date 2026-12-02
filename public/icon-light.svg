@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Option B (Warm Paper Edition): Fountain Pen Nib × Calibration Compass -->
+  <rect width="512" height="512" rx="114" fill="#F2F0E5"/>
+  <rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="#1C1B1A" stroke-opacity="0.09" stroke-width="3"/>
+
+  <!-- Calibration Degree Arc -->
+  <path d="M 122 232 A 138 138 0 0 1 390 232" fill="none" stroke="#878580" stroke-opacity="0.55" stroke-width="4" stroke-dasharray="6 12" stroke-linecap="round"/>
+
+  <!-- East-West Compass Wings -->
+  <path d="M92 246 L216 228 L204 246 L216 264 Z" fill="#878580"/>
+  <path d="M420 246 L296 228 L308 246 L296 264 Z" fill="#878580"/>
+
+  <!-- North Star Spire -->
+  <path d="M256 72 L282 210 L256 194 L230 210 Z" fill="#100F0F"/>
+
+  <!-- Fountain Pen Nib Body -->
+  <path d="M208 228 L256 192 L304 228 L322 292 L262 426 L250 426 L190 292 Z" fill="#1C1B1A"/>
+  <path d="M208 228 L256 192 L256 426 L250 426 L190 292 Z" fill="#2D2B28"/>
+
+  <!-- Nib Slit & Warm Gold Breather Hole -->
+  <line x1="256" y1="272" x2="256" y2="426" stroke="#F2F0E5" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="256" cy="264" r="24" fill="#D0A215"/>
+  <circle cx="256" cy="264" r="10" fill="#F2F0E5"/>
+</svg>

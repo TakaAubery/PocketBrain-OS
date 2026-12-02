@@ -12,6 +12,7 @@ const routerSrc = fs
 const indexHtml = fs.readFileSync(path.join(rootDir, 'public/index.html'), 'utf8');
 const manifestJson = fs.readFileSync(path.join(rootDir, 'public/manifest.json'), 'utf8');
 const iconSvg = fs.readFileSync(path.join(rootDir, 'public/icon.svg'), 'utf8');
+const iconLightSvg = fs.readFileSync(path.join(rootDir, 'public/icon-light.svg'), 'utf8');
 const swJs = fs.readFileSync(path.join(rootDir, 'public/sw.js'), 'utf8');
 
 const workerBundle = `// Auto-generated Cloudflare Pages (_worker.js) & Workers bundle for PocketBrain-OS
@@ -20,6 +21,7 @@ const STATIC_ASSETS = {
   '/index.html': { body: ${JSON.stringify(indexHtml)}, ct: 'text/html; charset=utf-8' },
   '/manifest.json': { body: ${JSON.stringify(manifestJson)}, ct: 'application/json; charset=utf-8' },
   '/icon.svg': { body: ${JSON.stringify(iconSvg)}, ct: 'image/svg+xml' },
+  '/icon-light.svg': { body: ${JSON.stringify(iconLightSvg)}, ct: 'image/svg+xml' },
   '/sw.js': { body: ${JSON.stringify(swJs)}, ct: 'application/javascript; charset=utf-8' },
 };
 
@@ -50,7 +52,7 @@ fs.writeFileSync(path.join(distDir, 'worker.mjs'), workerBundle);
 const pagesDir = path.join(rootDir, 'pages-dist');
 fs.mkdirSync(pagesDir, { recursive: true });
 fs.writeFileSync(path.join(pagesDir, '_worker.js'), workerBundle);
-for (const file of ['index.html', 'manifest.json', 'icon.svg', 'sw.js']) {
+for (const file of ['index.html', 'manifest.json', 'icon.svg', 'icon-light.svg', 'sw.js']) {
   fs.copyFileSync(path.join(rootDir, 'public', file), path.join(pagesDir, file));
 }
 

@@ -9,5 +9,6 @@ compatibility_date = "2025-01-01"
 #   - TABLE_ID_CORPUS
 #   - TABLE_ID_IDEAS
 #   - TABLE_ID_REFLECTIONS
+#   - TABLE_ID_REVIEWS
 #   - DEEPSEEK_API_KEY
 #   - ACCESS_PIN (可选，手机端访问解锁口令)
