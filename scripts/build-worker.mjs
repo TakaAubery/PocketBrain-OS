@@ -28,11 +28,11 @@ const STATIC_ASSETS = {
 ${routerSrc}
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname;
     if (pathname.startsWith('/api/')) {
-      return handleApiRequest(request, env);
+      return handleApiRequest(request, env, ctx);
     }
     const asset = STATIC_ASSETS[pathname] || STATIC_ASSETS['/index.html'];
     return new Response(asset.body, {

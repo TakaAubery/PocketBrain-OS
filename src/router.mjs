@@ -7,15 +7,28 @@ const FEISHU_HOST = 'https://base-api.feishu.cn';
 const LEVELS = ['Lv0-新入库', 'Lv1-隔天', 'Lv2-4天', 'Lv3-7天', 'Lv4-15天', 'Lv5-已内化'];
 
 export const PROMPTS = {
-  corpus: `你是精通大学英语六级(CET-6)与雅思(IELTS)的母语级语料与语音教练。请严格按以下5对XML标签格式输出，绝不输出任何标签外的多余文字：
-<意图>15字以内的中文表达意图或听力盲区提示，不出现英文答案</意图>
+  corpus: `你是精通大学英语六级(CET-6)、雅思(IELTS)与地道英伦腔(Modern RP)的母语级语料教练。请严格按以下5对XML标签格式输出，绝不输出任何标签外的多余文字：
+<意图>精准地道的中文翻译或中文释义（若原始记录是英文句子则给出完整中文译文；若是词组/单词则给出准确中文意思；绝不出现英文原词，供闪卡正面看中文回想英文）</意图>
 <模块>从以下4项中严格选1项原样输出：✍️ 写译输出、🎧 听力声音记忆、🔧 语法句式纠错、💬 口语日常表达</模块>
 <题材>从以下4项中严格选1项原样输出：🏛️ 议论/学术正式、📰 新闻/讲座科普、☕ 校园/生活社交、🏮 中国文化/专有词</题材>
 <优先级>从以下4项中严格选1项原样输出：P0-核心必背、P1-高频话题、P2-听读识义、P3-生活储蓄（判别标准：六级/雅思通用议论文骨架句式、高频动词词伙、语法错题为P0；传统文化翻译与核心话题词块、听力高频短语为P1；学科专有名词与冷门认知词为P2；纯生活美剧俚语为P3）</优先级>
-<解析>【地道升级】判断原句是否地道/有无语法错误，给出1~2个高分地道词块(Chunk)
-【语域边界】标明适合六级写译/雅思Task2书面，还是日常口语/仅听读识义
-【声音记忆】拆解真实语流中的连读、弱读、失爆或吞音拟音（尤其是听力来源或口语短语，指出为何易听糊）
+<解析>【中文译文】原句或词块的精准通顺中文翻译
+【地道升级】判断原句是否地道/有无语法错误，给出1~2个高分地道词块或升级句式（附简短中文）
+【同义替换】给出2~3组六级/雅思阅读、听力与写作考场最高频的同义替换表达（附简短释义）
+【声音记忆】以地道伦敦腔(RP)为基准，拆解真实语流中的连读、弱读、失爆、不卷舌特征及易听糊点
+【易混辨析】对比该句或词组中高频易混的2~3个同音词、形近词或近义易混词（标明核心区别）
 【考场例句】造1个贴合六级或雅思真题语境的地道例句并附中文翻译</解析>`,
+
+  grammar: `你是精通大学英语六级(CET-6)与雅思(IELTS)语法体系、深知中文母语者踩坑规律的语法纠错教练。请严格按以下5对XML标签格式输出，绝不输出任何标签外的多余文字：
+<意图>输出该语法死穴的精准中文规则名称或原句本意（如"主谓一致：the number of 与定语从句先行词单复数判定"）</意图>
+<模块>🔧 语法句式纠错</模块>
+<题材>🏛️ 议论/学术正式</题材>
+<优先级>P0-核心必背</优先级>
+<解析>【中文译文】原句本意或该语法点的核心考察场景
+【错误分析】一针见血指出原句错在哪、为什么受中文母语干扰极易犯错、六级/雅思阅卷扣分点
+【语法归纳】用清晰公式、结构框或分条法则系统归纳该语法规则与判定标准
+【例句辨析】给出2组典型考场真题级对比（❌ 典型错句 vs ✅ 满分正确句，附简短中文点拨）
+【防坑自检】考场交卷前10秒一眼揪出该错误的自检口诀与常见变形陷阱</解析>`,
 
   idea: `你是兼具硅谷独立开发者(Indie Hacker)敏锐度与顶级产品经理思维的创业/技术顾问。请对用户的技术想法或搞钱思路进行冷静客观、一针见血的评估，严格输出 JSON 对象：
 {
@@ -34,14 +47,15 @@ export const PROMPTS = {
   "anchor": "提炼一句下次遇到类似场景时的清醒口诀或可执行微习惯"
 }`,
 
-  autoRouter: `你是个人全维知识库(PocketBrain-OS)的总控路由大脑。请先判断用户输入属于以下哪一类：
-1. "corpus"：英语单词、短语、英语句子、中译英表达询问、听力连读或语法纠错；
-2. "idea"：软件/脚本/工具开发点子、AI应用构想、商业变现/副业赚钱思路、效率工作流改造；
-3. "reflection"：人际交往体会、情感关系困惑、自我反思、情绪倾诉、心态觉察或读书人生感悟。
+  autoRouter: `你是个人全维知识库(PocketBrain-OS)的总控路由大脑。请先判断用户输入（文字及可能附带的图片内容）属于以下哪一类：
+1. "corpus"：英语单词、短语、英语句子、试卷题目截图、语法错题笔记、中译英表达询问、听力连读；
+2. "idea"：软件/脚本/工具开发点子、网页/产品截图、白板架构草图、商业变现/副业赚钱思路、AI效率工作流；
+3. "reflection"：书籍金句摘抄拍照、手写日记、人际交往体会、情感关系困惑、自我反思、心态觉察或生活感悟。
 
-请严格输出 JSON 对象，包含 "category" 字段及对应类别的完整分析字段：
+请严格输出 JSON 对象，包含 "category"、"extractedRaw" 及对应类别的完整分析字段：
+- "extractedRaw"：若用户上传了图片且未手打完整正文，请准确提取图片中最核心的原句/英语表达/点子描述/书摘文字（若用户同时写了补充文字则自然融合）；若无图片则原样返回用户输入。
 - 若 category 为 "corpus"，必须包含：
-  "intent"(15字内中文意图，不含英文答案), "module"("✍️ 写译输出"|"🎧 听力声音记忆"|"🔧 语法句式纠错"|"💬 口语日常表达"), "genre"("🏛️ 议论/学术正式"|"📰 新闻/讲座科普"|"☕ 校园/生活社交"|"🏮 中国文化/专有词"), "priority"("P0-核心必背"|"P1-高频话题"|"P2-听读识义"|"P3-生活储蓄"), "analysis"("【地道升级】...\\n【语域边界】...\\n【声音记忆】...\\n【考场例句】...")
+  "intent"(精准地道的中文翻译或中文释义，绝不含英文答案，供看中文回想英文), "module"("✍️ 写译输出"|"🎧 听力声音记忆"|"🔧 语法句式纠错"|"💬 口语日常表达"), "genre"("🏛️ 议论/学术正式"|"📰 新闻/讲座科普"|"☕ 校园/生活社交"|"🏮 中国文化/专有词"), "priority"("P0-核心必背"|"P1-高频话题"|"P2-听读识义"|"P3-生活储蓄"), "analysis"(若 module 为 "🔧 语法句式纠错"，即输入属于英语语法规则或明显针对语法句式错误的笔记，请严格按 "【中文译文】...\\n【错误分析】...\\n【语法归纳】...\\n【例句辨析】...\\n【防坑自检】..." 五段输出；其余词汇/短语/听力/口语笔记仍按 "【中文译文】...\\n【地道升级】...\\n【同义替换】...\\n【声音记忆】...\\n【易混辨析】...\\n【考场例句】..." 六段输出)
 - 若 category 为 "idea"，必须包含：
   "title"(12字内标题), "track"("💻 技术开发"|"💰 搞钱副业"|"🤖 AI与自动化"|"📦 效率产品"), "score"(1~10之间数字如8.4), "critique"("【核心亮点】...\\n【风险预警】..."), "mvpAction"(48h内2小时可完成的最小验证动作)
 - 若 category 为 "reflection"，必须包含：
@@ -154,44 +168,84 @@ function parseXmlTag(xml, tag) {
 }
 
 function parseAnalysisSections(text) {
-  const sections = { upgrade: '', register: '', sound: '', example: '' };
+  const sections = {
+    translation: '',
+    upgrade: '',
+    synonyms: '',
+    register: '',
+    sound: '',
+    confusables: '',
+    example: '',
+    errorAnalysis: '',
+    grammarRule: '',
+    sentenceDiff: '',
+    selfCheck: '',
+  };
   if (!text) return sections;
+  const allHeaders = '中文译文|地道升级|同义替换|语域边界|声音记忆|易混辨析|考场例句|错误分析|语法归纳|例句辨析|防坑自检';
   const grab = (label) => {
-    const re = new RegExp(`【${label}】([\\s\\S]*?)(?=【(?:地道升级|语域边界|声音记忆|考场例句)】|$)`);
+    const re = new RegExp(`【${label}】([\\s\\S]*?)(?=【(?:${allHeaders})】|$)`);
     const m = text.match(re);
     return m ? m[1].trim() : '';
   };
+  sections.translation = grab('中文译文');
   sections.upgrade = grab('地道升级');
+  sections.synonyms = grab('同义替换');
   sections.register = grab('语域边界');
   sections.sound = grab('声音记忆');
+  sections.confusables = grab('易混辨析');
   sections.example = grab('考场例句');
+  sections.errorAnalysis = grab('错误分析');
+  sections.grammarRule = grab('语法归纳');
+  sections.sentenceDiff = grab('例句辨析');
+  sections.selfCheck = grab('防坑自检');
   return sections;
 }
 
-function mapAttachments(arr) {
-  if (!Array.isArray(arr)) return [];
-  return arr
-    .filter((a) => a && a.file_token)
-    .map((a) => ({
+function deriveChineseHint(raw, intent, secTrans) {
+  if (secTrans) return secTrans;
+  const m = String(raw || '').match(/[（(](?:想写[:：]?|译[:：]?|意为[:：]?)?([^()（）]*[\u4e00-\u9fa5]+[^()（）]*)[)）]/);
+  if (m && m[1]) return m[1].trim();
+  return intent || '';
+}
+
+function splitAttachments(arr) {
+  const audios = [];
+  const images = [];
+  if (!Array.isArray(arr)) return { audios, images };
+  for (const a of arr) {
+    if (!a || !a.file_token) continue;
+    const name = a.name || '';
+    const type = a.type || '';
+    const isImg = /^image\//i.test(type) || /\.(png|jpe?g|webp|gif|heic|bmp|svg)$/i.test(name);
+    const entry = {
       file_token: a.file_token,
-      name: a.name || 'audio.webm',
+      name: name || (isImg ? 'photo.jpg' : 'audio.webm'),
       size: a.size || 0,
-      type: a.type || 'audio/mpeg',
+      type: type || (isImg ? 'image/jpeg' : 'audio/mpeg'),
       url: `/api/media/${encodeURIComponent(a.file_token)}`,
-    }));
+    };
+    if (isImg) images.push(entry);
+    else audios.push(entry);
+  }
+  return { audios, images };
 }
 
 export function normalizeCorpus(item) {
   const f = item.fields || {};
   const raw = extractText(f['原始记录']);
   const aiRaw = extractText(f['AI原始返回']);
+  const intent = extractText(f['触发意图']) || parseXmlTag(aiRaw, '意图');
   const analysis = extractText(f['地道表达与纠错解析']) || parseXmlTag(aiRaw, '解析');
+  const sections = parseAnalysisSections(analysis);
+  const translation = deriveChineseHint(raw, intent, sections.translation);
   const initPrio = extractText(f['初始优先级']) || parseXmlTag(aiRaw, '优先级');
   const relapseCount = Number(f['复发次数'] || 0) || 0;
   const computedPrio =
     relapseCount >= 2 && !(initPrio || '').startsWith('P3')
       ? 'P0-核心必背'
       : initPrio || 'P1-高频话题';
+  const media = splitAttachments(f['原声切片']);
 
   return {
     id: item.record_id || item.id,
@@ -199,9 +253,10 @@ export function normalizeCorpus(item) {
     raw,
     source: extractText(f['来源锚点']),
     createdAt: Number(f['记录日期']) || Date.now(),
-    intent: extractText(f['触发意图']) || parseXmlTag(aiRaw, '意图'),
+    intent,
+    translation,
     analysis,
-    sections: parseAnalysisSections(analysis),
+    sections,
     module: extractText(f['核心模块']) || parseXmlTag(aiRaw, '模块'),
     genre: extractText(f['题材与语域']) || parseXmlTag(aiRaw, '题材'),
     initPriority: initPrio,
@@ -211,7 +266,8 @@ export function normalizeCorpus(item) {
     lastReview: f['上次复习日期'] || null,
     status: extractText(f['今日状态']) || '🔥 今日待刷',
     aiReady: Boolean(aiRaw || analysis),
-    audios: mapAttachments(f['原声切片']),
+    audios: media.audios,
+    images: media.images,
   };
 }
 
@@ -220,6 +276,7 @@ export function normalizeIdea(item) {
   const createdAt = Number(f['记录时间']) || Date.now();
   const updatedAt = Number(f['最后推进时间']) || createdAt;
   const stageHistory = safeJsonParse(extractText(f['状态流转轨迹']), []);
+  const media = splitAttachments(f['语音备忘']);
   return {
     id: item.record_id || item.id,
     kind: 'idea',
@@ -235,12 +292,14 @@ export function normalizeIdea(item) {
     createdAt,
     updatedAt,
     stageHistory: Array.isArray(stageHistory) ? stageHistory : [],
-    audios: mapAttachments(f['语音备忘']),
+    audios: media.audios,
+    images: media.images,
   };
 }
 
 export function normalizeReflection(item) {
   const f = item.fields || {};
+  const media = splitAttachments(f['语音独白']);
   return {
     id: item.record_id || item.id,
     kind: 'reflection',
@@ -252,7 +311,8 @@ export function normalizeReflection(item) {
     insight: extractText(f['AI镜像洞察']),
     anchor: extractText(f['破局微习惯']),
     createdAt: Number(f['记录时间']) || Date.now(),
-    audios: mapAttachments(f['语音独白']),
+    audios: media.audios,
+    images: media.images,
   };
 }
 
@@ -365,7 +425,82 @@ function jsonResp(status, obj) {
   });
 }
 
-export async function handleApiRequest(request, env) {
+/**
+ * Unified multi-provider AI config resolver (100% env-driven, zero hardcoded secrets).
+ * Priority: explicit AI_PROVIDER / dedicated *_API_KEY presence, then falls back to
+ * the default `deepseek` provider to stay fully backward-compatible with existing deploys.
+ */
+export function resolveAiConfig(env = {}) {
+  const str = (v) => (v == null ? '' : String(v).trim());
+  const AI_PROVIDER = str(env.AI_PROVIDER).toLowerCase();
+  const AI_API_KEY = str(env.AI_API_KEY);
+  const AI_BASE_URL = str(env.AI_BASE_URL);
+  const AI_TEXT_MODEL = str(env.AI_TEXT_MODEL);
+  const AI_VISION_MODEL = str(env.AI_VISION_MODEL);
+  const ZHIPU_API_KEY = str(env.ZHIPU_API_KEY);
+  const SILICONFLOW_API_KEY = str(env.SILICONFLOW_API_KEY);
+  const GROQ_API_KEY = str(env.GROQ_API_KEY);
+  const DEEPSEEK_API_KEY = str(env.DEEPSEEK_API_KEY);
+
+  if (AI_PROVIDER === 'zhipu' || ZHIPU_API_KEY) {
+    const textModel = AI_TEXT_MODEL || 'glm-4-flash';
+    return {
+      provider: 'zhipu',
+      providerLabel: '智谱 GLM 免费引擎',
+      apiKey: ZHIPU_API_KEY || AI_API_KEY,
+      baseUrl: AI_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
+      textModel,
+      visionModel: AI_VISION_MODEL || 'glm-4v-flash',
+      isFreeTier: true,
+    };
+  }
+  if (AI_PROVIDER === 'siliconflow' || SILICONFLOW_API_KEY) {
+    const textModel = AI_TEXT_MODEL || 'Qwen/Qwen2.5-7B-Instruct';
+    return {
+      provider: 'siliconflow',
+      providerLabel: '硅基流动免费引擎',
+      apiKey: SILICONFLOW_API_KEY || AI_API_KEY,
+      baseUrl: AI_BASE_URL || 'https://api.siliconflow.cn/v1/chat/completions',
+      textModel,
+      visionModel: AI_VISION_MODEL || 'Qwen/Qwen2.5-VL-7B-Instruct',
+      isFreeTier: /7B|9B|1\.5B|3B|flash/i.test(textModel),
+    };
+  }
+  if (AI_PROVIDER === 'groq' || GROQ_API_KEY) {
+    return {
+      provider: 'groq',
+      providerLabel: 'Groq 免费极速引擎',
+      apiKey: GROQ_API_KEY || AI_API_KEY,
+      baseUrl: AI_BASE_URL || 'https://api.groq.com/openai/v1/chat/completions',
+      textModel: AI_TEXT_MODEL || 'llama-3.3-70b-versatile',
+      visionModel: AI_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct',
+      isFreeTier: true,
+    };
+  }
+  if (AI_PROVIDER === 'custom' && AI_BASE_URL && AI_API_KEY) {
+    return {
+      provider: 'custom',
+      providerLabel: '自定义引擎',
+      apiKey: AI_API_KEY,
+      baseUrl: AI_BASE_URL,
+      textModel: AI_TEXT_MODEL || 'default-model',
+      visionModel: AI_VISION_MODEL || AI_TEXT_MODEL || 'default-model',
+      isFreeTier: Boolean(env.AI_FREE_TIER === '1'),
+    };
+  }
+  // Default fallback: deepseek (fully compatible with existing DEEPSEEK_API_KEY deploys)
+  return {
+    provider: 'deepseek',
+    providerLabel: 'DeepSeek 官方',
+    apiKey: DEEPSEEK_API_KEY || AI_API_KEY,
+    baseUrl: AI_BASE_URL || 'https://api.deepseek.com/chat/completions',
+    textModel: AI_TEXT_MODEL || 'deepseek-chat',
+    visionModel: AI_VISION_MODEL || 'deepseek-chat',
+    isFreeTier: false,
+  };
+}
+
+export async function handleApiRequest(request, env, ctx) {
   try {
     const url = new URL(request.url);
     const pathname = url.pathname;
@@ -378,6 +513,7 @@ export async function handleApiRequest(request, env) {
     const TBL_REVIEWS = (env.TABLE_ID_REVIEWS || '').trim();
     const DEEPSEEK_API_KEY = (env.DEEPSEEK_API_KEY || '').trim();
     const ACCESS_PIN = (env.ACCESS_PIN || '').trim();
+    const aiCfg = resolveAiConfig(env);
 
     if (!TOKEN || !APP_TOKEN || !TBL_CORPUS) {
       return jsonResp(500, {
@@ -424,32 +560,93 @@ export async function handleApiRequest(request, env) {
       return items;
     }
 
-    async function callDeepSeek(systemPrompt, userContent, jsonMode = false) {
-      if (!DEEPSEEK_API_KEY) throw new Error('尚未配置 DEEPSEEK_API_KEY');
+    async function callDeepSeek(systemPrompt, userContent, jsonMode = false, imageDataUrl = '') {
+      if (!aiCfg.apiKey) throw new Error(`尚未配置 ${aiCfg.providerLabel} 的 API Key`);
+      const hasImage = Boolean(imageDataUrl);
+      const model = hasImage ? aiCfg.visionModel : aiCfg.textModel;
+
+      // Compatibility: glm-4v-flash (and other non-deepseek vision models) reject
+      // `response_format`; instead append an explicit JSON-only instruction.
+      const isNonDeepseekVision = hasImage && aiCfg.provider !== 'deepseek';
+      let finalText = userContent;
+      if (jsonMode && isNonDeepseekVision) {
+        finalText = `${userContent}\n请务必仅输出合法的 JSON 对象，不要输出任何额外解释文字。`;
+      }
+
+      const finalUserContent = hasImage
+        ? [
+            { type: 'text', text: finalText },
+            { type: 'image_url', image_url: { url: imageDataUrl } },
+          ]
+        : finalText;
+
       const payload = {
-        model: 'deepseek-chat',
+        model,
         temperature: jsonMode ? 0.25 : 0.3,
         messages: [
           { role: 'system', content: systemPrompt },
-          { role: 'user', content: userContent },
+          { role: 'user', content: finalUserContent },
         ],
       };
-      if (jsonMode) payload.response_format = { type: 'json_object' };
-      const resp = await fetch('https://api.deepseek.com/chat/completions', {
+      if (jsonMode && !isNonDeepseekVision) payload.response_format = { type: 'json_object' };
+
+      const resp = await fetch(aiCfg.baseUrl, {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+          Authorization: `Bearer ${aiCfg.apiKey}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
       });
-      if (!resp.ok) throw new Error(`DeepSeek HTTP ${resp.status}`);
+      if (!resp.ok) throw new Error(`${aiCfg.providerLabel} HTTP ${resp.status}`);
       const data = await resp.json();
-      const content = (data.choices?.[0]?.message?.content || '').trim();
-      return jsonMode ? JSON.parse(content || '{}') : content;
+      const rawContent = (data.choices?.[0]?.message?.content || '').trim();
+      if (!jsonMode) return rawContent;
+
+      // Robust JSON extraction: strip markdown fences, then fall back to first { ... last }.
+      let cleaned = rawContent.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      let parsed;
+      try {
+        parsed = JSON.parse(cleaned || '{}');
+      } catch (_) {
+        const start = cleaned.indexOf('{');
+        const end = cleaned.lastIndexOf('}');
+        if (start >= 0 && end > start) {
+          try {
+            parsed = JSON.parse(cleaned.slice(start, end + 1));
+          } catch (__) {
+            parsed = {};
+          }
+        } else {
+          parsed = {};
+        }
+      }
+      return parsed;
     }
 
-    async function insertCorpusRecord({ raw, source, fileTokens, aiXml, parsedObj }) {
+    function patchImmediateMedia(item, fileTokens, fallbackIsImg = false) {
+      if (!Array.isArray(fileTokens) || !fileTokens.length) return item;
+      const audios = [];
+      const images = [];
+      for (const t of fileTokens) {
+        const tok = typeof t === 'string' ? t : t?.file_token;
+        if (!tok) continue;
+        const isImg = typeof t === 'object' && t !== null && 'isImage' in t ? Boolean(t.isImage) : fallbackIsImg;
+        const entry = {
+          file_token: tok,
+          name: (typeof t === 'object' && t?.name) || (isImg ? 'photo.jpg' : 'audio.webm'),
+          type: isImg ? 'image/jpeg' : 'audio/mpeg',
+          url: `/api/media/${encodeURIComponent(tok)}`,
+        };
+        if (isImg) images.push(entry);
+        else audios.push(entry);
+      }
+      item.audios = audios;
+      item.images = images;
+      return item;
+    }
+
+    async function insertCorpusRecord({ raw, source, fileTokens, aiXml, parsedObj, hasImage }) {
       let xml = aiXml || '';
       if (!xml && parsedObj) {
         xml = `<意图>${parsedObj.intent || ''}</意图>\n<模块>${parsedObj.module || '✍️ 写译输出'}</模块>\n<题材>${parsedObj.genre || '🏛️ 议论/学术正式'}</题材>\n<优先级>${parsedObj.priority || 'P1-高频话题'}</优先级>\n<解析>${parsedObj.analysis || ''}</解析>`;
@@ -492,10 +689,10 @@ export async function handleApiRequest(request, env) {
           });
         } catch (_) {}
       }
-      return normalizeCorpus(d.record);
+      return patchImmediateMedia(normalizeCorpus(d.record), fileTokens, Boolean(hasImage));
     }
 
-    async function insertIdeaRecord({ raw, context, fileTokens, aiData }) {
+    async function insertIdeaRecord({ raw, context, fileTokens, aiData, hasImage }) {
       if (!TBL_IDEAS) throw new Error('尚未配置 TABLE_ID_IDEAS，请先运行初始化脚本');
       const now = Date.now();
       const fields = {
@@ -523,10 +720,10 @@ export async function handleApiRequest(request, env) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields }),
       });
-      return normalizeIdea(d.record);
+      return patchImmediateMedia(normalizeIdea(d.record), fileTokens, Boolean(hasImage));
     }
 
-    async function insertReflectionRecord({ raw, context, fileTokens, aiData }) {
+    async function insertReflectionRecord({ raw, context, fileTokens, aiData, hasImage }) {
       if (!TBL_REFLECTIONS) throw new Error('尚未配置 TABLE_ID_REFLECTIONS，请先运行初始化脚本');
       const fields = {
         '当下感悟': raw,
@@ -550,12 +747,12 @@ export async function handleApiRequest(request, env) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields }),
       });
-      return normalizeReflection(d.record);
+      return patchImmediateMedia(normalizeReflection(d.record), fileTokens, Boolean(hasImage));
     }
 
     // ================= ROUTES =================
 
-    // 1. GET /api/bootstrap — load all 4 spaces in parallel
+    // 1. GET /api/bootstrap — load all 4 spaces in parallel (slim payload)
     if (request.method === 'GET' && pathname === '/api/bootstrap') {
       const [rawCorpus, rawIdeas, rawReflections, rawReviews] = await Promise.all([
         listAllRecords(TBL_CORPUS),
@@ -563,9 +760,19 @@ export async function handleApiRequest(request, env) {
         listAllRecords(TBL_REFLECTIONS).catch(() => []),
         listAllRecords(TBL_REVIEWS).catch(() => []),
       ]);
+      const slimCorpus = rawCorpus
+        .map(normalizeCorpus)
+        .filter((x) => x.raw.length > 0)
+        .map((c) => {
+          // 'analysis' duplicates 'sections' once parsed — drop it to halve payload size
+          const sec = c.sections || {};
+          if (sec.upgrade || sec.register || sec.sound || sec.example || sec.errorAnalysis || sec.grammarRule) delete c.analysis;
+          return c;
+        });
       return jsonResp(200, {
         ok: true,
-        corpus: rawCorpus.map(normalizeCorpus).filter((x) => x.raw.length > 0),
+        serverTime: Date.now(),
+        corpus: slimCorpus,
         ideas: rawIdeas.map(normalizeIdea).filter((x) => x.raw.length > 0),
         reflections: rawReflections.map(normalizeReflection).filter((x) => x.raw.length > 0),
         reviews: rawReviews
@@ -582,64 +789,304 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true, total: cards.length, cards });
     }
 
-    // 2. POST /api/capture — Unified Quick Capture
+    // 2. POST /api/capture — Unified Quick Capture (Text + Audio + Photo/Screenshot Vision!)
+    //    body.async === true  ➔ respond 202 instantly (~0.3s), run AI routing + Feishu insert in background (ctx.waitUntil)
+    async function processCapture({ mode, raw, context, fileTokens, imageDataUrl, forceModule }) {
+      // Multimodal fast-path when an image is uploaded (works for auto, corpus, idea, or reflection!)
+      if (imageDataUrl || mode === 'auto') {
+        const lockHint =
+          mode !== 'auto'
+            ? `\n【强制指定分类】：用户已指定归入 "${mode}"，请务必将 category 设为 "${mode}" 并输出该类别所需字段！`
+            : '';
+        const routed = await callDeepSeek(
+          PROMPTS.autoRouter,
+          `用户补充文字：${raw || '（无文字，请直接识别分析图片内容）'}\n补充背景/场景：${context || '无'}${lockHint}`,
+          true,
+          imageDataUrl || ''
+        );
+        const detected = mode !== 'auto' ? mode : routed?.category || 'idea';
+        const finalRaw = String(routed?.extractedRaw || raw || '图片闪记').trim();
+        if (forceModule && routed) routed.module = forceModule;
+
+        if (detected === 'corpus') {
+          return {
+            category: 'corpus',
+            item: await insertCorpusRecord({
+              raw: finalRaw,
+              source: context || (imageDataUrl ? '拍照/截图识图录入' : '快捷智能录入'),
+              fileTokens,
+              parsedObj: routed,
+              hasImage: Boolean(imageDataUrl),
+            }),
+          };
+        }
+        if (detected === 'reflection') {
+          return {
+            category: 'reflection',
+            item: await insertReflectionRecord({ raw: finalRaw, context: context || (imageDataUrl ? '图片摘录感悟' : ''), fileTokens, aiData: routed, hasImage: Boolean(imageDataUrl) }),
+          };
+        }
+        return {
+          category: 'idea',
+          item: await insertIdeaRecord({ raw: finalRaw, context: context || (imageDataUrl ? '截图/拍照灵感' : ''), fileTokens, aiData: routed, hasImage: Boolean(imageDataUrl) }),
+        };
+      }
+
+      if (mode === 'corpus') {
+        let aiXml = '';
+        const isGrammarCapture =
+          forceModule.includes('语法') ||
+          /语法死穴|主谓一致|三单|虚拟语气|倒装|非谓语|独立主格/.test(raw + ' ' + context);
+        const promptToUse = isGrammarCapture ? PROMPTS.grammar : PROMPTS.corpus;
+        try {
+          const modHint = forceModule ? `\n【注意】请将 <模块> 严格设为：${forceModule}，并重点总结其核心语法铁律公式与典型错句对比！` : '';
+          aiXml = (await callDeepSeek(promptToUse, `原始记录：${raw}\n来源锚点：${context || '随手记'}${modHint}`, false)) || '';
+        } catch (_) {}
+        if (forceModule && aiXml) {
+          aiXml = aiXml.replace(/<模块>[\s\S]*?<\/模块>/, `<模块>${forceModule}</模块>`);
+        }
+        return { category: 'corpus', item: await insertCorpusRecord({ raw, source: context, fileTokens, aiXml }) };
+      }
+      if (mode === 'idea') {
+        const aiData = await callDeepSeek(PROMPTS.idea, `灵感原话：${raw}\n触发场景：${context || '日常闪念'}`, true).catch(() => null);
+        return { category: 'idea', item: await insertIdeaRecord({ raw, context, fileTokens, aiData }) };
+      }
+      if (mode === 'reflection') {
+        const aiData = await callDeepSeek(PROMPTS.reflection, `当下感悟：${raw}\n当时心境：${context || '日常感悟'}`, true).catch(() => null);
+        return { category: 'reflection', item: await insertReflectionRecord({ raw, context, fileTokens, aiData }) };
+      }
+      throw new Error('未知记录类型');
+    }
+
+    // Safety net: if AI routing fails in background, never lose the original words or photo
+    async function saveRawFallback({ raw, context, fileTokens }) {
+      return insertIdeaRecord({
+        raw: raw || '图片闪记（待查看附件原图）',
+        context,
+        fileTokens,
+        aiData: {
+          title: '待分类闪记',
+          track: '💻 技术开发',
+          critique: 'AI 后台解析暂时失败，原文与图片附件已完整保全，可稍后点击「编辑与纠偏 ➔ AI 重新解析」。',
+          mvpAction: '',
+        },
+      });
+    }
+
     if (request.method === 'POST' && (pathname === '/api/capture' || pathname === '/api/cards')) {
       const body = await request.json();
       const raw = String(body.raw || '').trim();
       const context = String(body.context ?? body.source ?? '').trim();
       const fileTokens = Array.isArray(body.fileTokens) ? body.fileTokens : [];
+      const imageDataUrl = String(body.imageDataUrl || '').trim();
+      const forceModule = String(body.forceModule || '').trim();
       const mode = pathname === '/api/cards' ? 'corpus' : (body.mode || 'auto');
+      if (!raw && !imageDataUrl) {
+        return jsonResp(400, { ok: false, message: '请输入文字或上传一张图片' });
+      }
+      if (!['auto', 'corpus', 'idea', 'reflection'].includes(mode)) {
+        return jsonResp(400, { ok: false, message: '未知记录类型' });
+      }
 
-      if (!raw) return jsonResp(400, { ok: false, message: '请输入要记录的内容' });
-
-      if (mode === 'auto') {
-        const routed = await callDeepSeek(
-          PROMPTS.autoRouter,
-          `记录内容：${raw}\n补充背景/场景：${context || '无'}`,
-          true
+      const payload = { mode, raw, context, fileTokens, imageDataUrl, forceModule };
+      if (body.async && ctx && typeof ctx.waitUntil === 'function') {
+        ctx.waitUntil(
+          processCapture(payload).catch(() => saveRawFallback(payload).catch(() => {}))
         );
-        const detected = routed?.category || 'idea';
-        if (detected === 'corpus') {
-          const item = await insertCorpusRecord({ raw, source: context || '快捷智能录入', fileTokens, parsedObj: routed });
-          return jsonResp(200, { ok: true, category: 'corpus', item, card: item });
-        }
-        if (detected === 'reflection') {
-          const item = await insertReflectionRecord({ raw, context, fileTokens, aiData: routed });
-          return jsonResp(200, { ok: true, category: 'reflection', item });
-        }
-        const item = await insertIdeaRecord({ raw, context, fileTokens, aiData: routed });
-        return jsonResp(200, { ok: true, category: 'idea', item });
+        return jsonResp(202, { ok: true, queued: true, clientId: body.clientId || null });
       }
 
-      if (mode === 'corpus') {
-        let aiXml = '';
-        try {
-          aiXml = (await callDeepSeek(PROMPTS.corpus, `原始记录：${raw}\n来源锚点：${context || '随手记'}`, false)) || '';
-        } catch (_) {}
-        const item = await insertCorpusRecord({ raw, source: context, fileTokens, aiXml });
-        return jsonResp(200, { ok: true, category: 'corpus', item, card: item });
-      }
-
-      if (mode === 'idea') {
-        const aiData = await callDeepSeek(PROMPTS.idea, `灵感原话：${raw}\n触发场景：${context || '日常闪念'}`, true).catch(() => null);
-        const item = await insertIdeaRecord({ raw, context, fileTokens, aiData });
-        return jsonResp(200, { ok: true, category: 'idea', item });
-      }
-
-      if (mode === 'reflection') {
-        const aiData = await callDeepSeek(PROMPTS.reflection, `当下感悟：${raw}\n当时心境：${context || '日常感悟'}`, true).catch(() => null);
-        const item = await insertReflectionRecord({ raw, context, fileTokens, aiData });
-        return jsonResp(200, { ok: true, category: 'reflection', item });
-      }
-
-      return jsonResp(400, { ok: false, message: '未知记录类型' });
+      const result = await processCapture(payload);
+      return jsonResp(200, { ok: true, category: result.category, item: result.item, card: result.category === 'corpus' ? result.item : undefined });
     }
 
-    // 3. Single corpus card fetch
+    // 2.5 GET /api/quota — Real-time AI Balance (multi-provider aware)
+    if (request.method === 'GET' && pathname === '/api/quota') {
+      if (!aiCfg.apiKey) {
+        return jsonResp(200, { ok: false, message: `尚未配置 ${aiCfg.providerLabel} 的 API Key` });
+      }
+
+      // Free-tier providers (zhipu / groq / custom free) report available=true directly.
+      if (aiCfg.isFreeTier && aiCfg.provider !== 'siliconflow') {
+        return jsonResp(200, {
+          ok: true,
+          available: true,
+          isFreeTier: true,
+          provider: aiCfg.provider,
+          providerLabel: aiCfg.providerLabel,
+          textModel: aiCfg.textModel,
+          visionModel: aiCfg.visionModel,
+          currency: 'CNY',
+          totalBalance: '0.00',
+        });
+      }
+
+      if (aiCfg.provider === 'siliconflow') {
+        const balResp = await fetch('https://api.siliconflow.cn/v1/user/info', {
+          headers: { Authorization: `Bearer ${aiCfg.apiKey}` },
+        });
+        if (!balResp.ok) {
+          return jsonResp(200, { ok: false, message: `余额查询 HTTP ${balResp.status}` });
+        }
+        const balData = await balResp.json();
+        const totalBalance = String(balData?.data?.totalBalance ?? '0.00');
+        return jsonResp(200, {
+          ok: true,
+          available: true,
+          isFreeTier: aiCfg.isFreeTier,
+          provider: aiCfg.provider,
+          providerLabel: aiCfg.providerLabel,
+          textModel: aiCfg.textModel,
+          visionModel: aiCfg.visionModel,
+          currency: (balData?.data?.currency || 'CNY'),
+          totalBalance,
+        });
+      }
+
+      // deepseek (and custom non-free) — query official balance endpoint
+      const balResp = await fetch('https://api.deepseek.com/user/balance', {
+        headers: { Authorization: `Bearer ${aiCfg.apiKey}` },
+      });
+      if (!balResp.ok) {
+        return jsonResp(200, { ok: false, message: `余额查询 HTTP ${balResp.status}` });
+      }
+      const balData = await balResp.json();
+      const info = (balData.balance_infos && balData.balance_infos[0]) || {};
+      return jsonResp(200, {
+        ok: true,
+        available: Boolean(balData.is_available),
+        provider: 'deepseek',
+        providerLabel: aiCfg.providerLabel,
+        textModel: aiCfg.textModel,
+        visionModel: aiCfg.visionModel,
+        isFreeTier: false,
+        currency: info.currency || 'CNY',
+        totalBalance: info.total_balance || '0.00',
+        toppedUpBalance: info.topped_up_balance || '0.00',
+        grantedBalance: info.granted_balance || '0.00',
+      });
+    }
+
+    // 2.6 GET /api/tts — Authentic Neural British (en-GB London RP) / US Speech Stream with Edge Cache
+    if (request.method === 'GET' && pathname === '/api/tts') {
+      const q = (url.searchParams.get('q') || '').trim().slice(0, 200);
+      const tl = url.searchParams.get('tl') === 'en-US' ? 'en-US' : 'en-GB';
+      if (!q) return jsonResp(400, { ok: false, message: 'Empty text' });
+
+      const cacheKeyUrl = `https://pb-tts-cache.local/tts?tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(q)}`;
+      const edgeCache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
+      if (edgeCache) {
+        const cached = await edgeCache.match(cacheKeyUrl);
+        if (cached) return cached;
+      }
+
+      const ttsUpstream = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(q)}`;
+      const upResp = await fetch(ttsUpstream, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
+          Referer: 'https://translate.google.com/',
+        },
+      });
+      if (!upResp.ok) {
+        return jsonResp(502, { ok: false, message: 'Cloud TTS temporarily unavailable' });
+      }
+      const audioBuf = await upResp.arrayBuffer();
+      const outResp = new Response(audioBuf, {
+        status: 200,
+        headers: {
+          'Content-Type': 'audio/mpeg',
+          'Cache-Control': 'public, max-age=604800, immutable',
+        },
+      });
+      if (edgeCache && ctx && typeof ctx.waitUntil === 'function') {
+        ctx.waitUntil(edgeCache.put(cacheKeyUrl, outResp.clone()).catch(() => {}));
+      }
+      return outResp;
+    }
+
+    // 3. Single corpus card fetch & Delete
     const singleCorpusMatch = pathname.match(/^\/api\/cards\/([a-zA-Z0-9_-]+)$/);
     if (request.method === 'GET' && singleCorpusMatch) {
       const d = await feishuJson(`${tblUrl(TBL_CORPUS)}/records/${singleCorpusMatch[1]}`);
       return jsonResp(200, { ok: true, card: normalizeCorpus(d.record) });
+    }
+    if (request.method === 'DELETE' && singleCorpusMatch) {
+      await feishuJson(`${tblUrl(TBL_CORPUS)}/records/${singleCorpusMatch[1]}`, { method: 'DELETE' });
+      return jsonResp(200, { ok: true });
+    }
+
+    // 3.5 Corpus Card Full Edit OR AI Re-understanding / 4-Quadrant Upgrade
+    const editCorpusMatch = pathname.match(/^\/api\/cards\/([a-zA-Z0-9_-]+)\/edit$/);
+    if (request.method === 'POST' && editCorpusMatch) {
+      const recId = editCorpusMatch[1];
+      const body = await request.json();
+      const raw = String(body.raw || '').trim();
+      if (!raw) return jsonResp(400, { ok: false, message: '原始记录不能为空' });
+      const source = String(body.source ?? '').trim();
+
+      let aiXml = '';
+      const isGrammarTarget =
+        Boolean(body.isGrammar) ||
+        String(body.module || '').includes('语法') ||
+        /语法死穴/.test(String(body.source || ''));
+      if (body.reanalyze) {
+        const hintLine = body.userHint ? `\n用户补充纠偏说明：${String(body.userHint).trim()}` : '';
+        aiXml = await callDeepSeek(
+          isGrammarTarget ? PROMPTS.grammar : PROMPTS.corpus,
+          `原始记录：${raw}\n来源锚点：${source || '随手记'}${hintLine}`,
+          false
+        );
+      } else {
+        const intent = String(body.translation ?? body.intent ?? '').trim();
+        const mod = String(body.module || '✍️ 写译输出').trim();
+        const gen = String(body.genre || '🏛️ 议论/学术正式').trim();
+        const prio = String(body.priority || 'P1-高频话题').trim();
+        const sec = body.sections || {};
+        let analysisBlocks;
+        if (isGrammarTarget) {
+          analysisBlocks = [
+            `【中文译文】${String(sec.translation ?? sec.chineseTranslation ?? intent).trim()}`,
+            `【错误分析】${String(sec.errorAnalysis || '').trim()}`,
+            `【语法归纳】${String(sec.grammarRule || '').trim()}`,
+            `【例句辨析】${String(sec.sentenceDiff || '').trim()}`,
+            `【防坑自检】${String(sec.selfCheck || '').trim()}`,
+          ].join('\n');
+        } else {
+          analysisBlocks = [
+            `【中文译文】\n${String(sec.translation ?? intent).trim()}`,
+            `【地道升级】\n${String(sec.upgrade || '').trim()}`,
+            `【同义替换】\n${String(sec.synonyms || '').trim()}`,
+            `【声音记忆】\n${String(sec.sound || '').trim()}`,
+            `【易混辨析】\n${String(sec.confusables || '').trim()}`,
+            `【考场例句】\n${String(sec.example || '').trim()}`,
+          ].join('\n\n');
+        }
+        aiXml = `<意图>${intent}</意图>\n<模块>${mod}</模块>\n<题材>${gen}</题材>\n<优先级>${prio}</优先级>\n<解析>${analysisBlocks}</解析>`;
+      }
+
+      const fields = {
+        '原始记录': raw,
+        '来源锚点': source,
+        'AI原始返回': aiXml,
+      };
+      await feishuJson(`${tblUrl(TBL_CORPUS)}/records/${recId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields }),
+      });
+      const refreshed = await feishuJson(`${tblUrl(TBL_CORPUS)}/records/${recId}`);
+      const card = normalizeCorpus(refreshed.record);
+      // Guarantee immediate reflection even before Feishu async formula settles
+      const parsedSections = parseAnalysisSections(parseXmlTag(aiXml, '解析'));
+      card.intent = parseXmlTag(aiXml, '意图') || card.intent;
+      card.sections = parsedSections;
+      card.translation = deriveChineseHint(raw, card.intent, parsedSections.translation);
+      card.module = parseXmlTag(aiXml, '模块') || card.module;
+      card.genre = parseXmlTag(aiXml, '题材') || card.genre;
+      card.initPriority = parseXmlTag(aiXml, '优先级') || card.initPriority;
+      card.priority = card.relapseCount >= 2 && !card.initPriority.startsWith('P3') ? 'P0-核心必背' : card.initPriority;
+      delete card.analysis;
+      return jsonResp(200, { ok: true, card });
     }
 
     // 4. Corpus Review Check-in
@@ -736,7 +1183,7 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true, card: normalizeCorpus(refreshed.record) });
     }
 
-    // 7. Idea Status / Notes Update (with Stage Transition Audit Trail! Single-roundtrip fast path) & Delete
+    // 7. Idea Status / Full Content Edit / AI Re-evaluation & Delete
     const ideaUpdateMatch = pathname.match(/^\/api\/ideas\/([a-zA-Z0-9_-]+)\/update$/);
     if (request.method === 'POST' && ideaUpdateMatch) {
       const recId = ideaUpdateMatch[1];
@@ -764,13 +1211,42 @@ export async function handleApiRequest(request, env) {
           fields['状态流转轨迹'] = JSON.stringify(nextHist);
         }
       }
+      if (body.raw !== undefined) fields['灵感原话'] = String(body.raw).trim();
+      if (body.context !== undefined) fields['触发场景'] = String(body.context).trim();
+      if (body.title !== undefined) fields['浓缩标题'] = String(body.title).trim().slice(0, 40);
+      if (body.track !== undefined) fields['灵感赛道'] = String(body.track).trim();
+      if (body.score !== undefined) fields['综合评分'] = Number(body.score) || 0;
+      if (body.critique !== undefined) fields['AI毒舌评估'] = String(body.critique);
+      if (body.mvpAction !== undefined) fields['48h最小行动'] = String(body.mvpAction);
       if (body.notes !== undefined) fields['后续追加笔记'] = String(body.notes);
 
+      if (body.reanalyze && body.raw) {
+        const hint = body.userHint ? `\n用户补充纠偏说明：${String(body.userHint).trim()}` : '';
+        const aiData = await callDeepSeek(
+          PROMPTS.idea,
+          `灵感原话：${String(body.raw).trim()}\n触发场景：${String(body.context || '日常闪念')}${hint}`,
+          true
+        );
+        if (aiData) {
+          if (aiData.title) fields['浓缩标题'] = String(aiData.title).slice(0, 40);
+          if (aiData.track) fields['灵感赛道'] = aiData.track;
+          if (aiData.score != null) fields['综合评分'] = Number(aiData.score) || 7.5;
+          if (aiData.critique) fields['AI毒舌评估'] = aiData.critique;
+          if (aiData.mvpAction) fields['48h最小行动'] = aiData.mvpAction;
+          fields['AI原始返回'] = JSON.stringify(aiData);
+        }
+      }
+
+      const isFullEdit = Boolean(body.reanalyze || body.raw !== undefined || body.title !== undefined || body.critique !== undefined);
       const putData = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields }),
       });
+      if (isFullEdit) {
+        const full = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${recId}`);
+        return jsonResp(200, { ok: true, item: normalizeIdea(full.record) });
+      }
       const updated = normalizeIdea(putData.record);
       if (body.status) updated.status = body.status;
       if (body.notes !== undefined) updated.notes = String(body.notes);
@@ -785,18 +1261,46 @@ export async function handleApiRequest(request, env) {
       return jsonResp(200, { ok: true });
     }
 
-    // 8. Reflection Star Update (Single-roundtrip fast path) & Delete
+    // 8. Reflection Star / Full Content Edit / AI Re-reflection & Delete
     const refUpdateMatch = pathname.match(/^\/api\/reflections\/([a-zA-Z0-9_-]+)\/update$/);
     if (request.method === 'POST' && refUpdateMatch) {
       const recId = refUpdateMatch[1];
       const body = await request.json();
       const fields = {};
       if (body.starred !== undefined) fields['收藏星标'] = Boolean(body.starred);
+      if (body.raw !== undefined) fields['当下感悟'] = String(body.raw).trim();
+      if (body.context !== undefined) fields['当时心境'] = String(body.context).trim();
+      if (body.thesis !== undefined) fields['核心命题'] = String(body.thesis).trim().slice(0, 50);
+      if (body.dimension !== undefined) fields['感悟维度'] = String(body.dimension).trim();
+      if (body.insight !== undefined) fields['AI镜像洞察'] = String(body.insight);
+      if (body.anchor !== undefined) fields['破局微习惯'] = String(body.anchor);
+
+      if (body.reanalyze && body.raw) {
+        const hint = body.userHint ? `\n用户补充纠偏说明：${String(body.userHint).trim()}` : '';
+        const aiData = await callDeepSeek(
+          PROMPTS.reflection,
+          `当下感悟：${String(body.raw).trim()}\n当时心境：${String(body.context || '日常感悟')}${hint}`,
+          true
+        );
+        if (aiData) {
+          if (aiData.thesis) fields['核心命题'] = String(aiData.thesis).slice(0, 50);
+          if (aiData.dimension) fields['感悟维度'] = aiData.dimension;
+          if (aiData.insight) fields['AI镜像洞察'] = aiData.insight;
+          if (aiData.anchor) fields['破局微习惯'] = aiData.anchor;
+          fields['AI原始返回'] = JSON.stringify(aiData);
+        }
+      }
+
+      const isFullEdit = Boolean(body.reanalyze || body.raw !== undefined || body.thesis !== undefined || body.insight !== undefined);
       const putData = await feishuJson(`${tblUrl(TBL_REFLECTIONS)}/records/${recId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields }),
       });
+      if (isFullEdit) {
+        const full = await feishuJson(`${tblUrl(TBL_REFLECTIONS)}/records/${recId}`);
+        return jsonResp(200, { ok: true, item: normalizeReflection(full.record) });
+      }
       const updated = normalizeReflection(putData.record);
       if (body.starred !== undefined) updated.starred = Boolean(body.starred);
       return jsonResp(200, { ok: true, item: updated });
@@ -1015,7 +1519,7 @@ ${ideaLines || '（本期暂无灵感记录）'}`;
           const raw = String(it.raw || '').trim();
           const source = String(it.source || '').trim() || '历史笔记批量导入';
           let aiXml = '';
-          if (DEEPSEEK_API_KEY && raw) {
+          if (aiCfg.apiKey && raw) {
             try {
               aiXml = (await callDeepSeek(PROMPTS.corpus, `原始记录：${raw}\n来源锚点：${source}`, false)) || '';
             } catch (_) {}

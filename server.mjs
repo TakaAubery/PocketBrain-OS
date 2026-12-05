@@ -51,7 +51,8 @@ const server = http.createServer(async (req, res) => {
         body: ['GET', 'HEAD'].includes(req.method) ? undefined : bodyBuf,
       });
 
-      const webResp = await handleApiRequest(webReq, process.env);
+      const localCtx = { waitUntil: (p) => Promise.resolve(p).catch(() => {}) };
+      const webResp = await handleApiRequest(webReq, process.env, localCtx);
       const respHeaders = {};
       webResp.headers.forEach((v, k) => {
         respHeaders[k] = v;
