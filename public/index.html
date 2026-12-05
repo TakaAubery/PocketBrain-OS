@@ -5712,7 +5712,7 @@
         if (zoomGrammarKey) {
           zoomGrammarKey = null;
           zoomGrammarCardId = null;
-          if (activeSpace === 'corpus' && corpusViewMode === 'grammar') renderCorpusWorkspace();
+          if (activeSpace === 'corpus' && corpusMode === 'grammar') renderCorpusWorkspace();
           return;
         }
         return;
@@ -5732,8 +5732,9 @@
       }
 
       if (activeSpace === 'corpus') {
-        if (corpusViewMode === 'grammar') {
-          if ((e.code === 'Space' || e.code === 'Enter') && zoomGrammarKey) {
+        const isSpaceKey = e.code === 'Space' || e.key === ' ';
+        if (corpusMode === 'grammar') {
+          if ((isSpaceKey || e.code === 'Enter') && zoomGrammarKey) {
             e.preventDefault();
             zoomGrammarKey = null;
             zoomGrammarCardId = null;
@@ -5741,8 +5742,9 @@
           }
           return;
         }
-        if (e.code === 'Space' || e.code === 'Enter') {
+        if (isSpaceKey || e.code === 'Enter') {
           e.preventDefault();
+          if (isSpaceKey && e.target && e.target.tagName === 'BUTTON') e.target.blur();
           // Priority: if an inner quadrant sub-card is zoomed, Space shrinks it back to its 2x2 slot!
           if (isFlipped && zoomedSubKey) {
             closeZoomedSubCard();
