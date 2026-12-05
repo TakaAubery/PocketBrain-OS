@@ -2906,6 +2906,47 @@
         .trim() || String(raw || '');
     }
 
+    // 严格纯中文净化：闪卡正面（未翻面）100% 剔除任何英文字母/英文原词。
+    // 与 router.mjs 保持一致，使本机缓存快照也能立即剔除英文剧透。
+    function stripEnglishForFront(str) {
+      if (!str) return '';
+      let s = String(str);
+      s = s.replace(/（[^（）]*[A-Za-z]{2,}[^（）]*）/g, ' ');
+      s = s.replace(/\([^()]*[A-Za-z]{2,}[^()]*\)/g, ' ');
+      s = s.replace(/[A-Za-z][A-Za-z0-9'’\-\s/.…]*[：:]\s*/g, ' ');
+      s = s.replace(/[A-Za-z][A-Za-z0-9'’\-\s/.…]*\s*(?:作(?:动词|名词|形容词|副词|短语)|指|表示|意为)/g, ' ');
+      s = s.replace(/[A-Za-z][A-Za-z0-9'’\-/.]*/g, ' ');
+      s = s.replace(/\s+/g, ' ').replace(/^[\s，,。；;、：:·\-—/]+|[\s，,。；;、：:·\-—/]+$/g, '').trim();
+      return /[\u4e00-\u9fa5]/.test(s) ? s : '';
+    }
+
+    // 闪卡正面唯一允许展示的纯中文提示：优先用干净的中文译文，再回落净化意图/译文，
+    // 绝不允许 fallback 到英文原句（cleanEng）。
+    function pureChineseFrontPrompt(card) {
+      const raw = card ? card.raw : '';
+      const intent = card ? (card.intent || '') : '';
+      const secTrans = card && card.sections ? (card.sections.translation || '') : (card ? (card.translation || '') : '');
+      const META_RE = /^(掌握|判断|辨析|理解|确认|避免|询问|口语.*(?:用法|含义|说法)|短语.*(?:用法|含义)|表达.*说法|.*英文表达|.*地道说法|.*语域差异|.*用法辨析|.*引申义)/;
+      if (intent && !/[A-Za-z]/.test(intent) && /[\u4e00-\u9fa5]/.test(intent) && !META_RE.test(intent)) return intent.trim();
+      if (secTrans && !/[A-Za-z]/.test(secTrans) && /[\u4e00-\u9fa5]/.test(secTrans) && !META_RE.test(secTrans)) return secTrans.trim();
+      // 从「英文 + 中文释义」混输的原始记录中提取内联中文
+      if (raw) {
+        let s = String(raw);
+        s = s.replace(/[（(]\s*(?:补充背景[:：]?|语法死穴[:：]?|六级备考|雅思备考|历史零散笔记)[^()（）]*[)）]/g, ' ');
+        const cnLead = s.match(/^([\u4e00-\u9fa5][\u4e00-\u9fa5，、；（）()“”\s]{0,30})[：:\s]+[A-Za-z]/);
+        if (cnLead && cnLead[1]) { const t = stripEnglishForFront(cnLead[1]); if (t) return t; }
+        const enLead = s.match(/^[A-Za-z0-9'’".,?!;:\-\s/()]+\s*([\u4e00-\u9fa5][^\n]*)$/);
+        if (enLead && enLead[1] && !/不知道怎么|我翻译成/.test(enLead[1])) { const t = stripEnglishForFront(enLead[1]); if (t) return t; }
+        const inline = s.match(/[（(](?:想写|译|意为)[:：]\s*([^()（）]*)[)）]/);
+        if (inline && inline[1]) { const t = stripEnglishForFront(inline[1]); if (t) return t; }
+      }
+      const strippedSec = stripEnglishForFront(secTrans);
+      if (strippedSec && !META_RE.test(strippedSec)) return strippedSec;
+      const strippedIntent = stripEnglishForFront(intent);
+      if (strippedIntent) return strippedIntent;
+      return strippedSec || '';
+    }
+
     // Clean English sentences/phrases for natural fluent London RP speech (no IPA slashes, no ❌ error lines!)
     function extractEnglishForTts(text) {
       if (!text) return '';
@@ -3976,24 +4017,24 @@
                   </div>
 
                   <div class="front-body">
-                    <div class="kicker">${isListenMode ? 'BLIND LISTENING · 先听伦敦腔辨音再回想' : 'CHINESE PROMPT · 看中文翻译回想英文表达'}</div>
-                    <div class="intent-text ${shouldBlurIntent ? 'blurred' : ''}" id="frontIntent">${escapeHtml(cnTrans || cleanEng)}</div>
+                    <div class="kicker">${isListenMode ? '盲听辨音 · 先听发音再回想英文' : '看中文释义 · 联想英文地道表达'}</div>
+                    <div class="intent-text ${shouldBlurIntent ? 'blurred' : ''}" id="frontIntent">${escapeHtml(pureChineseFrontPrompt(card) || '（此卡暂无中文释义，请点击翻面后点「AI升级」自动生成）')}</div>
                     ${shouldBlurIntent ? '<div style="font-size:12px;color:var(--info);" id="revealHintBtn">点击此处揭晓中文翻译</div>' : ''}
-                    ${!cnTrans ? '<div style="font-size:11.5px;color:var(--warn);">此旧卡暂无独立中文译文，翻转后点「AI升级」即可补全</div>' : ''}
-                    ${card.source ? `<div class="source-caption">${escapeHtml(card.source)}</div>` : ''}
+                    ${!pureChineseFrontPrompt(card) ? '<div style="font-size:11.5px;color:var(--warn);">此旧卡暂无独立中文译文，翻转后点「AI升级」即可补全</div>' : ''}
+                    ${card.source ? `<div class="source-caption">${escapeHtml(stripEnglishForFront(card.source) || '')}</div>` : ''}
 
                     <div class="audio-bar" id="frontAudioBar">
                       <button type="button" class="btn btn-primary" id="frontPlayBtn">
                         <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                         <span>${hasRealAudio ? '播放原声切片' : voiceTag}</span>
-                        <kbd class="desk-only-inline" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.25);color:inherit;">R</kbd>
+                        <kbd class="desk-only-inline" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.25);color:inherit;">读</kbd>
                       </button>
                       <button type="button" class="btn" id="frontSpeedBtn">${slowAudio ? '0.78x 慢速' : '1.0x 原速'}</button>
                     </div>
                   </div>
                   <div class="flip-hint">
-                    <span>点击空白处翻转核对英文与四宫格解析</span>
-                    <span class="desk-only-inline" style="gap:5px;align-items:center;"><kbd>Space</kbd> 翻转 · <kbd>←</kbd><kbd>→</kbd> 前后切卡</span>
+                    <span>点击空白处翻面核对英文与四宫格解析</span>
+                    <span class="desk-only-inline" style="gap:5px;align-items:center;">空格键翻面 · 左右键前后切卡</span>
                   </div>
                 </section>
 
@@ -4108,10 +4149,10 @@
               ${filteredDeckWithIdx.slice(0, 220).map(({ c, idx }) => `
                 <div class="deck-row ${idx === currentIndex ? 'active' : ''}" data-jump-idx="${idx}">
                   <div class="deck-row-top">
-                    <span class="deck-row-raw">${escapeHtml(cleanRawEnglishDisplay(c.raw))}</span>
+                    <span class="deck-row-raw">${escapeHtml(pureChineseFrontPrompt(c) || '（待补全中文释义）')}</span>
                     <span style="font-size:10px;color:var(--ink-muted);flex-shrink:0;">${escapeHtml(c.level.split('-')[0])}</span>
                   </div>
-                  <div class="deck-row-sub">${escapeHtml(c.translation || c.intent || c.source || '')}</div>
+                  <div class="deck-row-sub">${(idx === currentIndex && isFlipped) ? escapeHtml(cleanRawEnglishDisplay(c.raw)) : escapeHtml(`${cleanLabel(c.module || '语料')} · ${stripEnglishForFront(c.source) || '未翻面防剧透'}`)}</div>
                 </div>
               `).join('')}
             </div>
