@@ -231,7 +231,7 @@ function extractInlineChineseFromRaw(raw) {
   if (!raw) return '';
   let s = String(raw);
   // a) 先剔除纯背景备注括号
-  s = s.replace(/[（(]\s*(?:补充背景[:：]?|语法死穴[:：]?|六级备考|雅思备考|历史零散笔记)[^()（）]*[)）]/g, ' ');
+  s = s.replace(/[（(]\s*(?:补充背景[:：]?|语法死穴[:：]?|四六级雅思备考|四六级备考|四级备考|六级备考|雅思备考|历史零散笔记)[^()（）]*[)）]/g, ' ');
   // b) 中文开头 + 冒号/空格/紧贴 + 英文 —— 提取前半段中文
   const cnLead = s.match(/^([\u4e00-\u9fa5][\u4e00-\u9fa5，、；（）()“”\s]{0,30})[：:\s]*[A-Za-z]/);
   if (cnLead && cnLead[1]) {
@@ -264,7 +264,7 @@ export function isObviousCorpusInput(raw, context = '') {
 
   const ctx = String(context || '');
   // a) context 明确含英语备考标签
-  if (/(?:六级|四级|雅思|托福|考研英语|备考|真题|听力|阅读|写译|口语|语法|词组|词汇|单词|外刊|美剧)/i.test(ctx)) return true;
+  if (/(?:四六级雅思备考|四六级|四级|六级|雅思|托福|考研英语|备考|真题|听力|阅读|写译|口语|语法|词组|词汇|单词|外刊|美剧)/i.test(ctx)) return true;
   // b) 纯英文词组/句子（不含任何中文汉字，且含至少 2 个连续英文字母的词）
   if (!/[\u4e00-\u9fa5]/.test(s) && /[A-Za-z]{2,}/.test(s)) return true;
   // c) 显式英语学习提问或语法笔记
@@ -1163,6 +1163,20 @@ export async function handleApiRequest(request, env, ctx) {
     if (request.method === 'POST' && editCorpusMatch) {
       const recId = editCorpusMatch[1];
       const body = await request.json();
+
+      // Lightweight metadata-only source shortcut: lossless batch upgrade of historical
+      // source-anchor tags without rewriting AI原始返回.
+      if (body.sourceOnly === true) {
+        const sourceOnly = String(body.source ?? '').trim();
+        await feishuJson(`${tblUrl(TBL_CORPUS)}/records/${recId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { '来源锚点': sourceOnly } }),
+        });
+        const refreshed = await feishuJson(`${tblUrl(TBL_CORPUS)}/records/${recId}`);
+        return jsonResp(200, { ok: true, card: normalizeCorpus(refreshed.record) });
+      }
+
       const raw = String(body.raw || '').trim();
       if (!raw) return jsonResp(400, { ok: false, message: '原始记录不能为空' });
       const source = String(body.source ?? '').trim();

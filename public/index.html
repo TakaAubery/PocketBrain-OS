@@ -2242,7 +2242,7 @@
             <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             <div>
               <div class="side-nav-name">语料闪卡</div>
-              <div class="side-nav-desc">六级 · 雅思记忆引擎</div>
+              <div class="side-nav-desc">四六级 · 雅思记忆引擎</div>
             </div>
           </div>
           <span class="side-badge" id="deskCntCorpus">0</span>
@@ -2661,7 +2661,7 @@
         label: '输入任何内容（自动判别归入语料库 / 灵感库 / 随想馆）*',
         placeholder: '一句想掌握的英文表达、一个突发的开发/搞钱脑洞，或此刻的人际与自我反思...',
         ctxLabel: '补充背景或出处（选填）',
-        chips: ['散步闪念', '六级备考', '副业构想', '晚间复盘'],
+        chips: ['散步闪念', '四六级雅思备考', '副业构想', '晚间复盘'],
       },
       idea: {
         label: '灵感原话（软件工具构想 / 痛点观察 / 变现思路）*',
@@ -2679,7 +2679,7 @@
         label: '英语原始记录（短语词块 / 不确定对错的原句 / 待译中文）*',
         placeholder: '例如：bridge the gap between 或 make people pay more attention to...',
         ctxLabel: '来源锚点',
-        chips: ['六级真题听力', '六级写译真题', '六级阅读精读', '雅思口语积累', '外刊美剧'],
+        chips: ['四六级雅思备考', '四六级真题听力', '四六级写译真题', '雅思口语积累', '外刊美剧'],
       },
     };
 
@@ -2705,6 +2705,20 @@
     let lastCardAnim = ''; // 'next' | 'prev' | ''
     let corpusDrawerOpen = localStorage.getItem('pb_drawer') !== '0';
     let corpusSearchQuery = '';
+
+    // 最近打卡动作记忆 + 会话队列锁定（遗忘程度排序 + 不跳卡）
+    let reviewMarks = {};
+    try { reviewMarks = JSON.parse(localStorage.getItem('pb_review_marks_v1') || '{}') || {}; } catch (_) { reviewMarks = {}; }
+    let sessionDeckIds = null;
+    let sessionDeckMode = '';
+
+    function persistReviewMarks() {
+      try { localStorage.setItem('pb_review_marks_v1', JSON.stringify(reviewMarks)); } catch (_) {}
+    }
+    function resetCorpusSessionOrder() {
+      sessionDeckIds = null;
+      sessionDeckMode = '';
+    }
 
     // Quota State
     let quotaState = { ok: false, totalBalance: '--', toppedUpBalance: '0.00', grantedBalance: '0.00', currency: 'CNY', isFreeTier: false, providerLabel: '', textModel: '', visionModel: '' };
@@ -2941,7 +2955,7 @@
       // 从「英文 + 中文释义」混输的原始记录中提取内联中文
       if (raw) {
         let s = String(raw);
-        s = s.replace(/[（(]\s*(?:补充背景[:：]?|语法死穴[:：]?|六级备考|雅思备考|历史零散笔记)[^()（）]*[)）]/g, ' ');
+        s = s.replace(/[（(]\s*(?:补充背景[:：]?|语法死穴[:：]?|四六级雅思备考|四六级备考|四级备考|六级备考|雅思备考|历史零散笔记)[^()（）]*[)）]/g, ' ');
         const cnLead = s.match(/^([\u4e00-\u9fa5][\u4e00-\u9fa5，、；（）()“”\s]{0,30})[：:\s]*[A-Za-z]/);
         if (cnLead && cnLead[1]) { const t = stripEnglishForFront(cnLead[1]); if (t) return t; }
         const enLead = s.match(/^[A-Za-z0-9'’".,?!;:\-\s/()]+\s*([\u4e00-\u9fa5][^\n]*)$/);
@@ -3156,6 +3170,7 @@
 
     function applyBootstrapData(res) {
       corpusCards = res.corpus || [];
+      if (sessionReviewed === 0) resetCorpusSessionOrder();
       ideaItems = (res.ideas || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       reflectionItems = (res.reflections || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       reviewItems = (res.reviews || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -3289,10 +3304,51 @@
       });
     }
 
+    // 四六级雅思备考高频词判定：同时满足「备考备注」与「高频词」才属于今日必刷/提前加练
+    function isExamSprintCard(c) {
+      const remarkText = `${c.source || ''} ${c.raw || ''}`;
+      const hasExamRemark = /(?:四六级|四级|六级|雅思).*备考|四六级|六级真题|四级真题|雅思真题|六级翻译|六级听力|六级阅读|六级写译|雅思口语|雅思写作/i.test(remarkText);
+      const prio = String(c.priority || 'P1-高频话题');
+      const isHighFreq = prio.startsWith('P0') || prio.startsWith('P1');
+      return hasExamRemark && isHighFreq;
+    }
+
+    // 遗忘程度桶号（越小遗忘越深、重新进入板块越靠前）：
+    //   0=「忘了」/复发归零 · 1=「模糊」 · 2=未刷过的新卡 · 3=秒懂巩固/已内化
+    function getForgettingBucket(c) {
+      let mark = reviewMarks[c.id]?.action;
+      if (!mark) {
+        if (c.level === 'Lv0-新入库' && (c.relapseCount || 0) >= 1) mark = 'forgot';
+        else if (c.level === 'Lv0-新入库' && c.lastReview) mark = 'fuzzy';
+      }
+      if (mark === 'forgot') return 0;
+      if (mark === 'fuzzy') return 1;
+      if ((c.level || 'Lv0-新入库') === 'Lv0-新入库' && !c.lastReview) return 2;
+      return 3;
+    }
+
+    function compareByForgettingDegree(a, b) {
+      const bucketDiff = getForgettingBucket(a) - getForgettingBucket(b);
+      if (bucketDiff !== 0) return bucketDiff;
+      const la = LEVELS.indexOf(a.level || 'Lv0-新入库');
+      const lb = LEVELS.indexOf(b.level || 'Lv0-新入库');
+      if (la !== lb) return la - lb;
+      const ra = a.relapseCount || 0;
+      const rb = b.relapseCount || 0;
+      if (rb !== ra) return rb - ra;
+      const ta = a.lastReview || 0;
+      const tb = b.lastReview || 0;
+      if (ta !== tb) return ta - tb;
+      const pa = PRIORITY_RANK[a.priority] ?? 2;
+      const pb = PRIORITY_RANK[b.priority] ?? 2;
+      if (pa !== pb) return pa - pb;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    }
+
     function getCorpusDeck(mode = corpusMode) {
       let list = [];
       if (mode === 'sprint') {
-        list = corpusCards.filter((c) => !c.priority.startsWith('P3') && (cramAllInSprint || c.status.includes('今日待刷')));
+        list = corpusCards.filter((c) => isExamSprintCard(c) && (cramAllInSprint || (c.status || '').includes('今日待刷')));
       } else if (mode === 'listen') {
         list = corpusCards.filter(isListeningCard);
       } else if (mode === 'error') {
@@ -3300,16 +3356,7 @@
       } else if (mode === 'ielts') {
         list = corpusCards.filter((c) => c.priority.startsWith('P3'));
       }
-      return list.sort((a, b) => {
-        const aDue = a.status.includes('今日待刷') ? 0 : 1;
-        const bDue = b.status.includes('今日待刷') ? 0 : 1;
-        if (aDue !== bDue) return aDue - bDue;
-        const pa = PRIORITY_RANK[a.priority] ?? 2;
-        const pb = PRIORITY_RANK[b.priority] ?? 2;
-        if (pa !== pb) return pa - pb;
-        if (b.relapseCount !== a.relapseCount) return b.relapseCount - a.relapseCount;
-        return (b.createdAt || 0) - (a.createdAt || 0);
-      });
+      return list.sort(compareByForgettingDegree);
     }
 
     function priorityTagClass(p) {
@@ -3321,7 +3368,7 @@
 
     // ================= MASTER RENDER =================
     function renderAll() {
-      const dueCorpus = corpusCards.filter((c) => !c.priority.startsWith('P3') && c.status.includes('今日待刷')).length;
+      const dueCorpus = corpusCards.filter((c) => isExamSprintCard(c) && (c.status || '').includes('今日待刷')).length;
       const corpusBadge = dueCorpus || corpusCards.length;
 
       // Update both Mobile & Desktop counters
@@ -3455,6 +3502,7 @@
             stopAudio();
             corpusMode = btn.dataset.cfilter;
             cramAllInSprint = false;
+            resetCorpusSessionOrder();
             currentIndex = 0;
             isFlipped = false;
             blindHintRevealed = false;
@@ -3518,10 +3566,31 @@
     }
 
     function getActiveCorpusList() {
-      if (corpusMode === 'all_browse') {
-        return [...corpusCards].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      // 今日必刷（非加练）：每打一张即移出待刷队列、倒数清零，直接返回最新牌组即可
+      if (corpusMode === 'sprint' && !cramAllInSprint) {
+        return getCorpusDeck('sprint');
       }
-      return getCorpusDeck(corpusMode);
+
+      // 其它闪卡板块 + list 加练模式：会话内锁定顺序（不跳卡），下次切入按遗忘度重排
+      const rawList = corpusMode === 'all_browse' ? [...corpusCards] : getCorpusDeck(corpusMode);
+
+      if (!sessionDeckIds || sessionDeckIds.length === 0 || sessionDeckMode !== corpusMode) {
+        const sorted = [...rawList].sort(compareByForgettingDegree);
+        sessionDeckIds = sorted.map((c) => c.id);
+        sessionDeckMode = corpusMode;
+        return sorted;
+      }
+
+      // 已有锁定顺序：映射为最新卡片对象（过滤已删除卡，追加新录入匹配卡）
+      const byId = new Map(rawList.map((c) => [c.id, c]));
+      const ordered = [];
+      for (const id of sessionDeckIds) {
+        const c = byId.get(id);
+        if (c) { ordered.push(c); byId.delete(id); }
+      }
+      for (const c of byId.values()) ordered.push(c);
+      sessionDeckIds = ordered.map((c) => c.id);
+      return ordered;
     }
 
     function closeZoomedSubCard() {
@@ -3900,22 +3969,22 @@
         deck.length > 0 ? `当前队列 ${currentIndex + 1} / ${deck.length} · 本次已刷 ${sessionReviewed}` : `本轮已完成 ${sessionReviewed}`;
 
       if (deck.length === 0) {
-        const isSprintDone = corpusMode === 'sprint' && !cramAllInSprint && corpusCards.some((c) => !c.priority.startsWith('P3'));
+        const isSprintDone = corpusMode === 'sprint' && !cramAllInSprint && corpusCards.some((c) => isExamSprintCard(c));
         ws.innerHTML = `
           <div class="empty-state">
             <div style="font-family:var(--font-display);font-size:22px;font-weight:700;">
               ${isSprintDone ? '今日到期语料已全部清空' : '当前分类暂无语料卡片'}
             </div>
             <div style="font-size:13.5px;color:var(--ink-sub);max-width:340px;line-height:1.6;">
-              ${isSprintDone ? '所有今日待复习词块均已进入艾宾浩斯冷却周期，后台已静默同步至飞书多维表格。' : '按 N 键或点击「记一笔 / 批量导入」添加你的专属语料。'}
+              ${isSprintDone ? '所有「四六级雅思备考」今日高频必刷词均已清空，均已进入艾宾浩斯冷却周期，后台已静默同步至飞书多维表格。' : (corpusMode === 'sprint' ? '在「记一笔」中勾选「四六级雅思备考」即可加入今日必刷高频队列。' : '按 N 键或点击「记一笔 / 批量导入」添加你的专属语料。')}
             </div>
             <div style="display:flex;gap:8px;margin-top:6px;">
-              ${isSprintDone ? '<button class="btn btn-primary" id="cramAllBtn">提前加练全部考场语料</button>' : ''}
+              ${isSprintDone ? '<button class="btn btn-primary" id="cramAllBtn">提前加练全部备考高频词</button>' : ''}
               ${undoStack.length ? '<button class="btn" id="emptyUndoBtn">撤回上一张打卡 (Z)</button>' : ''}
             </div>
           </div>`;
         const cramBtn = document.getElementById('cramAllBtn');
-        if (cramBtn) cramBtn.onclick = () => { cramAllInSprint = true; currentIndex = 0; renderCorpusWorkspace(); };
+        if (cramBtn) cramBtn.onclick = () => { cramAllInSprint = true; resetCorpusSessionOrder(); currentIndex = 0; renderCorpusWorkspace(); };
         const eUndo = document.getElementById('emptyUndoBtn');
         if (eUndo) eUndo.onclick = triggerOptimisticUndo;
         return;
@@ -4330,7 +4399,12 @@
         lastReview: card.lastReview ?? null,
         status: card.status || '🔥 今日待刷',
         priority: card.priority || 'P1-高频话题',
+        prevMark: reviewMarks[card.id] || null,
       };
+
+      // 1.5 记录本次打卡动作（用于遗忘程度排序），并持久化
+      reviewMarks[card.id] = { action, ts: Date.now() };
+      persistReviewMarks();
 
       // 2. Compute deterministic next state locally (mirrors src/router.mjs 100%)
       const curIdx = Math.max(0, LEVELS.indexOf(prevSnapshot.level));
@@ -4413,6 +4487,14 @@
       if (!undoStack.length) return;
       stopAudio();
       const { id, prev } = undoStack.pop();
+
+      // Restore the prior review mark as well (undo the forgetting-degree signal)
+      if (prev.prevMark != null && prev.prevMark !== undefined) {
+        reviewMarks[id] = prev.prevMark;
+      } else {
+        delete reviewMarks[id];
+      }
+      persistReviewMarks();
 
       // Restore immediately in memory (0ms!)
       replaceCorpusCard({ id, ...prev });
@@ -5403,6 +5485,7 @@
       stopAudio();
       activeSpace = sp;
       randomSpotlightId = null;
+      if (sp === 'corpus') resetCorpusSessionOrder();
       renderAll();
     }
 
@@ -6386,6 +6469,7 @@
           renderAll();
         }
         showToast(`成功导入 ${done} 条语料`);
+        resetCorpusSessionOrder();
         document.getElementById('inpBatchText').value = '';
         previewItems = [];
         renderBatchPreview();
