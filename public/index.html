@@ -2934,6 +2934,8 @@
     function stripEnglishForFront(str) {
       if (!str) return '';
       let s = String(str);
+      // 0) 单字母结构占位符转换：孤立大写 A/B → ……
+      s = s.replace(/(^|[\u4e00-\u9fa5“”‘’（(，、；：\s])[AB](?=[\u4e00-\u9fa5“”‘’）)，、。；：\s]|$)/g, '$1……');
       s = s.replace(/（[^（）]*[A-Za-z]{2,}[^（）]*）/g, ' ');
       s = s.replace(/\([^()]*[A-Za-z]{2,}[^()]*\)/g, ' ');
       s = s.replace(/[A-Za-z][A-Za-z0-9'’\-\s/.…]*[：:]\s*/g, ' ');
@@ -2943,31 +2945,45 @@
       return /[\u4e00-\u9fa5]/.test(s) ? s : '';
     }
 
-    // 闪卡正面唯一允许展示的纯中文提示：优先用干净的中文译文，再回落净化意图/译文，
+    // 精简器：把 AI 输出的正面释义压成最精炼直接的中文（去掉词性前缀/例句/百科式括号解释/英文）。
+    function conciseChinesePrompt(str) {
+      if (!str) return '';
+      let s = String(str);
+      s = s.replace(/^(?:动词短语|名词短语|介词短语|形容词短语|副词短语|固定搭配|高频搭配|常用搭配)[：:]\s*/, '');
+      s = s.replace(/[。；\s]*(?:例(?:句|如)?[：:]|比如[：:]|不及物用法|及物搭配).*$/s, '');
+      s = s.replace(/（(?:指|即|用于|表示|强调|侧重|非军事|农业|中国|官方|注意|原句|动词原形|通常|可作|与军事)[^（）]*）/g, '');
+      s = s.replace(/\((?:指|即|用于|表示|强调|侧重|非军事|农业|中国|官方|注意|原句|动词原形|通常|可作|与军事)[^()]*\)/g, '');
+      s = stripEnglishForFront(s);
+      if (!s) return '';
+      const parts = s.split('；');
+      if (parts.length === 2 && parts[1] === parts[0] + '体系') s = parts[0];
+      s = s.replace(/[；;,，]+$/, '').trim();
+      return s;
+    }
+
+    // 闪卡正面唯一允许展示的纯中文提示：优先用精简净化后的 AI 译文/释义，再回落内联提取，
     // 绝不允许 fallback 到英文原句（cleanEng）。
     function pureChineseFrontPrompt(card) {
       const raw = card ? card.raw : '';
       const intent = card ? (card.intent || '') : '';
       const secTrans = card && card.sections ? (card.sections.translation || '') : (card ? (card.translation || '') : '');
-      const META_RE = /^(掌握|判断|辨析|理解|确认|避免|询问|口语.*(?:用法|含义|说法)|短语.*(?:用法|含义)|表达.*说法|.*英文表达|.*地道说法|.*语域差异|.*用法辨析|.*引申义)/;
-      if (intent && !/[A-Za-z]/.test(intent) && /[\u4e00-\u9fa5]/.test(intent) && !META_RE.test(intent)) return intent.trim();
-      if (secTrans && !/[A-Za-z]/.test(secTrans) && /[\u4e00-\u9fa5]/.test(secTrans) && !META_RE.test(secTrans)) return secTrans.trim();
+      const META_RE = /^(掌握|判断|辨析|理解|确认|避免|询问|检查|被动语态|利弊表达|完成进行时|中式直译|否定词误用|比较级误用|主谓一致与定语|中英意思相反|合并两个独立|手机响打扰|口语.*(?:用法|含义|说法)|短语.*(?:用法|含义)|表达.*说法|.*英文表达|.*地道说法|.*语域差异|.*用法辨析|.*引申义)/;
+      const ci = conciseChinesePrompt(intent);
+      if (ci && !META_RE.test(ci)) return ci;
+      const cs = conciseChinesePrompt(secTrans);
+      if (cs && !META_RE.test(cs)) return cs;
       // 从「英文 + 中文释义」混输的原始记录中提取内联中文
       if (raw) {
         let s = String(raw);
         s = s.replace(/[（(]\s*(?:补充背景[:：]?|语法死穴[:：]?|四六级雅思备考|四六级备考|四级备考|六级备考|雅思备考|历史零散笔记)[^()（）]*[)）]/g, ' ');
-        const cnLead = s.match(/^([\u4e00-\u9fa5][\u4e00-\u9fa5，、；（）()“”\s]{0,30})[：:\s]*[A-Za-z]/);
-        if (cnLead && cnLead[1]) { const t = stripEnglishForFront(cnLead[1]); if (t) return t; }
+        const cnLead = s.match(/^([\u4e00-\u9fa5][\u4e00-\u9fa5，、；“”]{0,20})[：:\s]*[A-Za-z][A-Za-z0-9'’".,?!;:\-\s\/()]+$/);
+        if (cnLead && cnLead[1]) { const t = conciseChinesePrompt(cnLead[1]); if (t) return t; }
         const enLead = s.match(/^[A-Za-z0-9'’".,?!;:\-\s/()]+\s*([\u4e00-\u9fa5][^\n]*)$/);
-        if (enLead && enLead[1] && !/不知道怎么|我翻译成/.test(enLead[1])) { const t = stripEnglishForFront(enLead[1]); if (t) return t; }
+        if (enLead && enLead[1] && !/不知道怎么|我翻译成|现在完成进行时表示/.test(enLead[1])) { const t = conciseChinesePrompt(enLead[1]); if (t) return t; }
         const inline = s.match(/[（(](?:想写|译|意为)[:：]\s*([^()（）]*)[)）]/);
-        if (inline && inline[1]) { const t = stripEnglishForFront(inline[1]); if (t) return t; }
+        if (inline && inline[1]) { const t = conciseChinesePrompt(inline[1]); if (t) return t; }
       }
-      const strippedSec = stripEnglishForFront(secTrans);
-      if (strippedSec && !META_RE.test(strippedSec)) return strippedSec;
-      const strippedIntent = stripEnglishForFront(intent);
-      if (strippedIntent) return strippedIntent;
-      return strippedSec || '';
+      return ci || cs || '';
     }
 
     // Clean English sentences/phrases for natural fluent London RP speech (no IPA slashes, no ❌ error lines!)
@@ -3996,13 +4012,13 @@
       const shouldBlurIntent = isListenMode && !blindHintRevealed;
       const sec = card.sections || {};
       const cleanEng = cleanRawEnglishDisplay(card.raw);
-      const cnTrans = card.translation || sec.translation || card.intent || '';
+      const cnTrans = pureChineseFrontPrompt(card) || card.translation || '';
       const voiceTag = ttsLang === 'en-GB' ? '伦敦腔朗读' : '美音朗读';
       const animClass = lastCardAnim === 'next' ? 'anim-next' : lastCardAnim === 'prev' ? 'anim-prev' : '';
       lastCardAnim = '';
 
       // 4 Symmetric Quadrants Definition (grammar cards swap to 4 grammar-specific panels)
-      const grammarQuadMode = isGrammarCard(card);
+      const grammarQuadMode = isGrammarCard(card) && Boolean(sec.errorAnalysis || sec.grammarRule || (!sec.synonyms && !sec.sound));
       const isLegacyCard = grammarQuadMode
         ? (!sec.errorAnalysis && !sec.grammarRule)
         : (!sec.synonyms && !sec.confusables);
@@ -5539,7 +5555,7 @@
 
       if (kind === 'corpus') {
         const sec = item.sections || {};
-        const grammarMode = isGrammarCard(item);
+        const grammarMode = isGrammarCard(item) && Boolean(sec.errorAnalysis || sec.grammarRule || (!sec.synonyms && !sec.sound));
         titleEl.textContent = grammarMode ? '编辑语法死穴手账卡（四板块）' : '编辑语料闪卡与四宫格解析';
         if (grammarMode) {
           box.innerHTML = `
@@ -5786,7 +5802,7 @@
 
       try {
         if (kind === 'corpus') {
-          const grammarMode = isGrammarCard(item);
+          const grammarMode = Boolean(document.getElementById('edCorpErrorAnalysis'));
           const payload = {
             raw: document.getElementById('edCorpRaw').value.trim(),
             source: document.getElementById('edCorpSource').value.trim(),

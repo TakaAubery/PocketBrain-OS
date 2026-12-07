@@ -8,7 +8,7 @@ const LEVELS = ['Lv0-新入库', 'Lv1-隔天', 'Lv2-4天', 'Lv3-7天', 'Lv4-15�
 
 export const PROMPTS = {
   corpus: `你是精通大学英语六级(CET-6)、雅思(IELTS)与地道英伦腔(Modern RP)的母语级语料教练。请严格按以下5对XML标签格式输出，绝不输出任何标签外的多余文字：
-<意图>必须 100% 纯中文输出，严禁出现任何英文字母、英文原词或括号内的英文对照注释（如严禁写"物流网络（logistics networks）"或"curb：遏制"），只写地道纯粹的中文释义或中文句意，供闪卡正面看中文回想英文！若原始记录是英文句子则给出完整纯中文译文；若是词组/单词则给出准确纯中文意思</意图>
+<意图>必须 100% 纯中文输出，严禁出现任何英文字母！若原始记录是单词、词组或句式结构，只输出最精炼直接的中文词义或结构译法（通常 2~12 字，多义项用分号隔开，例如：战略性新兴产业、物流网络、严厉打击、解释；占（比例）、非但没有……，反而……）。严禁附带百科式定义解释（如严禁写“指由运输线路构成的体系”）、严禁附带例句译文、严禁写“动词短语：”等词性前缀；若有 A/B 占位符一律用“……”代替。若原始记录是英语句子，只输出该句对应的那一句通顺纯中文翻译，严禁附加多余背景点评或任何英文字母</意图>
 <模块>从以下4项中严格选1项原样输出：✍️ 写译输出、🎧 听力声音记忆、🔧 语法句式纠错、💬 口语日常表达</模块>
 <题材>从以下4项中严格选1项原样输出：🏛️ 议论/学术正式、📰 新闻/讲座科普、☕ 校园/生活社交、🏮 中国文化/专有词</题材>
 <优先级>从以下4项中严格选1项原样输出：P0-核心必背、P1-高频话题、P2-听读识义、P3-生活储蓄（判别标准：六级/雅思通用议论文骨架句式、高频动词词伙、语法错题为P0；传统文化翻译与核心话题词块、听力高频短语为P1；学科专有名词与冷门认知词为P2；纯生活美剧俚语为P3）</优先级>
@@ -20,7 +20,7 @@ export const PROMPTS = {
 【考场例句】造1个贴合六级或雅思真题语境的地道例句并附中文翻译</解析>`,
 
   grammar: `你是精通大学英语六级(CET-6)与雅思(IELTS)语法体系、深知中文母语者踩坑规律的语法纠错教练。请严格按以下5对XML标签格式输出，绝不输出任何标签外的多余文字：
-<意图>必须 100% 纯中文输出，严禁出现任何英文字母、英文原词或括号内的英文对照注释（如严禁写"物流网络（logistics networks）"或"curb：遏制"），只写地道纯粹的中文释义或中文句意，供闪卡正面看中文回想英文！输出该语法死穴的精准纯中文规则名称或原句本意（如"主谓一致：数词短语与定语从句先行词单复数判定"，严禁夹杂 the number of 之类英文原词）</意图>
+<意图>必须 100% 纯中文输出，严禁出现任何英文字母！若输入是单词、词组或句式结构，只输出最精炼直接的中文词义或结构译法（通常 2~12 字，多义项用分号隔开；若有 A/B 占位符一律用“……”代替），严禁附带百科式定义解释、例句译文或“动词短语：”等词性前缀。若输入是英语句子，只输出该句对应的那一句通顺纯中文翻译</意图>
 <模块>🔧 语法句式纠错</模块>
 <题材>🏛️ 议论/学术正式</题材>
 <优先级>P0-核心必背</优先级>
@@ -57,7 +57,7 @@ export const PROMPTS = {
 请严格输出 JSON 对象，包含 "category"、"extractedRaw" 及对应类别的完整分析字段：
 - "extractedRaw"：若用户上传了图片且未手打完整正文，请准确提取图片中最核心的原句/英语表达/点子描述/书摘文字（若用户同时写了补充文字则自然融合）；若无图片则原样返回用户输入。
 - 若 category 为 "corpus"，必须包含：
-  "intent"(必须 100% 纯中文输出，严禁出现任何英文字母、英文原词或括号内的英文对照注释（如严禁写"物流网络（logistics networks）"或"curb：遏制"），只写地道纯粹的中文释义或中文句意，供闪卡正面看中文回想英文！), "module"("✍️ 写译输出"|"🎧 听力声音记忆"|"🔧 语法句式纠错"|"💬 口语日常表达"), "genre"("🏛️ 议论/学术正式"|"📰 新闻/讲座科普"|"☕ 校园/生活社交"|"🏮 中国文化/专有词"), "priority"("P0-核心必背"|"P1-高频话题"|"P2-听读识义"|"P3-生活储蓄"), "analysis"(若 module 为 "🔧 语法句式纠错"，即输入属于英语语法规则或明显针对语法句式错误的笔记，请严格按 "【中文译文】...\\n【错误分析】...\\n【语法归纳】...\\n【例句辨析】...\\n【防坑自检】..." 五段输出；其余词汇/短语/听力/口语笔记仍按 "【中文译文】...\\n【地道升级】...\\n【同义替换】...\\n【声音记忆】...\\n【易混辨析】...\\n【考场例句】..." 六段输出)
+  "intent"(必须 100% 纯中文输出，严禁出现任何英文字母！若输入是单词、词组或句式结构，只输出最精炼直接的中文词义或结构译法（通常 2~12 字，多义项用分号隔开；若有 A/B 占位符一律用"……"代替），严禁附带百科式定义解释、例句译文或词性前缀；若输入是英语句子，只输出该句对应的那一句通顺纯中文翻译), "module"("✍️ 写译输出"|"🎧 听力声音记忆"|"🔧 语法句式纠错"|"💬 口语日常表达"), "genre"("🏛️ 议论/学术正式"|"📰 新闻/讲座科普"|"☕ 校园/生活社交"|"🏮 中国文化/专有词"), "priority"("P0-核心必背"|"P1-高频话题"|"P2-听读识义"|"P3-生活储蓄"), "analysis"(若 module 为 "🔧 语法句式纠错"，即输入属于英语语法规则或明显针对语法句式错误的笔记，请严格按 "【中文译文】...\\n【错误分析】...\\n【语法归纳】...\\n【例句辨析】...\\n【防坑自检】..." 五段输出；其余词汇/短语/听力/口语笔记仍按 "【中文译文】...\\n【地道升级】...\\n【同义替换】...\\n【声音记忆】...\\n【易混辨析】...\\n【考场例句】..." 六段输出)
 - 若 category 为 "idea"，必须包含：
   "title"(12字内标题), "track"("💻 技术开发"|"💰 搞钱副业"|"🤖 AI与自动化"|"📦 效率产品"), "score"(1~10之间数字如8.4), "critique"("【核心亮点】...\\n【风险预警】..."), "mvpAction"(48h内2小时可完成的最小验证动作)
 - 若 category 为 "reflection"，必须包含：
@@ -206,13 +206,15 @@ function parseAnalysisSections(text) {
 
 // 闪卡正面（未翻面）唯一允许展示的"纯中文释义提示"。目标：100% 剔除任何英文字母/英文原词，
 // 真正做到「看中文联想英文」，绝不泄露答案。
-const META_RE = /^(掌握|判断|辨析|理解|确认|避免|询问|口语.*(?:用法|含义|说法)|短语.*(?:用法|含义)|表达.*说法|.*英文表达|.*地道说法|.*语域差异|.*用法辨析|.*引申义)/;
+const META_RE = /^(掌握|判断|辨析|理解|确认|避免|询问|检查|被动语态|利弊表达|完成进行时|中式直译|否定词误用|比较级误用|主谓一致与定语|中英意思相反|合并两个独立|手机响打扰|口语.*(?:用法|含义|说法)|短语.*(?:用法|含义)|表达.*说法|.*英文表达|.*地道说法|.*语域差异|.*用法辨析|.*引申义)/;
 const CN_CHAR_RE = /[\u4e00-\u9fa5]/;
 
 // 严格纯中文净化：逐层剥离所有英文痕迹，最终只保留地道中文。
 function stripEnglishForFront(str) {
   if (!str) return '';
   let s = String(str);
+  // 0) 单字母结构占位符转换：将中文语境中的孤立大写占位符 A/B（如 `非但没有A，反而B`、`把A视为B`）转换为省略号
+  s = s.replace(/(^|[\u4e00-\u9fa5“”‘’（(，、；：\s])[AB](?=[\u4e00-\u9fa5“”‘’）)，、。；：\s]|$)/g, '$1……');
   // a) 移除包含连续2个及以上英文字母的中英文括号块
   s = s.replace(/（[^（）]*[A-Za-z]{2,}[^（）]*）/g, ' ');
   s = s.replace(/\([^()]*[A-Za-z]{2,}[^()]*\)/g, ' ');
@@ -226,28 +228,50 @@ function stripEnglishForFront(str) {
   return CN_CHAR_RE.test(s) ? s : '';
 }
 
+// 精简器：把 AI 输出的正面释义压成最精炼直接的中文（去掉词性前缀/例句/百科式括号解释/英文）。
+function conciseChinesePrompt(str) {
+  if (!str) return '';
+  let s = String(str);
+  // a) 剥离词性前缀
+  s = s.replace(/^(?:动词短语|名词短语|介词短语|形容词短语|副词短语|固定搭配|高频搭配|常用搭配)[：:]\s*/, '');
+  // b) 剥离尾部附带的例句或语法用法长说明
+  s = s.replace(/[。；\s]*(?:例(?:句|如)?[：:]|比如[：:]|不及物用法|及物搭配).*$/s, '');
+  // c) 剥离百科式啰嗦括号解释（保留简短宾语提示）
+  s = s.replace(/（(?:指|即|用于|表示|强调|侧重|非军事|农业|中国|官方|注意|原句|动词原形|通常|可作|与军事)[^（）]*）/g, '');
+  s = s.replace(/\((?:指|即|用于|表示|强调|侧重|非军事|农业|中国|官方|注意|原句|动词原形|通常|可作|与军事)[^()]*\)/g, '');
+  // d) 调用 stripEnglishForFront 进一步剔除英文残留
+  s = stripEnglishForFront(s);
+  if (!s) return '';
+  // e) 若以 `；` 分隔为两项且第二项仅是第一项加 `体系`，合并保留第一项
+  const parts = s.split('；');
+  if (parts.length === 2 && parts[1] === parts[0] + '体系') s = parts[0];
+  // 清理尾部多余分号/逗号
+  s = s.replace(/[；;,，]+$/, '').trim();
+  return s;
+}
+
 // 兼容用户「英文 + 中文释义」混输的历史记录（如 "the lion's share 最大的一份" / "农村振兴：rural revitalization" / "喷洒农药 spraying pesticides"）
 function extractInlineChineseFromRaw(raw) {
   if (!raw) return '';
   let s = String(raw);
   // a) 先剔除纯背景备注括号
   s = s.replace(/[（(]\s*(?:补充背景[:：]?|语法死穴[:：]?|四六级雅思备考|四六级备考|四级备考|六级备考|雅思备考|历史零散笔记)[^()（）]*[)）]/g, ' ');
-  // b) 中文开头 + 冒号/空格/紧贴 + 英文 —— 提取前半段中文
-  const cnLead = s.match(/^([\u4e00-\u9fa5][\u4e00-\u9fa5，、；（）()“”\s]{0,30})[：:\s]*[A-Za-z]/);
+  // b) 中文开头 + 冒号/空格/紧贴 + 英文 —— 提取前半段中文（必须锚定字符串末尾，后面只能是纯英文字符与标点，绝不能再有中文字符）
+  const cnLead = s.match(/^([\u4e00-\u9fa5][\u4e00-\u9fa5，、；“”]{0,20})[：:\s]*[A-Za-z][A-Za-z0-9'’".,?!;:\-\s\/()]+$/);
   if (cnLead && cnLead[1]) {
-    const stripped = stripEnglishForFront(cnLead[1]);
+    const stripped = conciseChinesePrompt(cnLead[1]);
     if (stripped) return stripped;
   }
   // c) 英文开头后跟中文释义
   const enLead = s.match(/^[A-Za-z0-9'’".,?!;:\-\s/()]+\s*([\u4e00-\u9fa5][^\n]*)$/);
-  if (enLead && enLead[1] && !/不知道怎么|我翻译成/.test(enLead[1])) {
-    const stripped = stripEnglishForFront(enLead[1]);
+  if (enLead && enLead[1] && !/不知道怎么|我翻译成|现在完成进行时表示/.test(enLead[1])) {
+    const stripped = conciseChinesePrompt(enLead[1]);
     if (stripped) return stripped;
   }
   // d) 含 (想写：...) / (译：...) / (意为：...) —— 提取括号内中文并净化
   const inline = s.match(/[（(](?:想写|译|意为)[:：]\s*([^()（）]*)[)）]/);
   if (inline && inline[1]) {
-    const stripped = stripEnglishForFront(inline[1]);
+    const stripped = conciseChinesePrompt(inline[1]);
     if (stripped) return stripped;
   }
   return '';
@@ -285,24 +309,17 @@ export function isObviousCorpusInput(raw, context = '') {
 }
 
 function deriveChineseHint(raw, intent, secTrans) {
-  // 1) intent 纯中文且非元描述 —— 直接采用
-  if (intent && !/[A-Za-z]/.test(intent) && CN_CHAR_RE.test(intent) && !META_RE.test(intent)) {
-    return intent.trim();
-  }
-  // 2) secTrans 纯中文且非元描述 —— 直接采用
-  if (secTrans && !/[A-Za-z]/.test(secTrans) && CN_CHAR_RE.test(secTrans) && !META_RE.test(secTrans)) {
-    return secTrans.trim();
-  }
+  // 1) intent 经精简净化后仍为纯中文且非元描述 —— 直接采用
+  const ci = conciseChinesePrompt(intent);
+  if (ci && !META_RE.test(ci)) return ci;
+  // 2) secTrans 经精简净化后仍为纯中文且非元描述 —— 直接采用
+  const cs = conciseChinesePrompt(secTrans);
+  if (cs && !META_RE.test(cs)) return cs;
   // 3) 从「英文 + 中文释义」混输的原始记录中提取内联中文
   const inline = extractInlineChineseFromRaw(raw);
   if (inline) return inline;
-  // 4) secTrans 净化后仍为纯中文且非元描述
-  const strippedSec = stripEnglishForFront(secTrans);
-  if (strippedSec && !META_RE.test(strippedSec)) return strippedSec;
-  // 5) intent 净化；否则回落为净化后的 secTrans 或空串
-  const strippedIntent = stripEnglishForFront(intent);
-  if (strippedIntent) return strippedIntent;
-  return strippedSec || '';
+  // 4) 兜底回落为净化后的 intent 或 secTrans
+  return ci || cs || '';
 }
 
 function splitAttachments(arr) {
