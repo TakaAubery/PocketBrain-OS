@@ -513,6 +513,7 @@
       padding: 16px 18px;
       pointer-events: none;
       user-select: text;
+      overflow-y: auto;
     }
     .card-scene.is-flipped .card-back { pointer-events: auto; }
 
@@ -611,6 +612,10 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
+      flex-shrink: 0;
+      max-height: clamp(96px, 23vh, 148px);
+      overflow-y: auto;
+      scrollbar-width: thin;
     }
 
     .raw-text {
@@ -619,6 +624,10 @@
       color: var(--ink);
       line-height: 1.35;
       word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .raw-trans {
@@ -627,11 +636,17 @@
       margin-top: 3px;
       line-height: 1.45;
       font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .example-strip {
-      margin-top: 7px;
-      padding: 6px 10px;
+      margin-top: 5px;
+      padding: 5px 9px;
+      max-height: 52px;
+      overflow-y: auto;
       background: var(--bg-subtle);
       border-radius: 7px;
       border-left: 3px solid var(--info);
@@ -647,7 +662,7 @@
     /* ===== BOUNDED 2x2 FLIP-AND-ZOOM SUB-CARDS INSIDE FLASHCARD BACK ===== */
     .subcards-stage {
       flex: 1;
-      min-height: 0;
+      min-height: 225px;
       position: relative;
       overflow: hidden;
       padding: 10px 0 6px;
@@ -709,6 +724,9 @@
       white-space: pre-wrap;
       word-break: break-word;
       scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
     }
     .quad-zoom-hint {
       font-size: 10px;
@@ -742,6 +760,7 @@
     .quad-zoom-overlay {
       position: absolute;
       inset: 10px 0 6px 0;
+      min-height: 215px;
       background: var(--surface);
       border: 1.5px solid var(--ink);
       border-radius: 13px;
@@ -764,6 +783,9 @@
       min-height: 0;
       overflow-y: auto;
       font-size: clamp(15px, 1.25vw, 19px);
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
       line-height: 1.76;
       color: var(--ink);
       white-space: pre-wrap;
@@ -2929,6 +2951,49 @@
         .trim() || r;
     }
 
+    // 纯英文核心标题提纯（前端同款兜底）：优先读 card.headword（AI 精炼），否则从 card.raw
+    // 提取 1 行核心英文词块/句式，确保本机快照缓存也能立刻把长段粘贴浓缩，避免撑爆背面标题 / TTS。
+    function deriveCleanHeadword(card) {
+      const raw = card ? String(card.raw || '') : '';
+      const aiHeadword = card ? String(card.headword || '') : '';
+      const ai = aiHeadword.trim();
+      if (ai && !/[\u4e00-\u9fa5]{4,}/.test(ai) && ai.length <= 120) return ai;
+
+      let s = raw.trim();
+      s = s.replace(/[（(]\s*(?:想写|补充背景)[:：]?[^()（）]*[)）]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!/[\u4e00-\u9fa5]/.test(s) && s.length <= 130) return s;
+
+      const proto = s.match(/原形[：:*\s]+`?([A-Za-z][A-Za-z0-9\s'’-]{1,40})`?/);
+      if (proto && proto[1] && /[A-Za-z]{2,}/.test(proto[1])) return proto[1].trim();
+
+      const cleanTail = (x) => String(x || '').trim().replace(/\s+\d+\.?$/, '').replace(/[\s([/:-]+$/, '').trim();
+      const multiMarks = [...s.matchAll(/([A-Za-z][A-Za-z0-9'’\-\s\/]{1,56}?)\s*[（(](?:词性|核心|主语)/g)]
+        .map((m) => cleanTail(m[1]))
+        .filter((x) => /[A-Za-z]{2,}/.test(x));
+      if (multiMarks.length) return [...new Set(multiMarks)].slice(0, 3).join(' · ');
+      const beforeCn = s.match(/([A-Za-z][A-Za-z0-9'’".,?!;:\-\s\/()[\]]{1,68})\s*(?:的理解|的语感|的常见用法|是一个|是地道|是英语)/);
+      if (beforeCn && beforeCn[1] && /[A-Za-z]{2,}/.test(beforeCn[1])) return cleanTail(beforeCn[1]);
+
+      const lineLead = s.match(/^[0-9.*#\s]*(?:动词短语|词组|句子核心骨架)?[：:\s]*([A-Za-z][A-Za-z0-9'’".,?!;\-\s\/()[\]…]{1,68})/);
+      if (lineLead && lineLead[1] && /[A-Za-z]{2,}/.test(lineLead[1])) return cleanTail(lineLead[1]);
+
+      const fragments = s.match(/[A-Za-z][A-Za-z0-9'’".,?!;:\-\s\/()]{2,}/g) || [];
+      const filtered = [];
+      for (const frag of fragments) {
+        const f = frag.replace(/^[\s'’".,?!;:\-]+|[\s'’".,?!;:\-]+$/g, '').trim();
+        if (f.length >= 3 && /[A-Za-z]{2,}/.test(f) && !/^(?:Past Tense|Past Participle)$/i.test(f)) {
+          if (!filtered.some((x) => f.includes(x) || x.includes(f))) filtered.push(f);
+          if (filtered.length >= 3) break;
+        }
+      }
+      if (filtered.length) {
+        let joined = filtered.join(' · ');
+        if (joined.length > 95) joined = joined.slice(0, 92).replace(/\s+\S*$/, '').trim() + '…';
+        return joined;
+      }
+      return s.slice(0, 80);
+    }
+
     // 严格纯中文净化：闪卡正面（未翻面）100% 剔除任何英文字母/英文原词。
     // 与 router.mjs 保持一致，使本机缓存快照也能立即剔除英文剧透。
     function stripEnglishForFront(str) {
@@ -3068,7 +3133,7 @@
         activeAudioEl = audio;
         audio.play().catch((e) => showToast('播放失败: ' + e.message));
       } else if (item.kind === 'corpus') {
-        speakText(cleanRawEnglishDisplay(item.raw) || item.sections?.example);
+        speakText(deriveCleanHeadword(item) || cleanRawEnglishDisplay(item.raw) || item.sections?.example);
       }
     }
 
@@ -3609,6 +3674,27 @@
       return ordered;
     }
 
+    // 「原笔记」轻量查看框：展示当初粘贴的完整原文，随时可关，完全不占闪卡背面空间。
+    function openRawNoteViewer(card) {
+      const raw = String((card && card.raw) || '');
+      const overlay = document.createElement('div');
+      overlay.id = 'rawNoteViewer';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,17,20,0.55);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px);';
+      overlay.innerHTML = `
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);width:100%;max-width:640px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);">
+            <span style="font-family:var(--font-display);font-weight:700;font-size:15px;">📒 当初粘贴的完整原文</span>
+            <button type="button" style="background:none;border:none;cursor:pointer;font-size:20px;line-height:1;color:var(--ink-muted);padding:2px 6px;" aria-label="关闭">×</button>
+          </div>
+          <div style="padding:14px 16px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7;color:var(--ink);">${escapeHtml(raw)}</div>
+        </div>`;
+      const close = () => overlay.remove();
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      overlay.querySelector('button').onclick = close;
+      document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') close(); });
+      document.body.appendChild(overlay);
+    }
+
     function closeZoomedSubCard() {
       if (!zoomedSubKey) return;
       const ov = document.getElementById('quadZoomOverlay');
@@ -3735,7 +3821,7 @@
             <div class="grammar-grid">
               ${gList.map((c) => {
                 const sec = c.sections || {};
-                const title = c.source && c.source.includes('语法死穴') ? c.source : (c.translation || c.intent || '语法纠错铁律');
+                const title = deriveCleanHeadword(c) || (c.source && c.source.includes('语法死穴') ? c.source : (c.translation || c.intent || '语法纠错铁律'));
                 const hasGrammarRule = Boolean(sec.grammarRule);
                 const tiles = [
                   { key: 'errorAnalysis', label: '① 错误病因分析', content: sec.errorAnalysis || sec.upgrade || `点击右上「AI重构语法四卡」生成`, cta: !sec.errorAnalysis && !sec.upgrade },
@@ -4011,7 +4097,8 @@
       const isListenMode = corpusMode === 'listen';
       const shouldBlurIntent = isListenMode && !blindHintRevealed;
       const sec = card.sections || {};
-      const cleanEng = cleanRawEnglishDisplay(card.raw);
+      const cleanEng = deriveCleanHeadword(card) || cleanRawEnglishDisplay(card.raw);
+      const hasLongRawNote = String(card.raw || '').trim().length > cleanEng.length + 28;
       const cnTrans = pureChineseFrontPrompt(card) || card.translation || '';
       const voiceTag = ttsLang === 'en-GB' ? '伦敦腔朗读' : '美音朗读';
       const animClass = lastCardAnim === 'next' ? 'anim-next' : lastCardAnim === 'prev' ? 'anim-prev' : '';
@@ -4137,7 +4224,7 @@
                   <!-- Pinned Original Sentence & Translation Header (Never covered by sub-card zoom!) -->
                   <div class="back-header" id="backFlipHeader">
                     <div style="flex:1;min-width:0;">
-                      <div class="raw-text">${escapeHtml(cleanEng)}</div>
+                      <div class="raw-text" title="${escapeHtml(cleanEng)}">${escapeHtml(cleanEng)}</div>
                       ${cnTrans ? `<div class="raw-trans">${escapeHtml(cnTrans)}</div>` : ''}
                       ${sec.example ? `
                         <div class="example-strip" id="exampleStripBox">
@@ -4148,6 +4235,7 @@
                     <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
                       <button type="button" class="btn btn-primary" style="height:28px;padding:0 9px;font-size:11.5px;" id="speakRawBtn">${voiceTag}</button>
                       ${isLegacyCard ? `<button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;border-color:var(--accent);color:var(--accent);" id="upgradeCard4QBtn">${grammarQuadMode ? 'AI重构语法四卡' : 'AI升级四宫格'}</button>` : ''}
+                      ${hasLongRawNote ? `<button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;" id="backViewRawBtn" title="查看当初粘贴的完整原文">原笔记</button>` : ''}
                       <button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;" id="backEditBtn">编辑</button>
                       <button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;color:var(--danger);" id="backDelBtn">删除</button>
                     </div>
@@ -4284,6 +4372,8 @@
         document.getElementById('cardScene')?.classList.remove('is-flipped');
       };
       document.getElementById('speakRawBtn').onclick = () => speakText(cleanEng);
+      const viewRawBtn = document.getElementById('backViewRawBtn');
+      if (viewRawBtn) viewRawBtn.onclick = () => openRawNoteViewer(card);
       document.getElementById('backEditBtn').onclick = () => openEditModal('corpus', card);
       document.getElementById('backDelBtn').onclick = () => deleteCorpusCard(card);
 
@@ -4316,6 +4406,7 @@
       if (zoomOv) {
         zoomOv.onclick = (e) => {
           if (e.target.closest('button')) return;
+          if (window.getSelection && String(window.getSelection()).trim().length > 0) return;
           closeZoomedSubCard();
         };
       }
@@ -5561,13 +5652,17 @@
           box.innerHTML = `
             <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
               <div>
-                <label class="field-label">原始易错英文句子 *</label>
-                <input class="input" id="edCorpRaw" value="${escapeHtml(cleanRawEnglishDisplay(item.raw))}" />
+                <label class="field-label">原始记录 / 粘贴原笔记 *</label>
+                <textarea class="textarea" id="edCorpRaw" style="min-height:62px;">${escapeHtml(item.raw || '')}</textarea>
               </div>
               <div>
                 <label class="field-label">来源锚点</label>
                 <input class="input" id="edCorpSource" value="${escapeHtml(item.source || '')}" />
               </div>
+            </div>
+            <div>
+              <label class="field-label">核心英文标题（背面精简标题）*</label>
+              <input class="input" id="edCorpHeadword" value="${escapeHtml(deriveCleanHeadword(item))}" />
             </div>
             <div>
               <label class="field-label">中文译文 / 原句本意 *</label>
@@ -5596,13 +5691,17 @@
           box.innerHTML = `
             <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
               <div>
-                <label class="field-label">原始英文句子 / 词组 *</label>
-                <input class="input" id="edCorpRaw" value="${escapeHtml(cleanRawEnglishDisplay(item.raw))}" />
+                <label class="field-label">原始记录 / 粘贴原笔记 *</label>
+                <textarea class="textarea" id="edCorpRaw" style="min-height:62px;">${escapeHtml(item.raw || '')}</textarea>
               </div>
               <div>
                 <label class="field-label">来源锚点</label>
                 <input class="input" id="edCorpSource" value="${escapeHtml(item.source || '')}" />
               </div>
+            </div>
+            <div>
+              <label class="field-label">核心英文标题（背面精简标题）*</label>
+              <input class="input" id="edCorpHeadword" value="${escapeHtml(deriveCleanHeadword(item))}" />
             </div>
             <div>
               <label class="field-label">正面中文翻译 / 释义提示 *</label>
@@ -5805,6 +5904,7 @@
           const grammarMode = Boolean(document.getElementById('edCorpErrorAnalysis'));
           const payload = {
             raw: document.getElementById('edCorpRaw').value.trim(),
+            headword: document.getElementById('edCorpHeadword').value.trim(),
             source: document.getElementById('edCorpSource').value.trim(),
             translation: document.getElementById('edCorpTrans').value.trim(),
             module: grammarMode ? '🔧 语法句式纠错' : (item.module || '✍️ 写译输出'),

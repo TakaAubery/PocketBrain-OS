@@ -7,7 +7,8 @@ const FEISHU_HOST = 'https://base-api.feishu.cn';
 const LEVELS = ['Lv0-新入库', 'Lv1-隔天', 'Lv2-4天', 'Lv3-7天', 'Lv4-15天', 'Lv5-已内化'];
 
 export const PROMPTS = {
-  corpus: `你是精通大学英语六级(CET-6)、雅思(IELTS)与地道英伦腔(Modern RP)的母语级语料教练。请严格按以下5对XML标签格式输出，绝不输出任何标签外的多余文字：
+  corpus: `你是精通大学英语六级(CET-6)、雅思(IELTS)与地道英伦腔(Modern RP)的母语级语料教练。请严格按以下6对XML标签格式输出，绝不输出任何标签外的多余文字：
+<核心词句>用户可能会粘贴一大段AI对话分析、中英混杂错题复盘或长笔记。严禁把大段中文解释放进此标签！请只提炼出最核心的目标英文词块、短语搭配、句式骨架或核心单句英文（纯英文，控制在 1 行 / 85 字符以内；若同一段笔记剖析了 2~3 个核心词块，用 " · " 并列连接，例如 "Advocates of the passion principle · compelling"、"crack down (on sb./sth.)"、"It is/was not until ... that ..."；若用户仅输入中文问怎么翻译，则输出最推荐的地道英文表达）。同时务必将用户粘贴原文中的误译病因、词根陷阱、搭配细节完整吸收整合进下方的四个解析子板块中！</核心词句>
 <意图>必须 100% 纯中文输出，严禁出现任何英文字母！若原始记录是单词、词组或句式结构，只输出最精炼直接的中文词义或结构译法（通常 2~12 字，多义项用分号隔开，例如：战略性新兴产业、物流网络、严厉打击、解释；占（比例）、非但没有……，反而……）。严禁附带百科式定义解释（如严禁写“指由运输线路构成的体系”）、严禁附带例句译文、严禁写“动词短语：”等词性前缀；若有 A/B 占位符一律用“……”代替。若原始记录是英语句子，只输出该句对应的那一句通顺纯中文翻译，严禁附加多余背景点评或任何英文字母</意图>
 <模块>从以下4项中严格选1项原样输出：✍️ 写译输出、🎧 听力声音记忆、🔧 语法句式纠错、💬 口语日常表达</模块>
 <题材>从以下4项中严格选1项原样输出：🏛️ 议论/学术正式、📰 新闻/讲座科普、☕ 校园/生活社交、🏮 中国文化/专有词</题材>
@@ -19,7 +20,8 @@ export const PROMPTS = {
 【易混辨析】对比该句或词组中高频易混的2~3个同音词、形近词或近义易混词（标明核心区别）
 【考场例句】造1个贴合六级或雅思真题语境的地道例句并附中文翻译</解析>`,
 
-  grammar: `你是精通大学英语六级(CET-6)与雅思(IELTS)语法体系、深知中文母语者踩坑规律的语法纠错教练。请严格按以下5对XML标签格式输出，绝不输出任何标签外的多余文字：
+  grammar: `你是精通大学英语六级(CET-6)与雅思(IELTS)语法体系、深知中文母语者踩坑规律的语法纠错教练。请严格按以下6对XML标签格式输出，绝不输出任何标签外的多余文字：
+<核心词句>用户可能会粘贴一大段AI对话分析、中英混杂错题复盘或长笔记。严禁把大段中文解释放进此标签！请只提炼出最核心的目标英文词块、短语搭配、句式骨架或核心单句英文（纯英文，控制在 1 行 / 85 字符以内；若同一段笔记剖析了 2~3 个核心词块，用 " · " 并列连接，例如 "Advocates of the passion principle · compelling"、"crack down (on sb./sth.)"、"It is/was not until ... that ..."；若用户仅输入中文问怎么翻译，则输出最推荐的地道英文表达）。同时务必将用户粘贴原文中的误译病因、词根陷阱、搭配细节完整吸收整合进下方的四个解析子板块中！</核心词句>
 <意图>必须 100% 纯中文输出，严禁出现任何英文字母！若输入是单词、词组或句式结构，只输出最精炼直接的中文词义或结构译法（通常 2~12 字，多义项用分号隔开；若有 A/B 占位符一律用“……”代替），严禁附带百科式定义解释、例句译文或“动词短语：”等词性前缀。若输入是英语句子，只输出该句对应的那一句通顺纯中文翻译</意图>
 <模块>🔧 语法句式纠错</模块>
 <题材>🏛️ 议论/学术正式</题材>
@@ -57,6 +59,7 @@ export const PROMPTS = {
 请严格输出 JSON 对象，包含 "category"、"extractedRaw" 及对应类别的完整分析字段：
 - "extractedRaw"：若用户上传了图片且未手打完整正文，请准确提取图片中最核心的原句/英语表达/点子描述/书摘文字（若用户同时写了补充文字则自然融合）；若无图片则原样返回用户输入。
 - 若 category 为 "corpus"，必须包含：
+  "headword"(用户可能会粘贴一大段AI对话分析、中英混杂错题复盘或长笔记。严禁把大段中文解释放进此字段！请只提炼出最核心的目标英文词块、短语搭配、句式骨架或核心单句英文（纯英文，控制在 1 行 / 85 字符以内；若同一段笔记剖析了 2~3 个核心词块，用 " · " 并列连接，例如 "Advocates of the passion principle · compelling"、"crack down (on sb./sth.)"、"It is/was not until ... that ..."；若用户仅输入中文问怎么翻译，则输出最推荐的地道英文表达）),
   "intent"(必须 100% 纯中文输出，严禁出现任何英文字母！若输入是单词、词组或句式结构，只输出最精炼直接的中文词义或结构译法（通常 2~12 字，多义项用分号隔开；若有 A/B 占位符一律用"……"代替），严禁附带百科式定义解释、例句译文或词性前缀；若输入是英语句子，只输出该句对应的那一句通顺纯中文翻译), "module"("✍️ 写译输出"|"🎧 听力声音记忆"|"🔧 语法句式纠错"|"💬 口语日常表达"), "genre"("🏛️ 议论/学术正式"|"📰 新闻/讲座科普"|"☕ 校园/生活社交"|"🏮 中国文化/专有词"), "priority"("P0-核心必背"|"P1-高频话题"|"P2-听读识义"|"P3-生活储蓄"), "analysis"(若 module 为 "🔧 语法句式纠错"，即输入属于英语语法规则或明显针对语法句式错误的笔记，请严格按 "【中文译文】...\\n【错误分析】...\\n【语法归纳】...\\n【例句辨析】...\\n【防坑自检】..." 五段输出；其余词汇/短语/听力/口语笔记仍按 "【中文译文】...\\n【地道升级】...\\n【同义替换】...\\n【声音记忆】...\\n【易混辨析】...\\n【考场例句】..." 六段输出)
 - 若 category 为 "idea"，必须包含：
   "title"(12字内标题), "track"("💻 技术开发"|"💰 搞钱副业"|"🤖 AI与自动化"|"📦 效率产品"), "score"(1~10之间数字如8.4), "critique"("【核心亮点】...\\n【风险预警】..."), "mvpAction"(48h内2小时可完成的最小验证动作)
@@ -295,6 +298,8 @@ export function isObviousCorpusInput(raw, context = '') {
   if (/怎么(?:地道)?(?:翻译|英文|表达)|英文怎么说|语法死穴|过去式|过去分词|主谓一致|虚拟语气|部分倒装|非谓语|独立主格|同义替换|裸不定式/.test(s)) return true;
   // d) 典型「中文词组(1~22字) + 对应英文词组」（中间可有或无冒号/空格/换行）
   if (/^[\u4e00-\u9fa5][\u4e00-\u9fa5，、；（）()“”\/]{0,22}[：:\s]*[A-Za-z][A-Za-z0-9'’".,?!;:\-\s\/()]+$/.test(s)) return true;
+  // d2) 长段 AI 英语纠错/词法句法解析笔记：命中词法/句法解析高频词且含英文单词 ⇒ 100% 归入语料闪卡
+  if (/(?:词性误判|核心词义|核心误译|主语指代|原形[:：]|过去式|过去分词|不及物|及物搭配|前置复合|定语从句|强调句型|常见搭配[:：])/.test(s) && /[A-Za-z]{2,}/.test(s)) return true;
   // e) 典型「英文词组/短语 + 括号或紧随中文释义」（支持多行并列词伙）
   {
     const lines = s.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -344,6 +349,61 @@ function splitAttachments(arr) {
   return { audios, images };
 }
 
+// 纯英文标题兜底提纯：把长段 AI 纠错分析 / 中英混杂笔记浓缩为 1 行核心英文词块/句式。
+// 供闪卡背面 .raw-text 、原笔记 TTS 朗读与编辑框「核心英文标题」缺省值使用。
+function deriveCleanHeadword(raw, aiHeadword = '') {
+  const ai = String(aiHeadword || '').trim();
+  // a) AI 已给出可信的纯英文核心词句（无连续 4+ 中文汉字，且不过长）=> 直接采用
+  if (ai && !/[\u4e00-\u9fa5]{4,}/.test(ai) && ai.length <= 120) return ai;
+
+  let s = String(raw || '').trim();
+  // 去掉首尾空白与常规 "(想写：...)" / "(补充背景：...)" 括号
+  s = s.replace(/[（(]\s*(?:想写|补充背景)[:：]?[^()（）]*[)）]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // b) 若不含中文汉字且长度 <= 130 => 直接返回纯英文原句
+  if (!/[\u4e00-\u9fa5]/.test(s) && s.length <= 130) return s;
+
+  // c) 中英混杂长笔记：逐级提取核心英文
+  // c-a) 优先匹配 Markdown 原形标记，如 `原形：crack down` / `原形：*compelling*`
+  const proto = s.match(/原形[：:*\s]+`?([A-Za-z][A-Za-z0-9\s'’-]{1,40})`?/);
+  if (proto && proto[1] && /[A-Za-z]{2,}/.test(proto[1])) return proto[1].trim();
+
+  const cleanTail = (x) => String(x || '').trim().replace(/\s+\d+\.?$/, '').replace(/[\s([/:-]+$/, '').trim();
+
+  // c-b) 提取出现在「（词性 / （核心 / （主语 / 的理解 / 的语感 / 的常见用法 / 是一个 / 是地道 / 是英语」之前的英文词组（支持多处并列提取）
+  const multiMarks = [...s.matchAll(/([A-Za-z][A-Za-z0-9'’\-\s\/]{1,56}?)\s*[（(](?:词性|核心|主语)/g)]
+    .map((m) => cleanTail(m[1]))
+    .filter((x) => /[A-Za-z]{2,}/.test(x));
+  if (multiMarks.length) return [...new Set(multiMarks)].slice(0, 3).join(' · ');
+  const beforeCn = s.match(/([A-Za-z][A-Za-z0-9'’".,?!;:\-\s\/()[\]]{1,68})\s*(?:的理解|的语感|的常见用法|是一个|是地道|是英语)/);
+  if (beforeCn && beforeCn[1] && /[A-Za-z]{2,}/.test(beforeCn[1])) return cleanTail(beforeCn[1]);
+
+  // 行首形如 `2. 动词短语: look forward to` / `句子核心骨架：It is ... that ...` 的英文主干
+  const lineLead = s.match(/^[0-9.*#\s]*(?:动词短语|词组|句子核心骨架)?[：:\s]*([A-Za-z][A-Za-z0-9'’".,?!;\-\s\/()[\]…]{1,68})/);
+  if (lineLead && lineLead[1] && /[A-Za-z]{2,}/.test(lineLead[1])) return cleanTail(lineLead[1]);
+
+  // c-c) 提取前 1~3 个独立的连续英文词组片段（过滤单字母占位符与音标词），用 " · " 拼接截断至 95 字符
+  const fragments = s.match(/[A-Za-z][A-Za-z0-9'’".,?!;:\-\s\/()]{2,}/g) || [];
+  const filtered = [];
+  for (const frag of fragments) {
+    const f = frag.replace(/^[\s'’".,?!;:\-]+|[\s'’".,?!;:\-]+$/g, '').trim();
+    if (f.length >= 3 && /[A-Za-z]{2,}/.test(f) && !/^(?:Past Tense|Past Participle)$/i.test(f)) {
+      if (!filtered.some((x) => f.includes(x) || x.includes(f))) filtered.push(f);
+      if (filtered.length >= 3) break;
+    }
+  }
+  if (filtered.length) {
+    let joined = filtered.join(' · ');
+    if (joined.length > 95) {
+      joined = joined.slice(0, 92).replace(/\s+\S*$/, '').trim() + '…';
+    }
+    return joined;
+  }
+
+  // c-d) 兜底：截断原文前 80 字符
+  return s.slice(0, 80);
+}
+
 export function normalizeCorpus(item) {
   const f = item.fields || {};
   const raw = extractText(f['原始记录']);
@@ -364,6 +424,7 @@ export function normalizeCorpus(item) {
     id: item.record_id || item.id,
     kind: 'corpus',
     raw,
+    headword: deriveCleanHeadword(raw, parseXmlTag(aiRaw, '核心词句')),
     source: extractText(f['来源锚点']),
     createdAt: Number(f['记录日期']) || Date.now(),
     intent,
@@ -774,7 +835,7 @@ export async function handleApiRequest(request, env, ctx) {
     async function insertCorpusRecord({ raw, source, fileTokens, aiXml, parsedObj, hasImage }) {
       let xml = aiXml || '';
       if (!xml && parsedObj) {
-        xml = `<意图>${parsedObj.intent || ''}</意图>\n<模块>${parsedObj.module || '✍️ 写译输出'}</模块>\n<题材>${parsedObj.genre || '🏛️ 议论/学术正式'}</题材>\n<优先级>${parsedObj.priority || 'P1-高频话题'}</优先级>\n<解析>${parsedObj.analysis || ''}</解析>`;
+        xml = `<核心词句>${parsedObj.headword || ''}</核心词句>\n<意图>${parsedObj.intent || ''}</意图>\n<模块>${parsedObj.module || '✍️ 写译输出'}</模块>\n<题材>${parsedObj.genre || '🏛️ 议论/学术正式'}</题材>\n<优先级>${parsedObj.priority || 'P1-高频话题'}</优先级>\n<解析>${parsedObj.analysis || ''}</解析>`;
       }
       const baseFields = {
         '原始记录': raw,
@@ -1235,7 +1296,7 @@ export async function handleApiRequest(request, env, ctx) {
             `【考场例句】\n${String(sec.example || '').trim()}`,
           ].join('\n\n');
         }
-        aiXml = `<意图>${intent}</意图>\n<模块>${mod}</模块>\n<题材>${gen}</题材>\n<优先级>${prio}</优先级>\n<解析>${analysisBlocks}</解析>`;
+        aiXml = `<核心词句>${String(body.headword || '').trim()}</核心词句>\n<意图>${intent}</意图>\n<模块>${mod}</模块>\n<题材>${gen}</题材>\n<优先级>${prio}</优先级>\n<解析>${analysisBlocks}</解析>`;
       }
 
       const fields = {
@@ -1252,6 +1313,7 @@ export async function handleApiRequest(request, env, ctx) {
       const card = normalizeCorpus(refreshed.record);
       // Guarantee immediate reflection even before Feishu async formula settles
       const parsedSections = parseAnalysisSections(parseXmlTag(aiXml, '解析'));
+      card.headword = parseXmlTag(aiXml, '核心词句') || card.headword;
       card.intent = parseXmlTag(aiXml, '意图') || card.intent;
       card.sections = parsedSections;
       card.translation = deriveChineseHint(raw, card.intent, parsedSections.translation);
