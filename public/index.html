@@ -613,7 +613,7 @@
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       flex-shrink: 0;
-      max-height: clamp(96px, 23vh, 148px);
+      max-height: clamp(72px, 18vh, 118px);
       overflow-y: auto;
       scrollbar-width: thin;
     }
@@ -642,33 +642,32 @@
       overflow: hidden;
     }
 
-    .example-strip {
-      margin-top: 5px;
-      padding: 5px 9px;
-      max-height: 52px;
-      overflow-y: auto;
-      background: var(--bg-subtle);
-      border-radius: 7px;
-      border-left: 3px solid var(--info);
-      font-size: 12px;
-      line-height: 1.48;
-      color: var(--ink-sub);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
     /* ===== BOUNDED 2x2 FLIP-AND-ZOOM SUB-CARDS INSIDE FLASHCARD BACK ===== */
     .subcards-stage {
       flex: 1;
-      min-height: 225px;
+      min-height: 245px;
       position: relative;
       overflow: hidden;
       padding: 10px 0 6px;
       perspective: 1200px;
       display: flex;
       flex-direction: column;
+      gap: 9px;
+    }
+
+    .example-quad-card {
+      flex-shrink: 0;
+      max-height: 86px;
+      padding: 9px 13px;
+      border-left: 3px solid var(--info);
+      background: var(--bg-subtle);
+    }
+    .example-quad-card .quad-head {
+      margin-bottom: 3px;
+    }
+    .example-quad-card .quad-body {
+      font-size: clamp(13px, 1.05vw, 14.8px);
+      line-height: 1.52;
     }
 
     .quadrant-grid {
@@ -782,7 +781,7 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      font-size: clamp(15px, 1.25vw, 19px);
+      font-size: clamp(16px, 1.25vw, 19px);
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       touch-action: pan-y;
@@ -2733,7 +2732,7 @@
     let cramAllInSprint = false;
     let currentIndex = 0;
     let isFlipped = false;
-    let zoomedSubKey = null; // 'upgrade' | 'synonyms' | 'sound' | 'confusables' | null
+    let zoomedSubKey = null; // 'example' | 'upgrade' | 'synonyms' | 'sound' | 'confusables' | null
     let zoomGrammarKey = null; // enlarged grammar sub-card key: 'errorAnalysis' | 'grammarRule' | 'sentenceDiff' | 'selfCheck' | null
     let zoomGrammarCardId = null; // which grammar card is currently zoomed
     let blindHintRevealed = false;
@@ -2942,6 +2941,23 @@
         .join('\n')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
+    }
+
+    // 例句中英双语自动分行：当英文后紧跟中文译文括号（如 （本科毕业后……） 或 (本科毕业后……)）时，
+    // 在含连续中文字符的译文括号之前自动插入换行，使英文原句与中文译文上下分两行清晰展示。
+    function formatExampleBilingual(exampleText) {
+      if (!exampleText) return '';
+      const s = String(exampleText).replace(/\r\n/g, '\n');
+      // 匹配译文左括号：全角（ 或 半角 ( 且其后紧跟中文字符（含中文标点）
+      const re = /[（(](?=[\u4e00-\u9fa5])/g;
+      const m = re.exec(s);
+      if (!m) return s;
+      const idx = m.index;
+      // 若左括号前面不是换行，则在其前补一个换行
+      if (idx > 0 && s[idx - 1] !== '\n') {
+        return s.slice(0, idx) + '\n' + s.slice(idx);
+      }
+      return s;
     }
 
     function renderSubCardHtml(rawText) {
@@ -4234,7 +4250,18 @@
               needsUpgradeCta: !sec.confusables,
             },
           ];
-      const zoomedObj = zoomedSubKey ? quads.find((q) => q.key === zoomedSubKey) : null;
+      const showTopExampleCard = Boolean(sec.example) && (!grammarQuadMode || Boolean(sec.sentenceDiff));
+      const exampleCardObj = showTopExampleCard
+        ? {
+            key: 'example',
+            title: '真题语境例句',
+            content: formatExampleBilingual(sec.example),
+            rawSpeak: sec.example,
+            speakable: true,
+          }
+        : null;
+      const allZoomableCards = exampleCardObj ? [exampleCardObj, ...quads] : quads;
+      const zoomedObj = zoomedSubKey ? allZoomableCards.find((q) => q.key === zoomedSubKey) : null;
 
       // Mastery distribution for Desktop Right Drawer
       const cntDone = corpusCards.filter((c) => ['Lv4-15天', 'Lv5-已内化'].includes(c.level)).length;
@@ -4296,11 +4323,6 @@
                     <div style="flex:1;min-width:0;">
                       <div class="raw-text" title="${escapeHtml(cleanEng)}">${escapeHtml(cleanEng)}</div>
                       ${cnTrans ? `<div class="raw-trans">${escapeHtml(cnTrans)}</div>` : ''}
-                      ${sec.example ? `
-                        <div class="example-strip" id="exampleStripBox">
-                          <span style="flex:1;min-width:0;"><strong>真题例句：</strong>${escapeHtml(sec.example)}</span>
-                          <button type="button" class="text-btn" style="flex-shrink:0;color:var(--info);" id="speakExampleBtn">跟读例句</button>
-                        </div>` : ''}
                     </div>
                     <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
                       <button type="button" class="btn btn-primary" style="height:28px;padding:0 9px;font-size:11.5px;" id="speakRawBtn">${voiceTag}</button>
@@ -4313,6 +4335,18 @@
 
                   <!-- Bounded 2x2 Flip-and-Zoom Sub-Cards Stage -->
                   <div class="subcards-stage">
+                    ${exampleCardObj ? `
+                      <div class="quad-card example-quad-card" data-qkey="example">
+                        <div class="quad-head">
+                          <span class="sec-title" style="color:var(--info);">真题语境例句</span>
+                          <div style="display:flex;align-items:center;gap:6px;">
+                            <button type="button" class="text-btn" style="color:var(--info);" data-qspeak="example">跟读例句</button>
+                            <span class="quad-zoom-hint">⤢ 放大</span>
+                          </div>
+                        </div>
+                        <div class="quad-body">${renderSubCardHtml(exampleCardObj.content)}</div>
+                      </div>
+                    ` : ''}
                     <div class="quadrant-grid">
                       ${quads.map((q) => `
                         <div class="quad-card" data-qkey="${q.key}">
@@ -4431,7 +4465,7 @@
 
       // Back Header Wiring
       document.getElementById('backFlipHeader').onclick = (e) => {
-        if (e.target.closest('button') || e.target.closest('#exampleStripBox')) return;
+        if (e.target.closest('button')) return;
         zoomedSubKey = null;
         isFlipped = false;
         document.getElementById('cardScene')?.classList.remove('is-flipped');
@@ -4452,12 +4486,10 @@
       const inlUpBtn = document.getElementById('inlineUpgrade4QBtn');
       if (inlUpBtn) inlUpBtn.onclick = (e) => { e.stopPropagation(); quickUpgradeCorpusCard(card, e.currentTarget); };
 
-      const exBtn = document.getElementById('speakExampleBtn');
-      if (exBtn) exBtn.onclick = (e) => { e.stopPropagation(); speakText(sec.example); };
       const realBtn = document.getElementById('backRealAudioBtn');
       if (realBtn) realBtn.onclick = () => playAttachmentOrTts(card);
 
-      // 4-Quadrant Flip-and-Zoom Sub-Cards Wiring
+      // 4-Quadrant Flip-and-Zoom Sub-Cards Wiring (including the top example card)
       ws.querySelectorAll('.quad-card').forEach((qEl) => {
         qEl.onclick = (e) => {
           if (e.target.closest('button')) return;
@@ -4468,8 +4500,8 @@
       ws.querySelectorAll('[data-qspeak]').forEach((b) => {
         b.onclick = (e) => {
           e.stopPropagation();
-          const found = quads.find((q) => q.key === b.dataset.qspeak);
-          if (found) speakText(found.content);
+          const found = allZoomableCards.find((q) => q.key === b.dataset.qspeak);
+          if (found) speakText(found.rawSpeak || found.content);
         };
       });
       const zoomOv = document.getElementById('quadZoomOverlay');
@@ -4482,7 +4514,7 @@
       }
       const zoomSpeak = document.getElementById('zoomSpeakBtn');
       if (zoomSpeak && zoomedObj) {
-        zoomSpeak.onclick = (e) => { e.stopPropagation(); speakText(zoomedObj.content); };
+        zoomSpeak.onclick = (e) => { e.stopPropagation(); speakText(zoomedObj.rawSpeak || zoomedObj.content); };
       }
 
       const prevBtn = document.getElementById('prevCardBtn');
