@@ -230,6 +230,233 @@
       display: none;
     }
 
+    /* =========================================================================
+       SIDE NAVIGATION RAIL COMPONENTS (shared between desktop persistent rail
+       and mobile slide-out drawer) — extracted from the desktop media block so
+       the < 960px drawer inherits the same paper-and-ink visual polish.
+       ========================================================================= */
+    .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 2px 4px;
+    }
+    .side-brand .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+    .side-brand-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .side-capture-cta {
+      width: 100%;
+      height: 38px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: 1px solid var(--primary);
+      border-radius: 9px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: opacity 0.14s ease, transform 0.08s ease;
+    }
+    .side-capture-cta:hover { opacity: 0.92; }
+    .side-capture-cta:active { transform: scale(0.985); }
+    .side-capture-cta kbd {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: inherit;
+    }
+
+    .side-cmd-trigger {
+      width: 100%;
+      height: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .side-cmd-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .side-nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .side-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 8px 2px;
+    }
+
+    .side-nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ink-sub);
+      text-align: left;
+      transition: all 0.13s ease;
+    }
+    .side-nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+    .side-nav-btn.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .side-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .side-nav-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .side-nav-desc {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+    .side-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      color: var(--ink-sub);
+      border: 1px solid var(--border);
+    }
+    .side-nav-btn.active .side-badge {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .side-spacer { flex: 1; }
+
+    .side-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .side-palette-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .side-swatches {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .side-swatch-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .side-swatch-btn:hover { transform: scale(1.16); }
+    .side-swatch-btn.active {
+      box-shadow: 0 0 0 2px var(--bg-subtle), 0 0 0 3.5px var(--ink);
+    }
+
+    .side-tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .side-tool-btn {
+      height: 30px;
+      font-size: 11.5px;
+      border-radius: 7px;
+    }
+
+    /* Mobile-only close button inside the drawer (hidden on desktop) */
+    .btn.mob-only-btn { display: none !important; }
+
+    /* Slide-out drawer backdrop (mobile < 960px) */
+    .mob-sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 15, 15, 0.38);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 90;
+    }
+    .mob-sidebar-backdrop.open { display: block; }
+
+    @media (max-width: 959px) {
+      .desk-sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(284px, 82vw);
+        background: var(--bg-subtle);
+        border-right: 1px solid var(--border);
+        padding: calc(max(var(--safe-top), 14px) + 10px) 14px calc(var(--safe-bottom) + 16px);
+        gap: 13px;
+        z-index: 95;
+        overflow-y: auto;
+        box-shadow: var(--shadow-lg);
+        transform: translateX(-105%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .desk-sidebar.mob-open {
+        transform: translateX(0);
+      }
+      .desk-sidebar kbd { display: none; }
+      .btn.mob-only-btn { display: inline-flex !important; }
+    }
+
     .main-frame {
       flex: 1;
       min-width: 0;
@@ -238,7 +465,7 @@
       flex-direction: column;
       max-width: 600px;
       margin: 0 auto;
-      padding: calc(var(--safe-top) + 10px) 16px calc(var(--safe-bottom) + 10px);
+      padding: calc(max(var(--safe-top), 14px) + 6px) 16px calc(max(var(--safe-bottom), 10px) + 6px);
       gap: 10px;
     }
 
@@ -246,13 +473,14 @@
       display: none;
     }
 
-    /* Mobile Header */
+    /* Mobile Header — airy left/right layout, never overlaps, falls clear of iOS notch */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
+      padding: 2px 0;
     }
 
     .brand {
@@ -311,6 +539,39 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+    /* Mobile hamburger button (☰) + current-space title block */
+    .btn.mob-menu-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mob-space-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .mob-space-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Buttons */
@@ -613,8 +874,8 @@
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       flex-shrink: 0;
-      max-height: clamp(72px, 18vh, 118px);
-      overflow-y: auto;
+      max-height: none;
+      overflow-y: visible;
       scrollbar-width: thin;
     }
 
@@ -624,10 +885,8 @@
       color: var(--ink);
       line-height: 1.35;
       word-break: break-word;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      word-wrap: anywhere;
+      overflow: visible;
     }
 
     .raw-trans {
@@ -636,10 +895,19 @@
       margin-top: 3px;
       line-height: 1.45;
       font-weight: 500;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      word-break: break-word;
+      overflow: visible;
+      white-space: pre-wrap;
+    }
+
+    /* Compact single-row action button bar on the flash card back */
+    .back-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      justify-content: flex-end;
     }
 
     /* ===== BOUNDED 2x2 FLIP-AND-ZOOM SUB-CARDS INSIDE FLASHCARD BACK ===== */
@@ -677,14 +945,6 @@
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
       gap: 9px;
-    }
-    @media (max-width: 640px) {
-      .subcards-stage { overflow-y: auto; }
-      .quadrant-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        overflow-y: visible;
-      }
     }
 
     .quad-card {
@@ -789,6 +1049,49 @@
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    @media (max-width: 720px) {
+      /* Two-row back header on phones & split-screen tablets: full-width headword + dedicated button row */
+      .back-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .back-actions {
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+    @media (max-width: 640px) {
+      .subcards-stage {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        min-height: 0;
+        flex: 1;
+      }
+      .subcards-stage.has-zoom {
+        overflow: hidden !important;
+      }
+      .quadrant-grid {
+        flex: none;
+        height: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        overflow-y: visible;
+      }
+      .quad-card,
+      .example-quad-card {
+        max-height: none;
+        overflow: visible;
+      }
+      .quad-body {
+        overflow: visible;
+      }
+      .quad-zoom-overlay {
+        position: absolute;
+        inset: 6px 0;
+      }
     }
 
     .subcard-line {
@@ -1256,17 +1559,10 @@
       gap: 12px;
     }
 
-    /* Mobile Bottom 4-Space Primary Navigation */
+    /* Mobile Bottom 4-Space Primary Navigation — retired: space switching lives in the
+       slide-out drawer so the flashcard gets ~56px of extra vertical headroom back. */
     .space-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
+      display: none !important;
     }
 
     .space-btn {
@@ -1331,187 +1627,6 @@
         padding: 18px 14px 14px;
         gap: 14px;
         z-index: 10;
-      }
-
-      .side-brand {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        padding: 2px 4px;
-      }
-      .side-brand .brand-logo {
-        width: 38px;
-        height: 38px;
-        border-radius: 10px;
-        box-shadow: var(--shadow);
-      }
-      .side-brand-title {
-        font-family: var(--font-display);
-        font-size: 17px;
-        font-weight: 700;
-        letter-spacing: -0.3px;
-        color: var(--ink);
-      }
-
-      .side-capture-cta {
-        width: 100%;
-        height: 38px;
-        background: var(--primary);
-        color: var(--primary-fg);
-        border: 1px solid var(--primary);
-        border-radius: 9px;
-        padding: 0 12px;
-        font-size: 13px;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-        box-shadow: var(--shadow);
-        transition: opacity 0.14s ease, transform 0.08s ease;
-      }
-      .side-capture-cta:hover { opacity: 0.92; }
-      .side-capture-cta:active { transform: scale(0.985); }
-      .side-capture-cta kbd {
-        background: rgba(255, 255, 255, 0.16);
-        border-color: rgba(255, 255, 255, 0.25);
-        color: inherit;
-      }
-
-      .side-cmd-trigger {
-        width: 100%;
-        height: 34px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 0 10px;
-        font-size: 12px;
-        color: var(--ink-muted);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-        transition: border-color 0.14s ease, color 0.14s ease;
-      }
-      .side-cmd-trigger:hover {
-        border-color: var(--border-strong);
-        color: var(--ink);
-      }
-
-      .side-nav-group {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      .side-group-label {
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--ink-muted);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        padding: 4px 8px 2px;
-      }
-
-      .side-nav-btn {
-        width: 100%;
-        background: transparent;
-        border: 1px solid transparent;
-        border-radius: 9px;
-        padding: 9px 10px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        cursor: pointer;
-        color: var(--ink-sub);
-        text-align: left;
-        transition: all 0.13s ease;
-      }
-      .side-nav-btn:hover {
-        background: var(--surface-alt);
-        color: var(--ink);
-      }
-      .side-nav-btn.active {
-        background: var(--surface);
-        border-color: var(--border);
-        color: var(--ink);
-        box-shadow: var(--shadow);
-      }
-      .side-nav-left {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        min-width: 0;
-      }
-      .side-nav-name {
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1.25;
-      }
-      .side-nav-desc {
-        font-size: 10.5px;
-        color: var(--ink-muted);
-        margin-top: 1px;
-      }
-      .side-badge {
-        font-size: 11px;
-        font-weight: 700;
-        padding: 2px 7px;
-        border-radius: 99px;
-        background: var(--bg-subtle);
-        color: var(--ink-sub);
-        border: 1px solid var(--border);
-      }
-      .side-nav-btn.active .side-badge {
-        background: var(--ink);
-        color: var(--bg);
-        border-color: var(--ink);
-      }
-
-      .side-spacer { flex: 1; }
-
-      .side-footer {
-        border-top: 1px solid var(--border);
-        padding-top: 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .side-palette-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 4px;
-      }
-      .side-swatches {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .side-swatch-btn {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        border: 1.5px solid var(--border-strong);
-        cursor: pointer;
-        padding: 0;
-        transition: transform 0.12s ease, box-shadow 0.12s ease;
-      }
-      .side-swatch-btn:hover { transform: scale(1.16); }
-      .side-swatch-btn.active {
-        box-shadow: 0 0 0 2px var(--bg-subtle), 0 0 0 3.5px var(--ink);
-      }
-
-      .side-tools-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
-      }
-      .side-tool-btn {
-        height: 30px;
-        font-size: 11.5px;
-        border-radius: 7px;
       }
 
       /* Main Studio Frame */
@@ -2238,16 +2353,17 @@
   </script>
   <div class="shell">
     <!-- ==================== DESKTOP LEFT PERSISTENT SIDEBAR (>= 960px) ==================== -->
-    <aside class="desk-sidebar">
+    <aside class="desk-sidebar" id="appSidebar">
       <div class="side-brand">
         <img src="/icon-light.svg" alt="PocketBrain" class="brand-logo" id="deskBrandLogoImg" />
-        <div style="min-width:0;">
+        <div style="min-width:0;flex:1;">
           <div class="side-brand-title">PocketBrain OS</div>
           <div class="brand-sub">
             <span class="sync-dot" id="deskSyncDot"></span>
             <span id="deskSyncText">云端就绪</span>
           </div>
         </div>
+        <button class="btn btn-icon-only mob-only-btn" id="closeMobSidebarBtn" aria-label="收起侧边栏" style="flex-shrink:0;">✕</button>
       </div>
 
       <div class="side-quota-card" id="deskQuotaCard" title="点击查看实时 API 余额明细与飞书容量">
@@ -2323,7 +2439,7 @@
       <!-- Sidebar Instant Theme & Studio Controls -->
       <div class="side-footer">
         <div class="side-palette-row">
-          <span style="font-size:11px;font-weight:600;color:var(--ink-muted);">纸墨主题</span>
+          <button class="text-btn" id="deskOpenThemeTextBtn" style="font-size:11px;font-weight:600;color:var(--ink-muted);padding:2px 4px;">纸墨主题 ▾</button>
           <div class="side-swatches" id="deskInlineSwatches"></div>
         </div>
         <div class="side-tools-grid">
@@ -2335,34 +2451,31 @@
       </div>
     </aside>
 
+    <!-- Mobile slide-out sidebar backdrop (< 960px, tap to close) -->
+    <div class="mob-sidebar-backdrop" id="mobSidebarBackdrop"></div>
+
     <!-- ==================== MAIN WORKSPACE FRAME ==================== -->
     <div class="main-frame">
       <!-- Mobile Header (< 960px) -->
       <header class="topbar">
         <div class="brand">
-          <img src="/icon-light.svg" alt="PocketBrain" class="brand-logo" id="brandLogoImg" />
-          <div style="min-width:0;">
-            <div class="brand-title">PocketBrain</div>
-            <div class="brand-sub">
+          <button class="btn btn-icon-only mob-menu-btn" id="openMobSidebarBtn" aria-label="打开侧边栏">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div style="min-width:0;flex:1;">
+            <div class="mob-space-title" id="mobSpaceTitle">PocketBrain · 语料</div>
+            <div class="mob-space-meta">
               <span class="sync-dot" id="mobSyncDot"></span>
-              <span id="syncSubtitle">同步中...</span>
+              <span id="syncSubtitle" style="min-width:0;overflow:hidden;text-overflow:ellipsis;">同步中...</span>
             </div>
           </div>
         </div>
         <div class="top-actions">
-          <button class="quota-pill" id="mobQuotaPill" title="点击查看 API 实时额度与容量">¥--</button>
           <button class="btn btn-icon-only" id="undoBtn" disabled title="撤回打卡 (Z)">
             <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
           </button>
-          <button class="btn btn-icon-only" id="openThemeBtn" title="切换视觉主题">
-            <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-          </button>
           <button class="btn btn-icon-only" id="refreshBtn" title="同步数据">
             <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-          </button>
-          <button class="btn" id="openBatchBtn" title="批量导入语料">
-            <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>批量</span>
           </button>
           <button class="btn btn-primary" id="openCaptureBtn">
             <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2818,7 +2931,8 @@
       localStorage.setItem('pb_theme', found.id);
       document.getElementById('metaThemeColor').setAttribute('content', found.meta);
       const logoSrc = found.dark ? '/icon.svg' : '/icon-light.svg';
-      document.getElementById('brandLogoImg').src = logoSrc;
+      const brandLogoImg = document.getElementById('brandLogoImg');
+      if (brandLogoImg) brandLogoImg.src = logoSrc;
       const deskLogo = document.getElementById('deskBrandLogoImg');
       if (deskLogo) deskLogo.src = logoSrc;
       renderSidebarSwatches();
@@ -2848,7 +2962,8 @@
       });
       document.getElementById('themeModal').classList.add('open');
     }
-    document.getElementById('openThemeBtn').onclick = openThemeModal;
+    const openThemeBtn = document.getElementById('openThemeBtn');
+    if (openThemeBtn) openThemeBtn.onclick = openThemeModal;
     document.getElementById('closeThemeBtn').onclick = () => document.getElementById('themeModal').classList.remove('open');
 
     // ================= BACKGROUND SYNC QUEUE (ZERO UI BLOCKING) =================
@@ -3323,7 +3438,8 @@
     }
 
     document.getElementById('deskQuotaCard').onclick = () => { loadQuota(true).then(openQuotaModal); openQuotaModal(); };
-    document.getElementById('mobQuotaPill').onclick = () => { loadQuota(true).then(openQuotaModal); openQuotaModal(); };
+    const mobQuotaPill = document.getElementById('mobQuotaPill');
+    if (mobQuotaPill) mobQuotaPill.onclick = () => { loadQuota(true).then(openQuotaModal); openQuotaModal(); };
     document.getElementById('closeQuotaBtn').onclick = () => document.getElementById('quotaModal').classList.remove('open');
     document.getElementById('refreshQuotaBtn').onclick = async () => {
       await loadQuota(false);
@@ -3538,16 +3654,23 @@
       const dueCorpus = corpusCards.filter((c) => isExamSprintCard(c) && (c.status || '').includes('今日待刷')).length;
       const corpusBadge = dueCorpus || corpusCards.length;
 
-      // Update both Mobile & Desktop counters
-      document.getElementById('navCntCorpus').textContent = corpusBadge;
-      document.getElementById('navCntIdeas').textContent = ideaItems.length;
-      document.getElementById('navCntReflections').textContent = reflectionItems.length;
-      document.getElementById('navCntReviews').textContent = reviewItems.length;
+      // Update both Mobile & Desktop counters (optional-chained: the mobile bottom
+      // nav has been retired, but we keep the desk badges in sync).
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText('navCntCorpus', corpusBadge);
+      setText('navCntIdeas', ideaItems.length);
+      setText('navCntReflections', reflectionItems.length);
+      setText('navCntReviews', reviewItems.length);
 
-      document.getElementById('deskCntCorpus').textContent = corpusBadge;
-      document.getElementById('deskCntIdeas').textContent = ideaItems.length;
-      document.getElementById('deskCntReflections').textContent = reflectionItems.length;
-      document.getElementById('deskCntReviews').textContent = reviewItems.length;
+      setText('deskCntCorpus', corpusBadge);
+      setText('deskCntIdeas', ideaItems.length);
+      setText('deskCntReflections', reflectionItems.length);
+      setText('deskCntReviews', reviewItems.length);
+
+      // Mobile header current-space title
+      const mobTitleMap = { corpus: 'PocketBrain · 语料', ideas: 'PocketBrain · 灵感', reflections: 'PocketBrain · 随想', reviews: 'PocketBrain · 复盘' };
+      const mobSpaceTitle = document.getElementById('mobSpaceTitle');
+      if (mobSpaceTitle) mobSpaceTitle.textContent = mobTitleMap[activeSpace] || 'PocketBrain';
 
       updateSyncIndicators();
 
@@ -3556,10 +3679,15 @@
       });
 
       const isCorpus = activeSpace === 'corpus';
-      document.getElementById('corpusProgressRow').style.display = isCorpus ? 'flex' : 'none';
-      document.getElementById('undoBtn').style.display = isCorpus ? 'inline-flex' : 'none';
-      document.getElementById('undoBtn').disabled = undoStack.length === 0;
-      document.getElementById('openBatchBtn').style.display = isCorpus ? 'inline-flex' : 'none';
+      const corpusProgressRow = document.getElementById('corpusProgressRow');
+      if (corpusProgressRow) corpusProgressRow.style.display = isCorpus ? 'flex' : 'none';
+      const undoBtn = document.getElementById('undoBtn');
+      if (undoBtn) {
+        undoBtn.style.display = isCorpus ? 'inline-flex' : 'none';
+        undoBtn.disabled = undoStack.length === 0;
+      }
+      const openBatchBtn = document.getElementById('openBatchBtn');
+      if (openBatchBtn) openBatchBtn.style.display = isCorpus ? 'inline-flex' : 'none';
 
       renderDesktopHeader();
       renderSubNav();
@@ -3948,7 +4076,7 @@
                                  <span style="font-size:12px;">${escapeHtml(t.content)}</span>
                                  ${!hasGrammarRule ? `<button type="button" class="btn" style="height:26px;font-size:11px;border-color:var(--accent);color:var(--accent);" data-gupgrade-inline="${c.id}">一键生成语法四卡</button>` : ''}
                                </div>`
-                            : `<div class="grammar-quad-body">${t.key === 'sentenceDiff' ? `<button type="button" class="text-btn" style="color:var(--info);margin-bottom:4px;" data-gspeak="${c.id}">伦敦腔朗读</button><br/>${renderSubCardHtml(t.content)}` : renderSubCardHtml(t.content)}</div>`
+                            : `<div class="grammar-quad-body">${t.key === 'sentenceDiff' ? `<button type="button" class="text-btn" style="color:var(--info);margin-bottom:4px;" data-gspeak="${c.id}">朗读</button><br/>${renderSubCardHtml(t.content)}` : renderSubCardHtml(t.content)}</div>`
                           }
                         </div>
                       `).join('')}
@@ -3959,7 +4087,7 @@
                         <div class="badge-row" style="border-bottom:1px solid var(--border);padding-bottom:8px;">
                           <span style="font-family:var(--font-display);font-size:16px;font-weight:700;">${escapeHtml(zoomedTile.label)}</span>
                           <div style="display:flex;align-items:center;gap:8px;">
-                            ${zoomedTile.key === 'sentenceDiff' ? `<button type="button" class="btn btn-primary" style="height:28px;font-size:11.5px;" id="grammarZoomSpeakBtn">伦敦腔朗读</button>` : ''}
+                            ${zoomedTile.key === 'sentenceDiff' ? `<button type="button" class="btn btn-primary" style="height:28px;font-size:11.5px;" id="grammarZoomSpeakBtn">朗读</button>` : ''}
                             <span class="tag tag-neutral">再点卡片或按 Space 缩放归位</span>
                           </div>
                         </div>
@@ -4186,7 +4314,7 @@
       const cleanEng = deriveCleanHeadword(card) || cleanRawEnglishDisplay(card.raw);
       const hasLongRawNote = String(card.raw || '').trim().length > cleanEng.length + 28;
       const cnTrans = pureChineseFrontPrompt(card) || card.translation || '';
-      const voiceTag = ttsLang === 'en-GB' ? '伦敦腔朗读' : '美音朗读';
+      const voiceTag = '朗读';  // 按钮统一精简为「朗读」；口音区分仅靠进度条旁 #accentLabel
       const animClass = lastCardAnim === 'next' ? 'anim-next' : lastCardAnim === 'prev' ? 'anim-prev' : '';
       lastCardAnim = '';
 
@@ -4324,17 +4452,17 @@
                       <div class="raw-text" title="${escapeHtml(cleanEng)}">${escapeHtml(cleanEng)}</div>
                       ${cnTrans ? `<div class="raw-trans">${escapeHtml(cnTrans)}</div>` : ''}
                     </div>
-                    <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
+                    <div class="back-actions">
                       <button type="button" class="btn btn-primary" style="height:28px;padding:0 9px;font-size:11.5px;" id="speakRawBtn">${voiceTag}</button>
-                      ${isLegacyCard ? `<button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;border-color:var(--accent);color:var(--accent);" id="upgradeCard4QBtn">${grammarQuadMode ? 'AI重构语法四卡' : 'AI升级四宫格'}</button>` : ''}
                       ${hasLongRawNote ? `<button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;" id="backViewRawBtn" title="查看当初粘贴的完整原文">原笔记</button>` : ''}
                       <button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;" id="backEditBtn">编辑</button>
                       <button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;color:var(--danger);" id="backDelBtn">删除</button>
+                      ${isLegacyCard ? `<button type="button" class="btn" style="height:28px;padding:0 8px;font-size:11px;border-color:var(--accent);color:var(--accent);" id="upgradeCard4QBtn">${grammarQuadMode ? 'AI重构语法四卡' : 'AI升级四宫格'}</button>` : ''}
                     </div>
                   </div>
 
                   <!-- Bounded 2x2 Flip-and-Zoom Sub-Cards Stage -->
-                  <div class="subcards-stage">
+                  <div class="subcards-stage ${zoomedObj ? 'has-zoom' : ''}">
                     ${exampleCardObj ? `
                       <div class="quad-card example-quad-card" data-qkey="example">
                         <div class="quad-head">
@@ -4506,6 +4634,9 @@
       });
       const zoomOv = document.getElementById('quadZoomOverlay');
       if (zoomOv) {
+        // When the zoomed sub-card opens, snap the mobile scroll stage back to top
+        const stageEl = ws.querySelector('.subcards-stage');
+        if (stageEl) stageEl.scrollTop = 0;
         zoomOv.onclick = (e) => {
           if (e.target.closest('button')) return;
           if (window.getSelection && String(window.getSelection()).trim().length > 0) return;
@@ -5695,10 +5826,29 @@
       activeSpace = sp;
       randomSpotlightId = null;
       if (sp === 'corpus') resetCorpusSessionOrder();
+      closeMobSidebar();
       renderAll();
     }
 
-    document.getElementById('spaceNav').onclick = (e) => {
+    // ===== Mobile Slide-out Sidebar Drawer (< 960px) =====
+    function closeMobSidebar() {
+      document.getElementById('appSidebar')?.classList.remove('mob-open');
+      document.getElementById('mobSidebarBackdrop')?.classList.remove('open');
+    }
+    function openMobSidebar() {
+      if (isDesktopViewport()) return;
+      document.getElementById('appSidebar')?.classList.add('mob-open');
+      document.getElementById('mobSidebarBackdrop')?.classList.add('open');
+    }
+    const openMobSidebarBtn = document.getElementById('openMobSidebarBtn');
+    if (openMobSidebarBtn) openMobSidebarBtn.onclick = openMobSidebar;
+    const closeMobSidebarBtn = document.getElementById('closeMobSidebarBtn');
+    if (closeMobSidebarBtn) closeMobSidebarBtn.onclick = closeMobSidebar;
+    const mobSidebarBackdrop = document.getElementById('mobSidebarBackdrop');
+    if (mobSidebarBackdrop) mobSidebarBackdrop.onclick = closeMobSidebar;
+
+    const spaceNavEl = document.getElementById('spaceNav');
+    if (spaceNavEl) spaceNavEl.onclick = (e) => {
       const btn = e.target.closest('.space-btn');
       if (btn) switchSpace(btn.dataset.space);
     };
@@ -5707,13 +5857,25 @@
       if (btn) switchSpace(btn.dataset.space);
     };
 
-    document.getElementById('refreshBtn').onclick = () => loadBootstrap(false);
-    document.getElementById('deskRefreshBtn').onclick = () => loadBootstrap(false);
-    document.getElementById('deskCmdBtn').onclick = openCommandPalette;
-    document.getElementById('deskCaptureBtn').onclick = () => openCaptureSheet('auto');
-    document.getElementById('deskBatchBtn').onclick = () => document.getElementById('batchModal').classList.add('open');
-    document.getElementById('deskHelpBtn').onclick = () => document.getElementById('helpModal').classList.add('open');
+    document.getElementById('refreshBtn').onclick = () => { closeMobSidebar(); loadBootstrap(false); };
+    document.getElementById('deskRefreshBtn').onclick = () => { closeMobSidebar(); loadBootstrap(false); };
+    document.getElementById('deskCmdBtn').onclick = () => { closeMobSidebar(); openCommandPalette(); };
+    document.getElementById('deskCaptureBtn').onclick = () => { closeMobSidebar(); openCaptureSheet('auto'); };
+    document.getElementById('deskBatchBtn').onclick = () => { closeMobSidebar(); document.getElementById('batchModal').classList.add('open'); };
+    document.getElementById('deskHelpBtn').onclick = () => { closeMobSidebar(); document.getElementById('helpModal').classList.add('open'); };
     document.getElementById('closeHelpBtn').onclick = () => document.getElementById('helpModal').classList.remove('open');
+
+    // Theme quick-access from the drawer opens the full theme picker
+    const deskOpenThemeTextBtn = document.getElementById('deskOpenThemeTextBtn');
+    if (deskOpenThemeTextBtn) deskOpenThemeTextBtn.onclick = () => { openThemeModal(); };
+    const deskQuotaCard = document.getElementById('deskQuotaCard');
+    if (deskQuotaCard) {
+      deskQuotaCard.onclick = (e) => {
+        closeMobSidebar();
+        loadQuota(true).then(openQuotaModal);
+        openQuotaModal();
+      };
+    }
 
     // ================= UNIFIED EDIT & AI RE-ANALYZE MODAL =================
     const editItemModal = document.getElementById('editItemModal');
@@ -6125,6 +6287,10 @@
         return;
       }
       if (e.key === 'Escape') {
+        if (document.getElementById('appSidebar')?.classList.contains('mob-open')) {
+          closeMobSidebar();
+          return;
+        }
         if (document.querySelector('.modal-backdrop.open')) {
           document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
           return;
@@ -6560,7 +6726,8 @@
     let batchRunning = false;
     let batchAbort = false;
 
-    document.getElementById('openBatchBtn').onclick = () => batchModal.classList.add('open');
+    const openBatchBtnEl = document.getElementById('openBatchBtn');
+    if (openBatchBtnEl) openBatchBtnEl.onclick = () => batchModal.classList.add('open');
     document.getElementById('closeBatchBtn').onclick = () => { if (batchRunning) batchAbort = true; batchModal.classList.remove('open'); };
     document.getElementById('inpBatchFile').onchange = (e) => {
       const file = e.target.files?.[0];
