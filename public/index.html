@@ -164,6 +164,22 @@
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --top-clear: calc(max(var(--safe-top), 14px) + 6px);
+    }
+
+    .ios-status-shield { display: none; }
+    @media (max-width: 959px) {
+      body.ios-top-padded .ios-status-shield {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: calc(var(--top-clear) - 4px);
+        background: var(--bg);
+        z-index: 40;
+        pointer-events: none;
+      }
     }
 
     * {
@@ -442,7 +458,7 @@
         width: min(284px, 82vw);
         background: var(--bg-subtle);
         border-right: 1px solid var(--border);
-        padding: calc(max(var(--safe-top), 14px) + 10px) 14px calc(var(--safe-bottom) + 16px);
+        padding: var(--top-clear) 14px calc(var(--safe-bottom) + 16px);
         gap: 13px;
         z-index: 95;
         overflow-y: auto;
@@ -465,8 +481,8 @@
       flex-direction: column;
       max-width: 600px;
       margin: 0 auto;
-      padding: calc(max(var(--safe-top), 14px) + 6px) 16px calc(max(var(--safe-bottom), 10px) + 6px);
-      gap: 10px;
+      padding: var(--top-clear) 15px calc(max(var(--safe-bottom), 8px) + 6px);
+      gap: 8px;
     }
 
     .desk-header {
@@ -2312,7 +2328,7 @@
       border: none;
       border-radius: 0;
       box-shadow: none;
-      padding: calc(var(--safe-top) + 16px) 18px calc(var(--safe-bottom) + 18px);
+      padding: var(--top-clear) 18px calc(var(--safe-bottom) + 18px);
       margin: 0 auto;
     }
     body.capture-only #inpCapRaw { min-height: 34dvh; font-size: 16px; }
@@ -2347,9 +2363,39 @@
   </style>
 </head>
 <body>
+  <div class="ios-status-shield" aria-hidden="true"></div>
   <script>
     // Decide BEFORE first paint: quick-capture shortcut opens a bare writing pad only
     if (new URLSearchParams(location.search).get('capture') === '1') document.body.classList.add('capture-only');
+
+    function syncIosTopClearance() {
+      const ua = navigator.userAgent || '';
+      const isIphone = /iPhone|iPod/i.test(ua);
+      if (!isIphone) return;
+      const isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      const sh = (window.screen && window.screen.height) || 0;
+      const ih = window.innerHeight || 0;
+      // 实测硬件 safe-area-inset-top（灵动岛机型当视口直通屏幕顶端时返回 54~59px，微信等自带原生顶栏内嵌时返回 0px）
+      let safeTopPx = 0;
+      try {
+        const probe = document.createElement('div');
+        probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none;';
+        document.body.appendChild(probe);
+        safeTopPx = probe.getBoundingClientRect().height || 0;
+        probe.remove();
+      } catch (_) {}
+      // iOS 26 灵动岛下方存在延伸至 ~90px 的系统级液态玻璃渐进高斯模糊带：
+      // 只要视口顶端触及灵动岛区（safeTopPx >= 20 或主屏幕独立模式 或全屏近似高度），一律下移至 96px+ 彻底避开模糊带！
+      if (isStandalone || safeTopPx >= 20 || (sh > 0 && sh - ih < 140)) {
+        document.documentElement.style.setProperty('--top-clear', 'max(calc(env(safe-area-inset-top, 0px) + 38px), 96px)');
+        document.body.classList.add('ios-top-padded');
+      } else {
+        document.documentElement.style.setProperty('--top-clear', '14px');
+        document.body.classList.remove('ios-top-padded');
+      }
+    }
+    syncIosTopClearance();
+    window.addEventListener('resize', syncIosTopClearance);
   </script>
   <div class="shell">
     <!-- ==================== DESKTOP LEFT PERSISTENT SIDEBAR (>= 960px) ==================== -->
