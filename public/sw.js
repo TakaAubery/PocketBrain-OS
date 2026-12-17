@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
 
   const fallback = () =>
     caches.match(request).then((r) => r || caches.match('/'));
-  const timed = new Promise((res) => setTimeout(() => res(fetch(request)), 4500));
+  const timed = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4500));
 
   e.respondWith(
     (request.mode === 'navigate'
