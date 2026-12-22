@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="flexoki-light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="PocketBrain" />
@@ -164,21 +164,13 @@
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --top-clear: calc(max(var(--safe-top), 14px) + 6px);
+      --top-clear: calc(var(--safe-top) + 10px);
+      --bottom-clear: calc(var(--safe-bottom) + 10px);
     }
-
-    .ios-status-shield { display: none; }
-    @media (max-width: 959px) {
-      body.ios-top-padded .ios-status-shield {
-        display: block;
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: calc(var(--top-clear) - 4px);
-        background: var(--bg);
-        z-index: 40;
-        pointer-events: none;
+    /* 仅当添加到主屏幕作为独立全屏 App 运行且系统未内缩状态栏时，按需自适应留出状态栏高度 */
+    @media (display-mode: standalone) {
+      :root {
+        --top-clear: max(calc(var(--safe-top) + 10px), 50px);
       }
     }
 
@@ -481,7 +473,7 @@
       flex-direction: column;
       max-width: 600px;
       margin: 0 auto;
-      padding: var(--top-clear) 15px calc(max(var(--safe-bottom), 8px) + 6px);
+      padding: var(--top-clear) 14px var(--bottom-clear);
       gap: 8px;
     }
 
@@ -2323,15 +2315,29 @@
     }
     body.capture-only #captureModal .sheet {
       max-width: 620px;
-      max-height: none;
-      min-height: 100dvh;
+      height: 100dvh;
+      max-height: 100dvh;
+      min-height: 0;
+      overflow-y: auto;
       border: none;
       border-radius: 0;
       box-shadow: none;
-      padding: var(--top-clear) 18px calc(var(--safe-bottom) + 18px);
+      padding: var(--top-clear) 16px calc(var(--safe-bottom) + 16px);
+      gap: 10px;
       margin: 0 auto;
     }
-    body.capture-only #inpCapRaw { min-height: 34dvh; font-size: 16px; }
+    body.capture-only #captureModal .sheet > div:has(#inpCapRaw) {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    body.capture-only #inpCapRaw {
+      flex: 1;
+      min-height: 120px;
+      max-height: none;
+      font-size: 16px;
+    }
 
     .cap-done {
       display: none;
@@ -2363,39 +2369,9 @@
   </style>
 </head>
 <body>
-  <div class="ios-status-shield" aria-hidden="true"></div>
   <script>
     // Decide BEFORE first paint: quick-capture shortcut opens a bare writing pad only
     if (new URLSearchParams(location.search).get('capture') === '1') document.body.classList.add('capture-only');
-
-    function syncIosTopClearance() {
-      const ua = navigator.userAgent || '';
-      const isIphone = /iPhone|iPod/i.test(ua);
-      if (!isIphone) return;
-      const isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-      const sh = (window.screen && window.screen.height) || 0;
-      const ih = window.innerHeight || 0;
-      // 实测硬件 safe-area-inset-top（灵动岛机型当视口直通屏幕顶端时返回 54~59px，微信等自带原生顶栏内嵌时返回 0px）
-      let safeTopPx = 0;
-      try {
-        const probe = document.createElement('div');
-        probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none;';
-        document.body.appendChild(probe);
-        safeTopPx = probe.getBoundingClientRect().height || 0;
-        probe.remove();
-      } catch (_) {}
-      // iOS 26 灵动岛下方存在延伸至 ~90px 的系统级液态玻璃渐进高斯模糊带：
-      // 只要视口顶端触及灵动岛区（safeTopPx >= 20 或主屏幕独立模式 或全屏近似高度），一律下移至 96px+ 彻底避开模糊带！
-      if (isStandalone || safeTopPx >= 20 || (sh > 0 && sh - ih < 140)) {
-        document.documentElement.style.setProperty('--top-clear', 'max(calc(env(safe-area-inset-top, 0px) + 38px), 96px)');
-        document.body.classList.add('ios-top-padded');
-      } else {
-        document.documentElement.style.setProperty('--top-clear', '14px');
-        document.body.classList.remove('ios-top-padded');
-      }
-    }
-    syncIosTopClearance();
-    window.addEventListener('resize', syncIosTopClearance);
   </script>
   <div class="shell">
     <!-- ==================== DESKTOP LEFT PERSISTENT SIDEBAR (>= 960px) ==================== -->
