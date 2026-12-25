@@ -1117,6 +1117,518 @@
       padding-top: 9px;
     }
 
+    /* ===== ALL-LIBRARY WORD/PHRASE CLASSIFIED OVERVIEW (全库单词词组分类总览) ===== */
+    .lib-overview-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 2px 2px 18px 0;
+      user-select: text;
+      -webkit-overflow-scrolling: touch;
+    }
+    .lib-toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+    .lib-cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 679px) {
+      .lib-cat-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .lib-cat-bar::-webkit-scrollbar { display: none; }
+    }
+    .lib-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-sub);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .lib-cat-pill:hover { border-color: var(--border-strong); color: var(--ink); }
+    .lib-cat-pill .lib-cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--libcat, var(--accent));
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .lib-cat-pill .lib-cat-cnt {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+    .lib-cat-pill.active {
+      border-color: var(--libcat, var(--ink));
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--libcat, var(--ink));
+    }
+    .lib-cat-pill.active .lib-cat-cnt {
+      background: var(--libcat, var(--ink));
+      color: var(--primary-fg);
+    }
+
+    .lib-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lib-search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0 9px;
+      height: 34px;
+    }
+    .lib-search-wrap:focus-within { border-color: var(--ink); }
+    .lib-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .lib-search-input::placeholder { color: var(--ink-muted); }
+    .lib-search-clear {
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 3px;
+      line-height: 1;
+      transition: color 0.12s ease, opacity 0.12s ease;
+    }
+    .lib-search-clear:hover { color: var(--ink); }
+    @media (max-width: 640px) {
+      .lib-search-input { font-size: 16px; } /* 防止 iOS 自动放大 */
+    }
+
+    .lib-seg {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lib-seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-sub);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lib-seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .lib-select {
+      height: 34px;
+      font-size: 12px;
+    }
+    .lib-drill-btn {
+      height: 34px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .lib-results {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lib-cat-section {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .lib-cat-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-left: 13px;
+    }
+    .lib-cat-header::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--libcat, var(--accent));
+    }
+    .lib-cat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .lib-cat-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .lib-cat-desc {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      max-width: 540px;
+    }
+    .lib-cat-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .lib-cat-stat {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 3px 9px;
+    }
+    .lib-cat-barline { display: none; }
+
+    .lib-word-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 680px) and (max-width: 1179px) {
+      .lib-word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    }
+    @media (min-width: 1180px) {
+      .lib-word-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    }
+
+    .lib-word-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--libcat, var(--accent));
+      border-radius: 12px;
+      padding: 11px 12px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: var(--shadow);
+    }
+    .lib-word-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1.5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .lib-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lib-card-eng {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      word-break: break-word;
+      flex: 1;
+      min-width: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .lib-card-cn {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-sub);
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .lib-speak-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-sub);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      height: 26px;
+      padding: 0 7px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, color 0.12s ease;
+    }
+    .lib-speak-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+
+    .lib-card-sneak {
+      display: flex;
+      gap: 5px;
+      align-items: baseline;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+      min-width: 0;
+    }
+    .lib-card-sneak .lib-sneak-label {
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--libcat, var(--accent));
+    }
+    .lib-card-sneak > span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lib-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 1px;
+      flex-wrap: wrap;
+    }
+    .lib-card-tags {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .lib-lv-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .lib-lv-new { background: var(--danger-soft); color: var(--danger); }
+    .lib-lv-learning { background: var(--bg-subtle); color: var(--ink-sub); border-color: var(--border); }
+    .lib-lv-mastered { background: var(--ok-soft); color: var(--ok); }
+    .lib-prio-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .lib-src-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--info);
+      background: var(--info-soft);
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      max-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lib-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    /* 遮盖自测 */
+    .lib-mask {
+      filter: blur(6px);
+      opacity: 0.6;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    .lib-word-card.is-masked > .lib-card-head .lib-mask,
+    .lib-word-card.is-masked > .lib-card-cn.lib-mask {
+      background: var(--bg-subtle);
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    /* 抽背返回提示栏 */
+    .lib-drill-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 13px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+    .lib-drill-banner-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ===== 词条四宫格完整详情弹窗 ===== */
+    .lib-detail-sheet {
+      max-width: 720px;
+      gap: 12px;
+    }
+    .lib-detail-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lib-detail-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lib-detail-headline {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lib-detail-eng {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .lib-detail-cn {
+      font-size: 15px;
+      color: var(--ink-sub);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .lib-detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lib-detail-example {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--info);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .lib-detail-example-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .lib-detail-example-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .lib-detail-quads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    @media (max-width: 640px) {
+      .lib-detail-quads { grid-template-columns: 1fr; }
+    }
+    .lib-detail-quad {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .lib-detail-quad-body {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .lib-detail-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
     /* API Real-Time Quota Pill */
     .quota-pill {
       display: inline-flex;
@@ -2804,6 +3316,9 @@
   <input type="file" id="attachExistingAudioInput" accept="audio/*,video/*" hidden />
   <div class="toast" id="toast"></div>
 
+  <!-- 词条四宫格完整详情弹窗（全库总览） -->
+  <div class="modal-backdrop" id="libDetailModal"></div>
+
   <script>
     const THEMES = [
       { id: 'flexoki-light', name: 'Flexoki 纸墨', sub: '暖白书卷 · 默认推荐', colors: ['#FFFCF0', '#100F0F', '#AF3029'], swatch: '#FFFCF0', dark: false, meta: '#FFFCF0' },
@@ -2876,6 +3391,39 @@
     let lastCardAnim = ''; // 'next' | 'prev' | ''
     let corpusDrawerOpen = localStorage.getItem('pb_drawer') !== '0';
     let corpusSearchQuery = '';
+
+    // 全库单词词组分类总览状态（corpusMode === 'all_browse' 时的词典库视图）
+    let allBrowseDrill = false;       // false=全库分类词典总览视图；true=从全库总览临时切入闪卡抽背舞台
+    let allBrowseDrillIds = null;     // 临时抽背的目标卡片 ID 数组（null 表示全库）
+    let allBrowseDrillLabel = '';     // 临时抽背的分类标题（如 "四六级雅思考试"）
+    let libCategoryFilter = 'all';    // 'all' | 'exam' | 'spoken' | 'writing' | 'grammar' | 'listen'
+    let libLevelFilter = 'all';       // 'all' | 'unmastered' | 'learning' | 'mastered'
+    let libSortBy = 'recent';         // 'recent' | 'forgetting' | 'az'
+    let libMaskMode = 'none';         // 'none' | 'mask_en' | 'mask_cn'
+    let libSearchQuery = '';
+    let libRevealedIds = new Set();   // 遮盖自测模式下被临时点击揭晓的卡片 ID
+    let libCollapsedCats = new Set(); // 分组总览下被折叠的分类 ID
+    let libDetailCardId = null;       // 当前打开详情弹窗的语料卡片 ID
+
+    // 五大互斥主分类定义（每一条语料都唯一归入其中一类，5 类计数之和严格等于 corpusCards.length）
+    const LIB_CATEGORIES = [
+      { id: 'exam',    label: '四六级雅思考试', short: '考试备考', colorVar: 'var(--accent)',  desc: '真题高频词伙、阅读写译必背考点与学术备考表达' },
+      { id: 'spoken',  label: '日常地道口语',   short: '口语表达', colorVar: 'var(--ok)',      desc: '美剧原生表达、生活社交高频短句与口语储蓄' },
+      { id: 'writing', label: '写译高分表达',   short: '写译进阶', colorVar: 'var(--primary)', desc: '议论文进阶句式、地道搭配与中式英语升级词块' },
+      { id: 'grammar', label: '语法句式辨析',   short: '语法句式', colorVar: 'var(--warn)',    desc: '核心语法铁律、易错句式结构与正误对比' },
+      { id: 'listen',  label: '听力发音词块',   short: '听力辨音', colorVar: 'var(--info)',    desc: '连读弱读失爆、原声切片与语流听辨表达' },
+    ];
+
+    function getCorpusLibCategory(card) {
+      const src = String(card.source || '');
+      const mod = String(card.module || '');
+      const prio = String(card.priority || '');
+      if (!/语法死穴/.test(src) && /(?:四六级|四级|六级|雅思|考研|真题|备考|论文)/i.test(src)) return 'exam';
+      if (mod.includes('口语') || prio.startsWith('P3')) return 'spoken';
+      if (isGrammarCard(card)) return 'grammar';
+      if (mod.includes('听力')) return 'listen';
+      return 'writing';
+    }
 
     // 最近打卡动作记忆 + 会话队列锁定（遗忘程度排序 + 不跳卡）
     let reviewMarks = {};
@@ -3728,21 +4276,27 @@
 
       if (activeSpace === 'corpus') {
         const mastered = corpusCards.filter((c) => ['Lv4-15天', 'Lv5-已内化'].includes(c.level)).length;
-        titleEl.textContent = '语料闪卡工作台';
-        subEl.textContent = `总库 ${corpusCards.length} 条 · 已深度内化 ${mastered} 条 · 支持键盘 1 / 2 / 3 极速零延迟连刷`;
+        const isLibBrowse = corpusMode === 'all_browse' && !allBrowseDrill;
+        const cntByCat = {};
+        for (const cat of LIB_CATEGORIES) cntByCat[cat.id] = corpusCards.filter((c) => getCorpusLibCategory(c) === cat.id).length;
+        titleEl.textContent = isLibBrowse ? '全库单词词组分类总览' : '语料闪卡工作台';
+        subEl.textContent = isLibBrowse
+          ? `整库 ${corpusCards.length} 条 · 考试 ${cntByCat.exam} · 口语 ${cntByCat.spoken} · 写译 ${cntByCat.writing} · 语法 ${cntByCat.grammar} · 听力 ${cntByCat.listen} · 已内化 ${mastered}`
+          : `总库 ${corpusCards.length} 条 · 已深度内化 ${mastered} 条 · 支持键盘 1 / 2 / 3 极速零延迟连刷`;
         actEl.innerHTML = `
           <button class="btn" id="deskUndoBtn" ${undoStack.length === 0 ? 'disabled' : ''} title="连续撤回打卡 (Z)">
             <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
             <span>撤回 ${undoStack.length ? `(${undoStack.length})` : ''}</span>
             <kbd>Z</kbd>
           </button>
-          <button class="btn ${corpusDrawerOpen ? 'btn-primary' : ''}" id="deskToggleDrawerBtn">
+          ${isLibBrowse ? '' : `<button class="btn ${corpusDrawerOpen ? 'btn-primary' : ''}" id="deskToggleDrawerBtn">
             <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
             <span>${corpusDrawerOpen ? '收起语料目录' : '展开语料目录'}</span>
-          </button>
+          </button>`}
         `;
         document.getElementById('deskUndoBtn').onclick = triggerOptimisticUndo;
-        document.getElementById('deskToggleDrawerBtn').onclick = () => {
+        const toggleDrawerBtn = document.getElementById('deskToggleDrawerBtn');
+        if (toggleDrawerBtn) toggleDrawerBtn.onclick = () => {
           corpusDrawerOpen = !corpusDrawerOpen;
           localStorage.setItem('pb_drawer', corpusDrawerOpen ? '1' : '0');
           renderAll();
@@ -3824,6 +4378,13 @@
             isFlipped = false;
             blindHintRevealed = false;
             lastCardAnim = '';
+            // 每次点「全库总览」都直接打开整个单词词组分类总览页（而非单卡闪卡舞台）
+            if (corpusMode === 'all_browse') {
+              allBrowseDrill = false;
+              allBrowseDrillIds = null;
+              allBrowseDrillLabel = '';
+              libDetailCardId = null;
+            }
             renderAll();
             if (corpusMode === 'listen') {
               const d = getActiveCorpusList();
@@ -3889,7 +4450,16 @@
       }
 
       // 其它闪卡板块 + list 加练模式：会话内锁定顺序（不跳卡），下次切入按遗忘度重排
-      const rawList = corpusMode === 'all_browse' ? [...corpusCards] : getCorpusDeck(corpusMode);
+      let rawList;
+      if (corpusMode === 'all_browse' && allBrowseDrill && Array.isArray(allBrowseDrillIds) && allBrowseDrillIds.length > 0) {
+        // 从全库总览临时抽背某一分类/筛选队列：只取匹配 allBrowseDrillIds 的卡片（保持传入顺序）
+        const byId = new Map(corpusCards.map((c) => [c.id, c]));
+        rawList = allBrowseDrillIds.map((id) => byId.get(id)).filter(Boolean);
+      } else if (corpusMode === 'all_browse') {
+        rawList = [...corpusCards];
+      } else {
+        rawList = getCorpusDeck(corpusMode);
+      }
 
       if (!sessionDeckIds || sessionDeckIds.length === 0 || sessionDeckMode !== corpusMode) {
         const sorted = [...rawList].sort(compareByForgettingDegree);
@@ -4257,6 +4827,9 @@
       ws.querySelectorAll('[data-gflip]').forEach((b) => {
         b.onclick = () => {
           corpusMode = 'all_browse';
+          allBrowseDrill = true;
+          allBrowseDrillIds = null;
+          allBrowseDrillLabel = '单卡抽背';
           const all = getActiveCorpusList();
           const idx = all.findIndex((x) => x.id === b.dataset.gflip);
           currentIndex = idx >= 0 ? idx : 0;
@@ -4289,11 +4862,539 @@
       });
     }
 
+    // ================= 全库单词词组分类总览（LIBRARY OVERVIEW） =================
+    function libLevelBucket(c) {
+      const lvl = c.level || 'Lv0-新入库';
+      if (lvl === 'Lv4-15天' || lvl === 'Lv5-已内化') return 'mastered';
+      if (lvl === 'Lv0-新入库' || lvl === 'Lv1-隔天') return 'unmastered';
+      return 'learning';
+    }
+
+    function libCategoryBadgeClass(lvl) {
+      const bucket = libLevelBucket({ level: lvl });
+      if (bucket === 'mastered') return 'lib-lv-mastered';
+      if (bucket === 'learning') return 'lib-lv-learning';
+      return 'lib-lv-new';
+    }
+
+    // 计算当前筛选/搜索/排序后的全库语料列表（不依赖任何 DOM，供外壳与结果列复用）
+    function getLibFilteredCards() {
+      const q = libSearchQuery.trim().toLowerCase();
+      let list = corpusCards.slice();
+      if (libCategoryFilter !== 'all') {
+        list = list.filter((c) => getCorpusLibCategory(c) === libCategoryFilter);
+      }
+      if (libLevelFilter !== 'all') {
+        list = list.filter((c) => libLevelBucket(c) === libLevelFilter);
+      }
+      if (q) {
+        list = list.filter((c) => {
+          const eng = (deriveCleanHeadword(c) || cleanRawEnglishDisplay(c.raw) || '').toLowerCase();
+          const cn = `${c.translation || ''} ${c.intent || ''}`.toLowerCase();
+          const syn = (c.sections?.synonyms || '').toLowerCase();
+          const ex = (c.sections?.example || '').toLowerCase();
+          const src = (c.source || '').toLowerCase();
+          const hay = `${eng} ${cn} ${syn} ${ex} ${src}`;
+          return hay.includes(q);
+        });
+      }
+      if (libSortBy === 'forgetting') list.sort(compareByForgettingDegree);
+      else if (libSortBy === 'az') {
+        list.sort((a, b) => (deriveCleanHeadword(a) || cleanRawEnglishDisplay(a.raw)).localeCompare(deriveCleanHeadword(b) || cleanRawEnglishDisplay(b.raw)));
+      } else {
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      return list;
+    }
+
+    function libCardSneakPeek(c) {
+      const sec = c.sections || {};
+      if (sec.synonyms) return { label: '同义', content: sec.synonyms };
+      if (isGrammarCard(c) && sec.grammarRule) return { label: '铁律', content: sec.grammarRule };
+      if (sec.example) return { label: '例', content: sec.example };
+      if (isGrammarCard(c) && sec.errorAnalysis) return { label: '病因', content: sec.errorAnalysis };
+      if (sec.upgrade) return { label: '升级', content: sec.upgrade };
+      return null;
+    }
+
+    function libCardRaw(c) {
+      const eng = deriveCleanHeadword(c) || cleanRawEnglishDisplay(c.raw) || '';
+      const cn = pureChineseFrontPrompt(c) || c.translation || c.intent || '';
+      return { eng, cn };
+    }
+
+    function renderLibWordCard(c) {
+      const { eng, cn } = libCardRaw(c);
+      const sec = c.sections || {};
+      const sneak = libCardSneakPeek(c);
+      const masked = libMaskMode !== 'none' && !libRevealedIds.has(c.id);
+      const enMasked = masked && libMaskMode === 'mask_en';
+      const cnMasked = masked && libMaskMode === 'mask_cn';
+      const hasRealAudio = Array.isArray(c.audios) && c.audios.length > 0;
+      const gen = getCorpusLibCategory(c);
+      const genColor = (LIB_CATEGORIES.find((x) => x.id === gen) || {}).colorVar || 'var(--accent)';
+      const lvl = c.level || 'Lv0-新入库';
+      const sourceShow = c.source && c.source !== '历史零散笔记' && c.source !== '快捷智能录入';
+      return `
+        <article class="lib-word-card ${masked ? 'is-masked' : 'is-revealed'}" data-libcard="${c.id}" style="--libcat:${genColor};">
+          <div class="lib-card-head">
+            <div class="lib-card-eng ${enMasked ? 'lib-mask' : ''}">${escapeHtml(eng || '（未命名语料）')}</div>
+            <button type="button" class="lib-speak-btn" data-libspeak="${c.id}" title="${hasRealAudio ? '播放原声' : '朗读'}" aria-label="朗读">${hasRealAudio ? '🔊' : '朗读'}</button>
+          </div>
+          <div class="lib-card-cn ${cnMasked ? 'lib-mask' : ''}">${escapeHtml(cn || '（点击查看详情）')}</div>
+          ${sneak ? `<div class="lib-card-sneak" title="${escapeHtml(sneak.content)}"><span class="lib-sneak-label">${escapeHtml(sneak.label)}：</span><span>${escapeHtml(sneak.content)}</span></div>` : ''}
+          <div class="lib-card-foot">
+            <div class="lib-card-tags">
+              <span class="lib-lv-badge ${libCategoryBadgeClass(lvl)}">${escapeHtml(lvl.split('-')[0])}</span>
+              ${c.priority ? `<span class="lib-prio-badge ${priorityTagClass(c.priority)}">${escapeHtml(c.priority)}</span>` : ''}
+              ${sourceShow ? `<span class="lib-src-badge" title="${escapeHtml(c.source)}">${escapeHtml(c.source)}</span>` : ''}
+            </div>
+            <div class="lib-card-actions">
+              <button type="button" class="text-btn" data-libdetail="${c.id}">详情</button>
+              <button type="button" class="text-btn" data-libdrill="${c.id}">抽背</button>
+              <button type="button" class="text-btn" data-libedit="${c.id}">编辑</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderCorpusLibraryOverview(ws) {
+      // 顶部进度条同步：全库总览视觉
+      const cntByCat = {};
+      for (const cat of LIB_CATEGORIES) cntByCat[cat.id] = 0;
+      for (const c of corpusCards) { const g = getCorpusLibCategory(c); if (cntByCat[g] != null) cntByCat[g]++; }
+      const masteredCnt = corpusCards.filter((c) => ['Lv4-15天', 'Lv5-已内化'].includes(c.level)).length;
+      document.getElementById('progressFill').style.width = `${corpusCards.length ? Math.max(1, Math.round((masteredCnt / corpusCards.length) * 100)) : 0}%`;
+      document.getElementById('progressText').textContent =
+        `全库单词词组总览 · 共 ${corpusCards.length} 条（考试 ${cntByCat.exam} · 口语 ${cntByCat.spoken} · 写译 ${cntByCat.writing} · 语法 ${cntByCat.grammar} · 听力 ${cntByCat.listen}）`;
+
+      const filtered = getLibFilteredCards();
+
+      // ===== 外壳（仅首次或 renderAll 时重建；输入/筛选时只局部刷新 #libResultsBody + 分类统计） =====
+      ws.innerHTML = `
+        <div class="lib-overview-wrap">
+          <div class="lib-toolbar-card">
+            <div class="lib-cat-bar" id="libCatBar"></div>
+            <div class="lib-controls-row">
+              <div class="lib-search-wrap">
+                <svg class="ico" style="color:var(--ink-muted);flex-shrink:0;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input class="lib-search-input" id="libSearchInput" type="text" placeholder="检索英文词组 / 中文释义 / 同义词 / 例句 / 出处..." value="${escapeHtml(libSearchQuery)}" autocomplete="off" spellcheck="false" />
+                <button type="button" class="lib-search-clear" id="libSearchClear" title="清空搜索" ${libSearchQuery ? '' : 'style="opacity:0;pointer-events:none;"'}>✕</button>
+              </div>
+              <div class="lib-seg" id="libMaskSeg">
+                <button type="button" class="lib-seg-btn ${libMaskMode === 'none' ? 'active' : ''}" data-libmask="none">双语全显</button>
+                <button type="button" class="lib-seg-btn ${libMaskMode === 'mask_en' ? 'active' : ''}" data-libmask="mask_en">遮英文自测</button>
+                <button type="button" class="lib-seg-btn ${libMaskMode === 'mask_cn' ? 'active' : ''}" data-libmask="mask_cn">遮中文自测</button>
+              </div>
+              <select class="native-select lib-select" id="libLevelSelect">
+                <option value="all" ${libLevelFilter === 'all' ? 'selected' : ''}>全部熟练度</option>
+                <option value="unmastered" ${libLevelFilter === 'unmastered' ? 'selected' : ''}>待攻克生词 Lv0-Lv1</option>
+                <option value="learning" ${libLevelFilter === 'learning' ? 'selected' : ''}>巩固进阶中 Lv2-Lv3</option>
+                <option value="mastered" ${libLevelFilter === 'mastered' ? 'selected' : ''}>已深度内化 Lv4-Lv5</option>
+              </select>
+              <select class="native-select lib-select" id="libSortSelect">
+                <option value="recent" ${libSortBy === 'recent' ? 'selected' : ''}>最新录入</option>
+                <option value="forgetting" ${libSortBy === 'forgetting' ? 'selected' : ''}>遗忘程度优先</option>
+                <option value="az" ${libSortBy === 'az' ? 'selected' : ''}>字母 A → Z</option>
+              </select>
+              <button type="button" class="btn btn-primary lib-drill-btn" id="libStartDrillBtn">抽背当前列表 (${filtered.length})</button>
+            </div>
+          </div>
+          <div class="lib-results" id="libResultsBody"></div>
+        </div>`;
+
+      // 分类导航栏渲染（外壳的一部分，分类计数随筛选局部刷新）
+      renderLibCatBar();
+      renderLibResultsBody();
+
+      // 搜索框：绝不重建 DOM，oninput 只局部刷新（IME 连续输入丝滑不断词）
+      const searchInp = document.getElementById('libSearchInput');
+      const searchClear = document.getElementById('libSearchClear');
+      if (searchInp) {
+        searchInp.oninput = () => {
+          libSearchQuery = searchInp.value;
+          if (searchClear) searchClear.style.opacity = libSearchQuery ? '' : '0';
+          if (searchClear) searchClear.style.pointerEvents = libSearchQuery ? '' : 'none';
+          refreshLibOverview();
+        };
+      }
+      if (searchClear) {
+        searchClear.onclick = () => {
+          libSearchQuery = '';
+          if (searchInp) { searchInp.value = ''; searchInp.focus(); }
+          searchClear.style.opacity = '0';
+          searchClear.style.pointerEvents = 'none';
+          refreshLibOverview();
+        };
+      }
+
+      // 自测遮盖分段开关
+      ws.querySelectorAll('[data-libmask]').forEach((b) => {
+        b.onclick = () => {
+          libMaskMode = b.dataset.libmask;
+          libRevealedIds = new Set();
+          ws.querySelectorAll('[data-libmask]').forEach((x) => x.classList.toggle('active', x.dataset.libmask === libMaskMode));
+          renderLibResultsBody();
+        };
+      });
+
+      // 熟练度 / 排序下拉
+      const lvlSel = document.getElementById('libLevelSelect');
+      if (lvlSel) lvlSel.onchange = () => { libLevelFilter = lvlSel.value; refreshLibOverview(); };
+      const sortSel = document.getElementById('libSortSelect');
+      if (sortSel) sortSel.onchange = () => { libSortBy = sortSel.value; renderLibResultsBody(); };
+
+      // 一键抽背当前筛选列表
+      const drillBtn = document.getElementById('libStartDrillBtn');
+      if (drillBtn) {
+        drillBtn.onclick = () => {
+          const list = getLibFilteredCards();
+          if (!list.length) { showToast('当前筛选结果为空，无法抽背'); return; }
+          allBrowseDrill = true;
+          allBrowseDrillIds = list.map((c) => c.id);
+          allBrowseDrillLabel = libCategoryFilter === 'all' ? '全库筛选队列' : (LIB_CATEGORIES.find((x) => x.id === libCategoryFilter)?.label || '筛选队列');
+          resetCorpusSessionOrder();
+          currentIndex = 0;
+          isFlipped = false;
+          renderAll();
+        };
+      }
+    }
+
+    function renderLibCatBar() {
+      const bar = document.getElementById('libCatBar');
+      if (!bar) return;
+      const q = libSearchQuery.trim().toLowerCase();
+      const basePool = corpusCards.filter((c) => {
+        if (libLevelFilter !== 'all' && libLevelBucket(c) !== libLevelFilter) return false;
+        if (!q) return true;
+        const eng = (deriveCleanHeadword(c) || cleanRawEnglishDisplay(c.raw) || '').toLowerCase();
+        const cn = `${c.translation || ''} ${c.intent || ''}`.toLowerCase();
+        const syn = (c.sections?.synonyms || '').toLowerCase();
+        const ex = (c.sections?.example || '').toLowerCase();
+        const src = (c.source || '').toLowerCase();
+        return `${eng} ${cn} ${syn} ${ex} ${src}`.includes(q);
+      });
+      const totalMatched = basePool.length;
+      const counts = {};
+      for (const cat of LIB_CATEGORIES) counts[cat.id] = basePool.filter((c) => getCorpusLibCategory(c) === cat.id).length;
+      const catBtn = (id, label, cnt, colorVar, active) => `
+        <button type="button" class="lib-cat-pill ${active ? 'active' : ''}" data-libcat="${id}" style="--libcat:${colorVar};">
+          <span class="lib-cat-dot"></span>
+          <span class="lib-cat-label">${escapeHtml(label)}</span>
+          <span class="lib-cat-cnt">${cnt}</span>
+        </button>`;
+      bar.innerHTML =
+        catBtn('all', `全部按类总览`, totalMatched, 'var(--ink)', libCategoryFilter === 'all') +
+        LIB_CATEGORIES.map((cat) => catBtn(cat.id, cat.label, counts[cat.id], cat.colorVar, libCategoryFilter === cat.id)).join('');
+      bar.querySelectorAll('[data-libcat]').forEach((b) => {
+        b.onclick = () => {
+          libCategoryFilter = b.dataset.libcat;
+          libRevealedIds = new Set();
+          renderLibCatBar();
+          renderLibResultsBody();
+          // 同步刷新抽背主按钮计数
+          const filtered = getLibFilteredCards();
+          const db = document.getElementById('libStartDrillBtn');
+          if (db) db.textContent = `抽背当前列表 (${filtered.length})`;
+        };
+      });
+    }
+
+    function renderLibResultsBody() {
+      const body = document.getElementById('libResultsBody');
+      if (!body) return;
+      const filtered = getLibFilteredCards();
+      // 同步抽背按钮计数 + 进度条文本（局部）
+      const db = document.getElementById('libStartDrillBtn');
+      if (db) db.textContent = `抽背当前列表 (${filtered.length})`;
+
+      const cntByCat = {};
+      for (const cat of LIB_CATEGORIES) cntByCat[cat.id] = 0;
+      for (const c of corpusCards) { const g = getCorpusLibCategory(c); if (cntByCat[g] != null) cntByCat[g]++; }
+      document.getElementById('progressText').textContent =
+        `全库单词词组总览 · 共 ${corpusCards.length} 条（考试 ${cntByCat.exam} · 口语 ${cntByCat.spoken} · 写译 ${cntByCat.writing} · 语法 ${cntByCat.grammar} · 听力 ${cntByCat.listen}）`;
+
+      if (!filtered.length) {
+        body.innerHTML = `<div class="empty-state"><div style="font-family:var(--font-display);font-size:20px;font-weight:700;">没有匹配的词条</div><div style="font-size:13px;color:var(--ink-sub);margin-top:4px;">试试切换分类、熟练度筛选或清空搜索关键词。</div></div>`;
+        return;
+      }
+
+      const catSection = (cat, cards) => {
+        const masteredInCat = cards.filter((c) => ['Lv4-15天', 'Lv5-已内化'].includes(c.level)).length;
+        const collapsed = libCollapsedCats.has(cat.id);
+        return `
+          <section class="lib-cat-section" data-libsection="${cat.id}" style="--libcat:${cat.colorVar};">
+            <header class="lib-cat-header">
+              <div class="lib-cat-header-left">
+                <span class="lib-cat-barline"></span>
+                <div>
+                  <div class="lib-cat-title">${escapeHtml(cat.label)}</div>
+                  <div class="lib-cat-desc">${escapeHtml(cat.desc)}</div>
+                </div>
+              </div>
+              <div class="lib-cat-header-right">
+                <span class="lib-cat-stat">${cards.length} 条 · 已掌握 ${masteredInCat}</span>
+                <button type="button" class="btn" data-libgroup-drill="${cat.id}" style="height:26px;font-size:11px;">抽背本组</button>
+                <button type="button" class="text-btn" data-libtoggle="${cat.id}">${collapsed ? '展开' : '收起'}</button>
+              </div>
+            </header>
+            ${collapsed ? '' : `<div class="lib-word-grid">${cards.map(renderLibWordCard).join('')}</div>`}
+          </section>`;
+      };
+
+      if (libCategoryFilter === 'all') {
+        body.innerHTML = LIB_CATEGORIES.map((cat) => {
+          const cards = filtered.filter((c) => getCorpusLibCategory(c) === cat.id);
+          return cards.length ? catSection(cat, cards) : '';
+        }).join('');
+      } else {
+        const cat = LIB_CATEGORIES.find((x) => x.id === libCategoryFilter);
+        if (cat) {
+          body.innerHTML = catSection(cat, filtered);
+        } else {
+          body.innerHTML = `<div class="empty-state">未知分类</div>`;
+        }
+      }
+
+      wireLibInteractions();
+    }
+
+    function wireLibInteractions() {
+      const body = document.getElementById('libResultsBody');
+      if (!body) return;
+
+      // 分组抽背
+      body.querySelectorAll('[data-libgroup-drill]').forEach((b) => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const catId = b.dataset.libgroupDrill;
+          const ids = corpusCards.filter((c) => getCorpusLibCategory(c) === catId).map((c) => c.id);
+          if (!ids.length) { showToast('该分类暂无词条'); return; }
+          const cat = LIB_CATEGORIES.find((x) => x.id === catId);
+          allBrowseDrill = true;
+          allBrowseDrillIds = ids;
+          allBrowseDrillLabel = cat?.label || '分类抽背';
+          resetCorpusSessionOrder();
+          currentIndex = 0;
+          isFlipped = false;
+          renderAll();
+        };
+      });
+
+      // 折叠/展开
+      body.querySelectorAll('[data-libtoggle]').forEach((b) => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const catId = b.dataset.libtoggle;
+          if (libCollapsedCats.has(catId)) libCollapsedCats.delete(catId);
+          else libCollapsedCats.add(catId);
+          renderLibResultsBody();
+        };
+      });
+
+      // 发音
+      body.querySelectorAll('[data-libspeak]').forEach((b) => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const c = corpusCards.find((x) => x.id === b.dataset.libspeak);
+          if (!c) return;
+          const cleanEng = deriveCleanHeadword(c) || cleanRawEnglishDisplay(c.raw) || '';
+          if (c.audios?.length) playAttachmentOrTts(c);
+          else speakText(cleanEng);
+        };
+      });
+
+      // 卡片点击：遮盖先揭晓，否则打开详情
+      body.querySelectorAll('[data-libcard]').forEach((el) => {
+        el.onclick = (e) => {
+          if (e.target.closest('button')) return;
+          const cid = el.dataset.libcard;
+          if (libMaskMode !== 'none' && !libRevealedIds.has(cid)) {
+            libRevealedIds.add(cid);
+            el.classList.remove('is-masked');
+            el.classList.add('is-revealed');
+            el.querySelectorAll('.lib-mask').forEach((m) => m.classList.remove('lib-mask'));
+            return;
+          }
+          openLibCardDetail(cid);
+        };
+      });
+
+      // 详情按钮
+      body.querySelectorAll('[data-libdetail]').forEach((b) => {
+        b.onclick = (e) => { e.stopPropagation(); openLibCardDetail(b.dataset.libdetail); };
+      });
+
+      // 抽背（从当前分类队列定位到此卡）
+      body.querySelectorAll('[data-libdrill]').forEach((b) => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const cid = b.dataset.libdrill;
+          const list = getLibFilteredCards();
+          const idx = list.findIndex((x) => x.id === cid);
+          allBrowseDrill = true;
+          allBrowseDrillIds = list.map((c) => c.id);
+          allBrowseDrillLabel = libCategoryFilter === 'all' ? '全库筛选队列' : (LIB_CATEGORIES.find((x) => x.id === libCategoryFilter)?.label || '筛选队列');
+          resetCorpusSessionOrder();
+          currentIndex = idx >= 0 ? idx : 0;
+          isFlipped = false;
+          renderAll();
+        };
+      });
+
+      // 编辑
+      body.querySelectorAll('[data-libedit]').forEach((b) => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const c = corpusCards.find((x) => x.id === b.dataset.libedit);
+          if (c) openEditModal('corpus', c);
+        };
+      });
+    }
+
+    function refreshLibOverview() {
+      renderLibCatBar();
+      renderLibResultsBody();
+    }
+
+    // ================= 词条四宫格完整详情弹窗 =================
+    function openLibCardDetail(cardId) {
+      const card = corpusCards.find((x) => x.id === cardId);
+      if (!card) return;
+      libDetailCardId = cardId;
+      const modal = document.getElementById('libDetailModal');
+      if (!modal) return;
+
+      const sec = card.sections || {};
+      const cleanEng = deriveCleanHeadword(card) || cleanRawEnglishDisplay(card.raw) || '';
+      const cnTrans = pureChineseFrontPrompt(card) || card.translation || card.intent || '（暂无中文释义）';
+      const gen = getCorpusLibCategory(card);
+      const genCat = LIB_CATEGORIES.find((x) => x.id === gen);
+      const hasRealAudio = Array.isArray(card.audios) && card.audios.length > 0;
+      const hasLongRawNote = String(card.raw || '').trim().length > cleanEng.length + 28;
+      const grammarMode = isGrammarCard(card) && Boolean(sec.errorAnalysis || sec.grammarRule || (!sec.synonyms && !sec.sound));
+
+      const quads = grammarMode
+        ? [
+            { title: '错误病因分析', content: sec.errorAnalysis || sec.upgrade || '暂无内容。' },
+            { title: '语法铁律归纳', content: sec.grammarRule || '暂无内容。' },
+            { title: '正误例句辨析', content: sec.sentenceDiff || sec.example || '暂无例句对比。' },
+            { title: '考场防坑自检', content: sec.selfCheck || sec.confusables || '暂无内容。' },
+          ]
+        : [
+            { title: '地道升级与纠错', content: sec.upgrade || card.analysis || '暂无内容，可点「编辑」补充。' },
+            { title: '考场高频同义替换', content: sec.synonyms || (sec.register ? sec.register : '暂无内容。') },
+            { title: '声音记忆（连读 / 失爆）', content: sec.sound || '常规自然连读语流。' },
+            { title: '高频同音 / 形近词辨析', content: sec.confusables || '暂无内容。' },
+          ];
+
+      const exampleBlock = sec.example
+        ? `<div class="lib-detail-example">
+             <div class="lib-detail-example-head"><span class="sec-title" style="color:var(--info);">真题语境例句</span><button type="button" class="text-btn" style="color:var(--info);" data-libdetail-speak-ex>跟读例句</button></div>
+             <div class="lib-detail-example-body">${renderSubCardHtml(formatExampleBilingual(sec.example))}</div>
+           </div>`
+        : '';
+
+      modal.innerHTML = `
+        <div class="sheet lib-detail-sheet">
+          <div class="lib-detail-top">
+            <div class="lib-detail-chips">
+              <span class="lib-cat-pill active" style="--libcat:${genCat?.colorVar || 'var(--accent)'};"><span class="lib-cat-dot"></span>${escapeHtml(genCat?.label || '语料')}</span>
+              ${card.priority ? `<span class="lib-prio-badge ${priorityTagClass(card.priority)}">${escapeHtml(card.priority)}</span>` : ''}
+              <span class="lib-lv-badge ${libCategoryBadgeClass(card.level)}">${escapeHtml(card.level || 'Lv0-新入库')}</span>
+              ${card.source ? `<span class="tag tag-neutral" title="${escapeHtml(card.source)}">出处：${escapeHtml(card.source)}</span>` : ''}
+            </div>
+            <button type="button" class="btn btn-icon-only" id="libDetailCloseBtn" aria-label="关闭">✕</button>
+          </div>
+
+          <div class="lib-detail-headline">
+            <div class="lib-detail-eng">${escapeHtml(cleanEng)}</div>
+            <div class="lib-detail-cn">${escapeHtml(cnTrans)}</div>
+          </div>
+
+          <div class="lib-detail-actions">
+            <button type="button" class="btn btn-primary" data-libdetail-speak>朗读</button>
+            ${hasRealAudio ? `<button type="button" class="btn" data-libdetail-audio>播放原声</button>` : ''}
+            ${hasLongRawNote ? `<button type="button" class="btn" data-libdetail-rawnote>查看原笔记</button>` : ''}
+          </div>
+
+          ${exampleBlock}
+
+          <div class="lib-detail-quads">
+            ${quads.map((q) => `
+              <div class="lib-detail-quad">
+                <div class="sec-title" style="color:var(--accent);">${escapeHtml(q.title)}</div>
+                <div class="lib-detail-quad-body">${renderSubCardHtml(q.content)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${renderImageThumbsHtml(card.images)}
+
+          <div class="lib-detail-footer">
+            <button type="button" class="btn btn-primary" id="libDetailDrillBtn">切闪卡抽背此卡</button>
+            <button type="button" class="btn" id="libDetailEditBtn">编辑 / 调整分类</button>
+            <button type="button" class="btn" style="color:var(--danger);" id="libDetailDelBtn">删除词条</button>
+          </div>
+        </div>`;
+      modal.classList.add('open');
+
+      // 关闭
+      document.getElementById('libDetailCloseBtn').onclick = closeLibCardDetail;
+      modal.onclick = (e) => { if (e.target === modal) closeLibCardDetail(); };
+
+      // 朗读 / 原声
+      modal.querySelector('[data-libdetail-speak]').onclick = () => speakText(cleanEng);
+      const audioBtn = modal.querySelector('[data-libdetail-audio]');
+      if (audioBtn) audioBtn.onclick = () => playAttachmentOrTts(card);
+      const rawNoteBtn = modal.querySelector('[data-libdetail-rawnote]');
+      if (rawNoteBtn) rawNoteBtn.onclick = () => openRawNoteViewer(card);
+      const speakEx = modal.querySelector('[data-libdetail-speak-ex]');
+      if (speakEx) speakEx.onclick = () => speakText(sec.example);
+
+      // 底部操作
+      document.getElementById('libDetailDrillBtn').onclick = () => {
+        closeLibCardDetail();
+        corpusMode = 'all_browse';
+        allBrowseDrill = true;
+        allBrowseDrillIds = null;
+        allBrowseDrillLabel = '单卡抽背';
+        resetCorpusSessionOrder();
+        const all = getActiveCorpusList();
+        const idx = all.findIndex((x) => x.id === card.id);
+        currentIndex = idx >= 0 ? idx : 0;
+        isFlipped = false;
+        renderAll();
+      };
+      document.getElementById('libDetailEditBtn').onclick = () => {
+        closeLibCardDetail();
+        openEditModal('corpus', card);
+      };
+      document.getElementById('libDetailDelBtn').onclick = () => {
+        closeLibCardDetail();
+        deleteCorpusCard(card);
+      };
+
+      wireImageThumbs(modal);
+    }
+
+    function closeLibCardDetail() {
+      const modal = document.getElementById('libDetailModal');
+      if (modal) modal.classList.remove('open');
+      libDetailCardId = null;
+    }
+
     // ================= SPACE 1: ZERO-LATENCY CORPUS STUDIO =================
     function renderCorpusWorkspace() {
       const ws = document.getElementById('workspaceArea');
       if (corpusMode === 'grammar') {
         renderGrammarSheet(ws);
+        return;
+      }
+      // 「全库总览」非抽背态：渲染整个单词词组分类词典总览
+      if (corpusMode === 'all_browse' && !allBrowseDrill) {
+        renderCorpusLibraryOverview(ws);
         return;
       }
       const deck = getActiveCorpusList();
@@ -4427,6 +5528,12 @@
       ws.innerHTML = `
         <div class="corpus-layout">
           <div class="corpus-main">
+            ${corpusMode === 'all_browse' && allBrowseDrill ? `
+              <div class="lib-drill-banner">
+                <span class="lib-drill-banner-text">当前正在抽背：${escapeHtml(allBrowseDrillLabel || '全库筛选队列')}（共 ${deck.length} 条）</span>
+                <button type="button" class="btn btn-primary" id="libBackToOverviewBtn">← 返回全库词组总览</button>
+              </div>
+            ` : ''}
             <div class="stage ${animClass}" id="cardStage">
               <div class="card-scene ${isFlipped ? 'is-flipped' : ''}" id="cardScene">
                 <!-- ==================== FRONT ==================== -->
@@ -4597,6 +5704,16 @@
       `;
 
       // Front Wiring
+      const backToOverviewBtn = document.getElementById('libBackToOverviewBtn');
+      if (backToOverviewBtn) {
+        backToOverviewBtn.onclick = () => {
+          stopAudio();
+          allBrowseDrill = false;
+          allBrowseDrillIds = null;
+          allBrowseDrillLabel = '';
+          renderAll();
+        };
+      }
       document.getElementById('cardFront').onclick = (e) => {
         if (e.target.closest('#frontAudioBar') || e.target.closest('#frontTopTools')) return;
         if (e.target.closest('#revealHintBtn') || (shouldBlurIntent && e.target.closest('#frontIntent'))) {
@@ -5753,6 +6870,9 @@
               run: () => {
                 activeSpace = 'corpus';
                 corpusMode = 'all_browse';
+                allBrowseDrill = true;
+                allBrowseDrillIds = null;
+                allBrowseDrillLabel = '单卡抽背';
                 renderAll();
                 const deck = getActiveCorpusList();
                 const idx = deck.findIndex((x) => x.id === c.id);
@@ -6309,6 +7429,10 @@
         return;
       }
       if (e.key === 'Escape') {
+        if (libDetailCardId) {
+          closeLibCardDetail();
+          return;
+        }
         if (document.getElementById('appSidebar')?.classList.contains('mob-open')) {
           closeMobSidebar();
           return;
@@ -6330,6 +7454,13 @@
         return;
       }
       if (document.querySelector('.modal-backdrop.open')) return;
+      // 详情弹窗打开中：阻止 1/2/3/Space/Arrow 误触底层闪卡打卡
+      if (libDetailCardId) {
+        if (['1', '2', '3', 'ArrowRight', 'ArrowLeft'].includes(e.key) || e.code === 'Space' || e.key === ' ') {
+          e.preventDefault();
+        }
+        return;
+      }
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
       if (e.key.toLowerCase() === 'n') {
@@ -6345,6 +7476,10 @@
 
       if (activeSpace === 'corpus') {
         const isSpaceKey = e.code === 'Space' || e.key === ' ';
+        // 浏览全库总览（非抽背态）时：按空格/数字键不应触发后台打卡，保留浏览器原生滚动与焦点回车
+        if (corpusMode === 'all_browse' && !allBrowseDrill) {
+          return;
+        }
         if (corpusMode === 'grammar') {
           if ((isSpaceKey || e.code === 'Enter') && zoomGrammarKey) {
             e.preventDefault();
