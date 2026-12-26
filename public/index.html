@@ -2661,7 +2661,7 @@
 
     .cap-modes {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 4px;
       background: var(--bg-subtle);
       padding: 4px;
@@ -2878,6 +2878,478 @@
       color: var(--warn);
       display: none;
     }
+    /* ===== 今日小结 · 断点接力台 ===== */
+    .daily-studio {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+      padding-bottom: 16px;
+    }
+    .daily-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .daily-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .daily-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .daily-card-title {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .daily-date-wrap { margin-left: auto; display: inline-flex; align-items: center; }
+    .daily-date-input {
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .relay-ignition-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warn);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .relay-ignition-head { margin-bottom: 10px; }
+    .relay-ignition-list { display: flex; flex-direction: column; gap: 10px; }
+    .relay-ignition-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+    }
+    .idea-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--accent);
+      border-color: var(--accent);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .daily-pulse { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pulse-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-sub);
+    }
+    .pulse-chip b { color: var(--primary); }
+    .daily-ai-parse { display: flex; gap: 8px; margin-bottom: 12px; }
+    .daily-ai-parse .input { flex: 1; min-width: 0; }
+    .daily-field { margin-bottom: 14px; }
+    .daily-field .field-label { margin-bottom: 6px; }
+    .daily-done-list, .daily-relay-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+    .daily-done-row, .daily-relay-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      font-size: 13px;
+    }
+    .daily-add-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .daily-add-row .input { flex: 1; min-width: 140px; }
+    .daily-add-row .native-select { flex-shrink: 0; }
+    .idea-pool { display: flex; flex-direction: column; gap: 9px; }
+    .idea-pool-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-subtle);
+    }
+    .idea-pool-row > div:nth-child(2) { flex: 1; min-width: 0; }
+    .idea-pool-title {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .idea-pool-title:hover { color: var(--accent); text-decoration: underline; }
+    .daily-timeline { display: flex; flex-direction: column; gap: 4px; }
+    .daily-timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: none;
+      cursor: pointer;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+    .daily-timeline-row:hover { background: var(--bg-subtle); }
+    .daily-timeline-row.active { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+
+    /* ===== 闪念陈列画廊 ===== */
+    .ideas-gallery-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-content: start;
+      padding-bottom: 16px;
+    }
+    .idea-dossier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .idea-dossier-card:hover, .idea-dossier-card:focus-visible {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      outline: none;
+    }
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .dossier-quote {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .relay-on-tag { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .idea-mini-track { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; border-top: 1px dashed var(--border); }
+    .mini-track-line { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .mini-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-seed { background: var(--ink); }
+    .dot-mind { background: var(--warn); }
+    .dot-trunk { background: var(--ok); }
+    .dot-action { background: var(--info); }
+    .mini-arrow { color: var(--ink-muted); font-size: 11px; }
+    .mini-track-meta { font-size: 10.5px; color: var(--ink-muted); }
+    .dossier-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .dossier-cta { font-size: 12px; font-weight: 700; color: var(--accent); }
+
+    /* ===== 灵感独立演进页 ===== */
+    .idea-evo-page {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 20px;
+      overflow-y: auto;
+    }
+    .idea-evo-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .idea-seed-banner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+    .evobanner-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .evobanner-ai { min-width: 240px; }
+    .evo-ai-body { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+
+    .evo-tree-canvas, .evo-track-canvas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .evo-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 14px;
+    }
+    .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 3px; }
+    /* 🌳 思想生长树 —— 按时间顺序的中央主干 + SVG 弧形分枝 */
+    .evo-tree-flow {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 8px 0 4px;
+    }
+    .evo-tree-flow::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, var(--ok), var(--accent));
+      border-radius: 2px;
+      opacity: 0.55;
+    }
+    .evo-tree-row {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      width: 100%;
+    }
+    .evo-tree-row.branch-trunk { justify-content: center; }
+    .evo-tree-row.branch-mind { justify-content: flex-start; }
+    .evo-tree-row.branch-action { justify-content: flex-end; }
+    .evo-tree-card {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .evo-tree-card.branch-trunk {
+      background: linear-gradient(180deg, var(--surface-alt), var(--surface));
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.10);
+    }
+    .evo-tree-row.branch-mind .evo-tree-card { max-width: calc(50% - 28px); margin: 0; }
+    .evo-tree-row.branch-action .evo-tree-card { max-width: calc(50% - 28px); margin: 0; }
+    .evo-branch-conn {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      pointer-events: none;
+      position: relative;
+      z-index: 1;
+    }
+    .evo-branch-conn.branch-mind { margin-right: 0; }
+    .evo-svg-branch.svg-mobile { display: none; }
+    .evo-ring {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--ok);
+      box-shadow: 0 0 0 4px var(--ok-soft);
+      z-index: 3;
+    }
+    .evo-tree-flow .evo-wing-empty { display: none; }
+    .evo-wing-empty { font-size: 11.5px; color: var(--ink-muted); text-align: center; padding: 14px 0; }
+    .evo-node {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .evo-node.wing-mind { border-left: 3px solid var(--warn); }
+    .evo-node.wing-action { border-left: 3px solid var(--info); }
+    .evo-node.wing-trunk { border-left: 3px solid var(--ok); }
+    .evo-node.seed-node { border-left: 3px solid var(--ink); background: var(--accent-soft); }
+    .evo-node-badge { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+    .node-pill { font-size: 10px; font-weight: 700; padding: 1.5px 7px; border-radius: 99px; color: #fff; }
+    .node-pill.node-pivot { background: var(--danger); }
+    .node-pill.node-milestone { background: var(--ok); }
+    .node-pill.node-daily { background: var(--info); }
+    .node-pill.node-stage { background: var(--ink-muted); }
+    .node-pill.node-thought { background: var(--warn); color: #3b2f00; }
+    .node-pill.node-action { background: var(--primary); }
+    .evo-node-time { font-size: 10.5px; color: var(--ink-muted); margin-bottom: 4px; }
+    .evo-node-title { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+    .evo-node-sub { font-size: 11.5px; color: var(--ink-sub); margin-bottom: 3px; }
+    .evo-node-content { font-size: 12.5px; color: var(--ink-sub); line-height: 1.55; white-space: pre-wrap; }
+    .evo-node-tools { position: absolute; top: 8px; right: 10px; display: inline-flex; gap: 4px; opacity: 0.78; }
+    .evo-node:hover .evo-node-tools { opacity: 1; }
+    .daily-map-chip { cursor: pointer; margin-top: 6px; }
+
+    .evo-horizon {
+      margin-top: 16px;
+      padding: 14px;
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      background: var(--accent-soft);
+      animation: evo-breathe 2.4s ease-in-out infinite;
+    }
+    @keyframes evo-breathe { 0%,100% { box-shadow: 0 0 0 0 rgba(175,48,41,0.0); } 50% { box-shadow: 0 0 18px 2px var(--accent-soft); } }
+
+    /* 🛤️ 远方延伸轨道 —— 带透视纵深的双轨地平线铁道 */
+    .evo-track-body { display: flex; flex-direction: column; gap: 4px; }
+    .evo-track-perspective { padding: 0 16px 4px; }
+    .evo-rail-corridor {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 14px 34px 6px;
+      background:
+        repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px 40px),
+        var(--surface);
+    }
+    .evo-rail-corridor::before,
+    .evo-rail-corridor::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      opacity: 0.5;
+    }
+    .evo-rail-corridor::before { left: 14px; background: linear-gradient(to bottom, var(--warn), transparent); }
+    .evo-rail-corridor::after { right: 14px; background: linear-gradient(to bottom, var(--info), transparent); }
+    .evo-station-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .evo-station-row .evo-node { width: 100%; max-width: 560px; }
+    .evo-station-row .evo-node.station-mind { border-left: 3px solid var(--warn); }
+    .evo-station-row .evo-node.station-action { border-left: 3px solid var(--info); }
+    .evo-station-row .evo-node.station-trunk { border-left: 3px solid var(--ok); }
+    .evo-track-start {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ok);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+    .evo-track-body .evo-wing-empty { display: none; }
+
+    @media (max-width: 719px) {
+      .evo-legend { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .evo-tree-flow { padding-left: 0; }
+      .evo-tree-flow::before { left: 18px; transform: none; }
+      .evo-tree-row { padding-left: 46px; justify-content: flex-start; }
+      .evo-tree-row.branch-trunk { justify-content: flex-start; }
+      .evo-tree-card { max-width: none; margin: 0; }
+      .evo-tree-card.branch-trunk { max-width: none; margin: 0; }
+      .evo-tree-row.branch-mind .evo-tree-card,
+      .evo-tree-row.branch-action .evo-tree-card { max-width: none; margin: 0; }
+      .evo-branch-conn { position: absolute; left: 18px; top: 12px; transform: translateX(-1px); }
+      .evo-svg-branch.svg-desktop { display: none; }
+      .evo-svg-branch.svg-mobile { display: block; }
+      .evo-rail-corridor { padding-left: 24px; padding-right: 24px; }
+      .evo-rail-corridor::before { left: 10px; }
+      .evo-rail-corridor::after { right: 10px; }
+      .evo-mode-seg { width: 100%; justify-content: center; }
+    }
+
+    .evo-composer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+    .evo-composer-types { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .node-type-btn {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+    .node-type-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .evo-composer-card .input, .evo-composer-card .textarea { width: 100%; margin-bottom: 8px; }
+    .evo-composer-opts { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .evo-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--ink-sub); cursor: pointer; }
+
+    /* ===== 响应式 ===== */
+    @media (min-width: 1180px) {
+      .ideas-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+    @media (max-width: 1179px) and (min-width: 680px) {
+      .ideas-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .daily-studio { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      /* 旧的树/轨三栏栅格布局已升级为时间轴/透视铁道布局，此处清理占位 */
+    }
+    @media (max-width: 679px) {
+      .ideas-gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+      .daily-studio { grid-template-columns: 1fr; }
+      .daily-ai-parse { flex-direction: column; }
+    }
+
   </style>
 </head>
 <body>
@@ -2934,12 +3406,23 @@
           <span class="side-badge" id="deskCntCorpus">0</span>
         </button>
 
+        <button class="side-nav-btn" data-space="daily">
+          <div class="side-nav-left">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="12 7 14 12 12 17 10 12 12 7"/><path d="M12 3v4"/></svg>
+            <div>
+              <div class="side-nav-name">今日小结</div>
+              <div class="side-nav-desc">断点接力 · 闪念轨迹</div>
+            </div>
+          </div>
+          <span class="side-badge" id="deskCntDaily">0</span>
+        </button>
+
         <button class="side-nav-btn" data-space="ideas">
           <div class="side-nav-left">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
             <div>
               <div class="side-nav-name">灵感实验室</div>
-              <div class="side-nav-desc">看板拖拽与立项孵化</div>
+              <div class="side-nav-desc">思想生长树 · 演进轨道</div>
             </div>
           </div>
           <span class="side-badge" id="deskCntIdeas">0</span>
@@ -3053,6 +3536,11 @@
           <span>语料</span>
           <span class="cnt" id="navCntCorpus">0</span>
         </button>
+        <button class="space-btn" data-space="daily">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="12 7 14 12 12 17 10 12 12 7"/><path d="M12 3v4"/></svg>
+          <span>小结</span>
+          <span class="cnt" id="navCntDaily">0</span>
+        </button>
         <button class="space-btn" data-space="ideas">
           <svg class="ico" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
           <span>灵感</span>
@@ -3131,6 +3619,7 @@
         <button type="button" class="cap-mode-btn" data-cmode="idea">技术/搞钱</button>
         <button type="button" class="cap-mode-btn" data-cmode="reflection">随想/感悟</button>
         <button type="button" class="cap-mode-btn" data-cmode="corpus">英语语料</button>
+        <button type="button" class="cap-mode-btn" data-cmode="daily">今日小结</button>
       </div>
 
       <div>
@@ -3344,10 +3833,16 @@
 
     const CAP_CONFIG = {
       auto: {
-        label: '输入任何内容（自动判别归入语料库 / 灵感库 / 随想馆）*',
+        label: '输入任何内容（自动判别归入语料库 / 今日小结 / 灵感库 / 随想馆）*',
         placeholder: '一句想掌握的英文表达、一个突发的开发/搞钱脑洞，或此刻的人际与自我反思...',
         ctxLabel: '补充背景或出处（选填）',
         chips: ['散步闪念', '四六级雅思备考', '副业构想', '晚间复盘'],
+      },
+      daily: {
+        label: '今日小结与明日断点（随手说今天做了什么、明天从哪接着干，AI 自动拆解并挂载闪念轨迹）*',
+        placeholder: '例如：今天把语料全库总览改好了，口型发音网页想清楚用单页SVG画舌位；明天打开电脑先把5个易错音的SVG画出来...',
+        ctxLabel: '小结标签（选填）',
+        chips: ['晚间收工存档', '项目推进打卡', '明日第一棒'],
       },
       idea: {
         label: '灵感原话（软件工具构想 / 痛点观察 / 变现思路）*',
@@ -3448,6 +3943,24 @@
     let ideaViewMode = localStorage.getItem('pb_idea_view') || 'kanban'; // 'kanban' | 'list'
     let showFrozenCol = false;
     let selectedIdeaId = '';
+    let selectedIdeaTreeId = ''; // 点开单条灵感的独立全屏演进页面
+    let ideaEvoVisualMode = localStorage.getItem('pb_evo_mode') || 'tree'; // 'tree' | 'track'
+
+    // Daily Summary (今日小结) State
+    let dailyItems = [];
+    function getTodayUtc8() {
+      const d = new Date(Date.now() + 8 * 3600 * 1000);
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    }
+    function shiftDateKey(dateKey, deltaDays) {
+      const [y, m, d] = String(dateKey || '').split('-').map(Number);
+      if (!y || !m || !d) return dateKey;
+      const t = new Date(Date.UTC(y, m - 1, d) + deltaDays * 86400000);
+      return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(t.getUTCDate()).padStart(2, '0')}`;
+    }
+    let selectedDailyDate = getTodayUtc8();
+    // 草稿编辑态：切换日期/保存时回读 dailyItems，避免正在打字时丢失输入
+    let dailyDraft = null; // { headline, doneItems, sparkNote, nextRelays } 尚未与 dailyItems 同步的编辑中快照
 
     let reflectionFilter = 'all';
     let reflectionSearchQuery = '';
@@ -4027,6 +4540,7 @@
       ideaItems = (res.ideas || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       reflectionItems = (res.reflections || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       reviewItems = (res.reviews || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      dailyItems = (res.dailies || []).slice().sort((a, b) => String(b.dateKey || '').localeCompare(String(a.dateKey || '')));
       if (!selectedIdeaId && ideaItems[0]) selectedIdeaId = ideaItems[0].id;
       if (!selectedReflectionId && reflectionItems[0]) selectedReflectionId = reflectionItems[0].id;
     }
@@ -4043,8 +4557,10 @@
     async function writeBootstrapSnapshot(res) {
       try {
         if (!('caches' in window)) return;
+        // 始终带上最新 dailyItems，保证离线秒开快照里的今日小结完整
+        const payload = { ...(res || {}), dailies: dailyItems };
         const cache = await caches.open(BOOT_CACHE_NAME);
-        await cache.put(BOOT_CACHE_KEY, new Response(JSON.stringify(res), { headers: { 'Content-Type': 'application/json' } }));
+        await cache.put(BOOT_CACHE_KEY, new Response(JSON.stringify(payload), { headers: { 'Content-Type': 'application/json' } }));
       } catch (_) {}
     }
 
@@ -4224,21 +4740,27 @@
       const dueCorpus = corpusCards.filter((c) => isExamSprintCard(c) && (c.status || '').includes('今日待刷')).length;
       const corpusBadge = dueCorpus || corpusCards.length;
 
+      // 今日小结角标：优先显示「昨日尚未完成的第一棒数量」，若为 0 则显示日结条数
+      const pendingRelayCount = dailyItems.reduce((n, d) => n + (d.nextRelays || []).filter((r) => !r.done).length, 0);
+      const dailyBadge = pendingRelayCount || dailyItems.length;
+
       // Update both Mobile & Desktop counters (optional-chained: the mobile bottom
       // nav has been retired, but we keep the desk badges in sync).
       const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
       setText('navCntCorpus', corpusBadge);
+      setText('navCntDaily', dailyBadge);
       setText('navCntIdeas', ideaItems.length);
       setText('navCntReflections', reflectionItems.length);
       setText('navCntReviews', reviewItems.length);
 
       setText('deskCntCorpus', corpusBadge);
+      setText('deskCntDaily', dailyBadge);
       setText('deskCntIdeas', ideaItems.length);
       setText('deskCntReflections', reflectionItems.length);
       setText('deskCntReviews', reviewItems.length);
 
       // Mobile header current-space title
-      const mobTitleMap = { corpus: 'PocketBrain · 语料', ideas: 'PocketBrain · 灵感', reflections: 'PocketBrain · 随想', reviews: 'PocketBrain · 复盘' };
+      const mobTitleMap = { corpus: 'PocketBrain · 语料', daily: 'PocketBrain · 今日小结', ideas: 'PocketBrain · 灵感', reflections: 'PocketBrain · 随想', reviews: 'PocketBrain · 复盘' };
       const mobSpaceTitle = document.getElementById('mobSpaceTitle');
       if (mobSpaceTitle) mobSpaceTitle.textContent = mobTitleMap[activeSpace] || 'PocketBrain';
 
@@ -4263,6 +4785,7 @@
       renderSubNav();
 
       if (activeSpace === 'corpus') renderCorpusWorkspace();
+      else if (activeSpace === 'daily') renderDailyWorkspace();
       else if (activeSpace === 'ideas') renderIdeasWorkspace();
       else if (activeSpace === 'reflections') renderReflectionsWorkspace();
       else renderReviewsWorkspace();
@@ -4301,27 +4824,57 @@
           localStorage.setItem('pb_drawer', corpusDrawerOpen ? '1' : '0');
           renderAll();
         };
-      } else if (activeSpace === 'ideas') {
-        titleEl.textContent = '灵感与商业孵化实验室';
-        subEl.textContent = '在看板中直接拖拽卡片即可推进立项状态，自动留痕至月度复盘漏斗';
+      } else if (activeSpace === 'daily') {
+        const target = dailyItems.find((d) => d.dateKey === selectedDailyDate);
+        titleEl.textContent = '今日小结 · 断点接力台';
+        subEl.textContent = `${selectedDailyDate} · 已完成 ${target && target.doneItems ? target.doneItems.length : 0} 项 · 明日接力 ${target && target.nextRelays ? target.nextRelays.length : 0} 项`;
         actEl.innerHTML = `
-          <button class="btn ${showFrozenCol ? 'btn-primary' : ''}" id="deskToggleFrozenBtn" style="${ideaViewMode === 'kanban' ? '' : 'display:none;'}">
-            <span>${showFrozenCol ? '隐藏冷冻库' : '显示冷冻库'}</span>
+          <button class="btn" id="deskDailyCaptureBtn">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>记一笔小结</span>
           </button>
-          <div style="display:inline-flex;background:var(--bg-subtle);padding:3px;border-radius:8px;border:1px solid var(--border);">
-            <button class="btn ${ideaViewMode === 'kanban' ? 'btn-primary' : 'btn-ghost'}" style="height:28px;border:none;" data-iview="kanban">四栏看板</button>
-            <button class="btn ${ideaViewMode === 'list' ? 'btn-primary' : 'btn-ghost'}" style="height:28px;border:none;" data-iview="list">双列卡片</button>
-          </div>
         `;
-        const fzBtn = document.getElementById('deskToggleFrozenBtn');
-        if (fzBtn) fzBtn.onclick = () => { showFrozenCol = !showFrozenCol; renderAll(); };
-        actEl.querySelectorAll('[data-iview]').forEach((b) => {
-          b.onclick = () => {
-            ideaViewMode = b.dataset.iview;
-            localStorage.setItem('pb_idea_view', ideaViewMode);
-            renderAll();
-          };
-        });
+        document.getElementById('deskDailyCaptureBtn').onclick = () => openCaptureSheet('daily');
+      } else if (activeSpace === 'ideas') {
+        if (selectedIdeaTreeId) {
+          const cur = ideaItems.find((x) => x.id === selectedIdeaTreeId);
+          if (!cur) { selectedIdeaTreeId = ''; }
+          titleEl.textContent = cur ? cur.title : '灵感演进页';
+          subEl.textContent = cur ? `${cleanLabel(cur.status)} · ${cur.track} · 评分 ${cur.score ? cur.score.toFixed(1) : '-'}` : '';
+          actEl.innerHTML = `
+            <button class="btn" id="deskBackGalleryBtn">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              <span>返回全部闪念</span>
+            </button>
+            <div style="display:inline-flex;background:var(--bg-subtle);padding:3px;border-radius:8px;border:1px solid var(--border);">
+              <button class="btn ${ideaEvoVisualMode === 'tree' ? 'btn-primary' : 'btn-ghost'}" style="height:28px;border:none;" data-evomode="tree">🌳 生长树</button>
+              <button class="btn ${ideaEvoVisualMode === 'track' ? 'btn-primary' : 'btn-ghost'}" style="height:28px;border:none;" data-evomode="track">🛤️ 延伸轨道</button>
+            </div>
+          `;
+          document.getElementById('deskBackGalleryBtn').onclick = () => { selectedIdeaTreeId = ''; renderAll(); };
+          actEl.querySelectorAll('[data-evomode]').forEach((b) => {
+            b.onclick = () => {
+              ideaEvoVisualMode = b.dataset.evomode;
+              localStorage.setItem('pb_evo_mode', ideaEvoVisualMode);
+              renderAll();
+            };
+          });
+        } else {
+          const frozenCnt = ideaItems.filter((x) => x.status === '🧊 冷冻库').length;
+          titleEl.textContent = '闪念与思想孵化画廊';
+          subEl.textContent = `共 ${ideaItems.length} 个闪念种子 · 点开任一卡片进入独立「思想生长树 / 远方延伸轨道」`;
+          actEl.innerHTML = `
+            <button class="btn ${showFrozenCol ? 'btn-primary' : ''}" id="deskToggleFrozenBtn">
+              <span>${showFrozenCol ? '隐藏冷冻归档' : `显示冷冻归档 (${frozenCnt})`}</span>
+            </button>
+            <button class="btn btn-primary" id="deskNewIdeaBtn">
+              <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>新建闪念</span>
+            </button>
+          `;
+          document.getElementById('deskToggleFrozenBtn').onclick = () => { showFrozenCol = !showFrozenCol; renderAll(); };
+          document.getElementById('deskNewIdeaBtn').onclick = () => openCaptureSheet('idea');
+        }
       } else if (activeSpace === 'reflections') {
         const starCnt = reflectionItems.filter((r) => r.starred).length;
         titleEl.textContent = '随想与人生复盘馆';
@@ -4392,7 +4945,29 @@
             }
           };
         });
+      } else if (activeSpace === 'daily') {
+        const todayStr = getTodayUtc8();
+        const yesterdayStr = shiftDateKey(todayStr, -1);
+        const recentDates = dailyItems
+          .map((d) => d.dateKey)
+          .filter((k) => k && k !== todayStr && k !== yesterdayStr)
+          .slice(0, 6);
+        const pillDates = [todayStr, yesterdayStr, ...recentDates].filter((v, i, a) => a.indexOf(v) === i);
+        bar.innerHTML =
+          pillDates
+            .map((k) => {
+              const label = k === todayStr ? `今天 (${k})` : k === yesterdayStr ? `昨天 (${k})` : `${k.slice(5).replace('-', '/')}`;
+              return `<button class="tab-pill ${selectedDailyDate === k ? 'active' : ''}" data-ddate="${k}"><span>${label}</span></button>`;
+            })
+            .join('') +
+          `<span class="daily-date-wrap"><input type="date" class="daily-date-input" id="dailyDatePicker" value="${selectedDailyDate}" /></span>`;
+        bar.querySelectorAll('[data-ddate]').forEach((btn) => {
+          btn.onclick = () => { selectedDailyDate = btn.dataset.ddate; dailyDraft = null; renderAll(); };
+        });
+        const picker = document.getElementById('dailyDatePicker');
+        if (picker) picker.onchange = () => { selectedDailyDate = picker.value || getTodayUtc8(); dailyDraft = null; renderAll(); };
       } else if (activeSpace === 'ideas') {
+        if (selectedIdeaTreeId) { bar.innerHTML = ''; return; }
         const tabs = [
           { id: 'all', label: '全部灵感' },
           { id: 'active', label: '实操推进中' },
@@ -6052,264 +6627,930 @@
 
     function renderIdeasWorkspace() {
       const ws = document.getElementById('workspaceArea');
-      const list = getFilteredIdeas();
+
+      // 点开单条灵感：第二层独立全屏演进页面
+      if (selectedIdeaTreeId) {
+        const idea = ideaItems.find((x) => x.id === selectedIdeaTreeId);
+        if (!idea) { selectedIdeaTreeId = ''; renderIdeasWorkspace(); return; }
+        renderIdeaEvolutionPage(ws, idea);
+        return;
+      }
+
+      // 第一层：闪念陈列画廊
+      let list = ideaItems.slice();
+      if (!showFrozenCol) list = list.filter((x) => x.status !== '🧊 冷冻库');
+      if (ideaFilter === 'active') list = list.filter((x) => ['🔍 验证中', '🚀 实操推进'].includes(x.status));
+      else if (ideaFilter === 'tech') list = list.filter((x) => x.track.includes('技术'));
+      else if (ideaFilter === 'money') list = list.filter((x) => x.track.includes('搞钱'));
+      else if (ideaFilter === 'ai') list = list.filter((x) => x.track.includes('AI') || x.track.includes('效率'));
+      list.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.createdAt || 0) - (a.createdAt || 0));
 
       if (!list.length) {
         ws.innerHTML = `
           <div class="empty-state">
-            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;">灵感与商业孵化实验室</div>
-            <div style="font-size:13px;color:var(--ink-sub);max-width:320px;line-height:1.6;">
-              记录任何软件开发点子、痛点观察或变现思路。系统将进行客观可行性评分、风险预警并拆出 48 小时最小验证动作。
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;">闪念与思想孵化画廊</div>
+            <div style="font-size:13px;color:var(--ink-sub);max-width:360px;line-height:1.6;margin-top:4px;">
+              还没有闪念种子。点右上角「新建闪念」记录任何软件构想、痛点观察或变现思路。
             </div>
           </div>`;
         return;
       }
 
-      // Desktop Kanban Board + Right Detail Inspector
-      if (isDesktopViewport() && ideaViewMode === 'kanban') {
-        const cols = showFrozenCol ? [...KANBAN_MAIN_COLS, '🧊 冷冻库'] : KANBAN_MAIN_COLS;
-        const selected = list.find((x) => x.id === selectedIdeaId) || ideaItems.find((x) => x.id === selectedIdeaId) || list[0];
-        if (selected) selectedIdeaId = selected.id;
+      const statusColor = (st) => {
+        if (st === '🧊 冷冻库') return 'tag-neutral';
+        if (st === '💰 已落地') return 'tag-p3';
+        if (st === '🚀 实操推进') return 'tag-p1';
+        if (st === '🔍 验证中') return 'tag-p2';
+        return 'tag-neutral';
+      };
 
-        ws.innerHTML = `
-          <div class="ideas-studio">
-            <div class="kanban-board" style="grid-template-columns: repeat(${cols.length}, minmax(195px, 1fr));">
-              ${cols.map((st) => {
-                const colItems = list.filter((it) => it.status === st);
-                return `
-                <div class="kanban-col" data-kcol="${st}">
-                  <div class="kanban-col-head">
-                    <span>${cleanLabel(st)}</span>
-                    <span class="tag tag-neutral">${colItems.length}</span>
-                  </div>
-                  <div class="kanban-cards">
-                    ${colItems.map((it) => {
-                      const scoreCls = it.score >= 8 ? 'tag-p3' : it.score >= 6.5 ? 'tag-p1' : 'tag-neutral';
-                      return `
-                      <div class="k-card ${selected && selected.id === it.id ? 'selected' : ''}" draggable="true" data-kid="${it.id}">
-                        <div class="badge-row">
-                          <span class="tag ${scoreCls}">${it.score ? it.score.toFixed(1) : '-'} 分</span>
-                          <span style="font-size:10.5px;color:var(--ink-muted);">${escapeHtml(cleanLabel(it.track))}</span>
-                        </div>
-                        <div style="font-family:var(--font-display);font-size:14.5px;font-weight:700;line-height:1.35;">${escapeHtml(it.title)}</div>
-                        <div style="font-size:12px;color:var(--ink-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;">${escapeHtml(it.raw)}</div>
-                        ${it.notes ? `<div style="font-size:11px;color:var(--ok);font-weight:600;">✓ 已有推进记录</div>` : ''}
-                      </div>`;
-                    }).join('')}
-                  </div>
-                </div>`;
-              }).join('')}
+      ws.innerHTML = `<div class="ideas-gallery-grid">${list.map((it) => {
+        const nodes = buildIdeaEvolutionNodes(it).filter((n) => !n.isLegacyNotes || n.content);
+        const cnt = ideaNodeCount(it);
+        const updatedMmd = it.updatedAt ? formatDate(it.updatedAt).split(' ')[0] : '';
+        const relayActive = ideaRelayActive(it);
+        return `
+        <article class="idea-dossier-card" data-dossier="${escapeHtml(it.id)}" tabindex="0">
+          <div class="badge-row">
+            <div class="badges-left">
+              <span class="tag ${statusColor(it.status)}">${escapeHtml(cleanLabel(it.status))}</span>
+              <span class="tag tag-neutral">${escapeHtml(cleanLabel(it.track))}</span>
+              <span class="tag tag-neutral">${it.score ? it.score.toFixed(1) : '-'} 分</span>
+              ${relayActive ? `<span class="tag relay-on-tag">🎯 今日接力中</span>` : ''}
             </div>
-
-            ${selected ? `
-            <aside class="idea-inspector">
-              <div class="badge-row">
-                <div class="badges-left">
-                  <span class="tag tag-p3">评分 ${selected.score ? selected.score.toFixed(1) : '-'}</span>
-                  <span class="tag tag-neutral">${escapeHtml(cleanLabel(selected.track))}</span>
-                </div>
-                <span style="font-size:11px;color:var(--ink-muted);">${formatDate(selected.createdAt)}</span>
-              </div>
-
-              <div class="card-headline" style="font-size:20px;">${escapeHtml(selected.title)}</div>
-              <div class="quote-block">${escapeHtml(selected.raw)}</div>
-              ${renderImageThumbsHtml(selected.images)}
-
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span style="font-size:12px;font-weight:600;color:var(--ink-sub);">当前孵化阶段</span>
-                <select class="native-select" id="inspIdeaStatus">
-                  ${IDEA_STATUSES.map((st) => `<option value="${st}" ${selected.status === st ? 'selected' : ''}>${cleanLabel(st)}</option>`).join('')}
-                </select>
-              </div>
-
-              ${selected.critique ? `
-                <div class="sec-block">
-                  <div class="sec-head"><span class="sec-title">可行性与风险评估</span></div>
-                  <div class="sec-content">${escapeHtml(selected.critique)}</div>
-                </div>` : ''}
-
-              ${selected.mvpAction ? `
-                <div class="callout callout-ok">
-                  <div style="font-weight:700;font-size:11.5px;margin-bottom:3px;color:var(--ok);">48 小时最小验证行动（MVP）</div>
-                  <div>${escapeHtml(selected.mvpAction)}</div>
-                </div>` : ''}
-
-              <div>
-                <label class="field-label">项目推进实战笔记（直接编辑保存）</label>
-                <textarea class="textarea" id="inspIdeaNotes" style="min-height:84px;" placeholder="记录市场验证数据、小红书咨询反馈或开发进展...">${escapeHtml(selected.notes || '')}</textarea>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px;flex-wrap:wrap;">
-                  <div style="display:flex;gap:6px;">
-                    <button class="btn" style="height:30px;" id="inspIdeaEditBtn">编辑与纠偏</button>
-                    <button class="btn" style="color:var(--danger);height:30px;" id="inspIdeaDelBtn">删除</button>
-                  </div>
-                  <button class="btn btn-primary" style="height:30px;" id="inspSaveNotesBtn">保存进展笔记</button>
-                </div>
-              </div>
-
-              ${(selected.stageHistory || []).length ? `
-                <div style="border-top:1px solid var(--border);padding-top:10px;font-size:11.5px;color:var(--ink-muted);">
-                  <div style="font-weight:700;margin-bottom:4px;">状态流转留痕</div>
-                  ${selected.stageHistory.map((h) => `<div>• [${escapeHtml(h.at || '')}] ${escapeHtml(cleanLabel(h.from || '创建'))} ➔ ${escapeHtml(cleanLabel(h.to))}</div>`).join('')}
-                </div>` : ''}
-            </aside>` : ''}
           </div>
-        `;
-
-        // Drag & Drop Wiring
-        wireImageThumbs(ws);
-        let draggedIdeaId = null;
-        ws.querySelectorAll('.k-card').forEach((cardEl) => {
-          cardEl.onclick = () => {
-            selectedIdeaId = cardEl.dataset.kid;
-            renderIdeasWorkspace();
-          };
-          cardEl.ondragstart = (e) => {
-            draggedIdeaId = cardEl.dataset.kid;
-            e.dataTransfer.effectAllowed = 'move';
-          };
-        });
-
-        ws.querySelectorAll('.kanban-col').forEach((colEl) => {
-          colEl.ondragover = (e) => {
-            e.preventDefault();
-            colEl.classList.add('drag-over');
-          };
-          colEl.ondragleave = () => colEl.classList.remove('drag-over');
-          colEl.ondrop = (e) => {
-            e.preventDefault();
-            colEl.classList.remove('drag-over');
-            if (draggedIdeaId) {
-              optimisticMoveIdeaStatus(draggedIdeaId, colEl.dataset.kcol);
-              draggedIdeaId = null;
-            }
-          };
-        });
-
-        const inspSel = document.getElementById('inspIdeaStatus');
-        if (inspSel && selected) {
-          inspSel.onchange = () => optimisticMoveIdeaStatus(selected.id, inspSel.value);
-        }
-        const inspSave = document.getElementById('inspSaveNotesBtn');
-        if (inspSave && selected) {
-          inspSave.onclick = async () => {
-            const notes = document.getElementById('inspIdeaNotes').value.trim();
-            inspSave.disabled = true;
-            try {
-              const res = await apiJson(`/api/ideas/${selected.id}/update`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ notes }),
-              });
-              if (!res.ok) throw new Error(res.message);
-              const idx = ideaItems.findIndex((x) => x.id === selected.id);
-              if (idx >= 0) ideaItems[idx] = res.item;
-              showToast('推进进展笔记已保存');
-            } catch (err) { showToast(err.message); } finally { inspSave.disabled = false; }
-          };
-        }
-        const inspEdit = document.getElementById('inspIdeaEditBtn');
-        if (inspEdit && selected) {
-          inspEdit.onclick = () => openEditModal('idea', selected);
-        }
-        const inspDel = document.getElementById('inspIdeaDelBtn');
-        if (inspDel && selected) {
-          inspDel.onclick = async () => {
-            if (!confirm('确定删除这条灵感记录？')) return;
-            await apiJson(`/api/ideas/${selected.id}`, { method: 'DELETE' });
-            ideaItems = ideaItems.filter((x) => x.id !== selected.id);
-            selectedIdeaId = ideaItems[0]?.id || '';
-            renderAll();
-          };
-        }
-        return;
-      }
-
-      // Mobile Feed OR Desktop 2-Column Grid Feed
-      const listCls = isDesktopViewport() ? 'ideas-grid-feed' : 'feed-list';
-      ws.innerHTML = `<div class="${listCls}">${list
-        .map((it) => {
-          const scoreCls = it.score >= 8 ? 'tag-p3' : it.score >= 6.5 ? 'tag-p1' : 'tag-neutral';
-          return `
-          <article class="paper-card">
-            <div class="badge-row">
-              <div class="badges-left">
-                <span class="tag ${scoreCls}">评分 ${it.score ? it.score.toFixed(1) : '-'}</span>
-                <span class="tag tag-neutral">${escapeHtml(cleanLabel(it.track))}</span>
-                ${it.context ? `<span class="tag tag-neutral">${escapeHtml(it.context)}</span>` : ''}
-              </div>
-              <span style="font-size:11px;color:var(--ink-muted);">${formatDate(it.createdAt)}</span>
+          <div class="dossier-title">${escapeHtml(it.title)}</div>
+          <div class="dossier-quote">${escapeHtml(it.raw)}</div>
+          <div class="idea-mini-track">
+            <div class="mini-track-line">
+              ${nodes.map((n) => `${n.kind === 'seed' ? `<span class="mini-dot dot-seed"></span>` : n.branch === 'mind' ? `<span class="mini-dot dot-mind"></span>` : n.branch === 'trunk' ? `<span class="mini-dot dot-trunk"></span>` : `<span class="mini-dot dot-action"></span>`}`).join('')}
+              <span class="mini-arrow">⟶</span>
             </div>
-
-            <div class="card-headline">${escapeHtml(it.title)}</div>
-            <div class="quote-block">${escapeHtml(it.raw)}</div>
-            ${renderImageThumbsHtml(it.images)}
-
-            ${it.audios?.length ? `<div><button class="btn" style="height:28px;font-size:11.5px;" data-play-idea="${it.id}">播放语音备忘</button></div>` : ''}
-
-            ${it.critique ? `
-              <div class="sec-block">
-                <div class="sec-head"><span class="sec-title">可行性与风险评估</span></div>
-                <div class="sec-content">${escapeHtml(it.critique)}</div>
-              </div>` : ''}
-
-            ${it.mvpAction ? `
-              <div class="callout callout-ok">
-                <div style="font-weight:700;font-size:11.5px;margin-bottom:3px;color:var(--ok);">48 小时最小验证行动（MVP）</div>
-                <div>${escapeHtml(it.mvpAction)}</div>
-              </div>` : ''}
-
-            ${it.notes ? `
-              <div class="sec-block">
-                <div class="sec-head"><span class="sec-title">项目推进记录</span></div>
-                <div class="sec-content">${escapeHtml(it.notes)}</div>
-              </div>` : ''}
-
-            <div class="card-footer">
-              <select class="native-select" data-idea-status="${it.id}">
-                ${IDEA_STATUSES.map((st) => `<option value="${st}" ${it.status === st ? 'selected' : ''}>${cleanLabel(st)}</option>`).join('')}
-              </select>
-              <div style="display:flex;gap:6px;">
-                <button class="btn" style="height:28px;font-size:11.5px;" data-idea-edit="${it.id}">编辑</button>
-                <button class="btn" style="height:28px;font-size:11.5px;" data-idea-note="${it.id}">记进展</button>
-                <button class="btn" style="height:28px;font-size:11.5px;color:var(--danger);" data-idea-del="${it.id}">删除</button>
-              </div>
+            <span class="mini-track-meta">共 ${cnt} 个演进节点${updatedMmd ? ` · 更新于 ${updatedMmd}` : ''}</span>
+          </div>
+          <div class="dossier-footer">
+            <span class="dossier-cta">进入思想生长树 →</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn" style="height:26px;font-size:11px;padding:0 8px;" data-idea-card-relay="${escapeHtml(it.id)}">设为明日第一棒</button>
+              <button type="button" class="btn" style="height:26px;font-size:11px;padding:0 8px;" data-idea-card-edit="${escapeHtml(it.id)}">编辑</button>
             </div>
-          </article>`;
-        })
-        .join('')}</div>`;
+          </div>
+        </article>`;
+      }).join('')}</div>`;
 
-      wireImageThumbs(ws);
-      ws.querySelectorAll('[data-play-idea]').forEach((btn) => {
-        btn.onclick = () => { const f = ideaItems.find((x) => x.id === btn.dataset.playIdea); if (f) playAttachmentOrTts(f); };
-      });
-      ws.querySelectorAll('[data-idea-status]').forEach((sel) => {
-        sel.onchange = () => optimisticMoveIdeaStatus(sel.dataset.ideaStatus, sel.value);
-      });
-      ws.querySelectorAll('[data-idea-edit]').forEach((btn) => {
-        btn.onclick = () => {
-          const f = ideaItems.find((x) => x.id === btn.dataset.ideaEdit);
-          if (f) openEditModal('idea', f);
-        };
-      });
-      ws.querySelectorAll('[data-idea-note]').forEach((btn) => {
-        btn.onclick = () => {
-          const f = ideaItems.find((x) => x.id === btn.dataset.ideaNote);
-          if (!f) return;
-          editingIdeaId = f.id;
-          document.getElementById('inpIdeaNote').value = f.notes || '';
-          document.getElementById('noteModal').classList.add('open');
-        };
-      });
-      ws.querySelectorAll('[data-idea-del]').forEach((btn) => {
-        btn.onclick = async () => {
-          if (!confirm('确定删除这条灵感记录？')) return;
-          await apiJson(`/api/ideas/${btn.dataset.ideaDel}`, { method: 'DELETE' });
-          ideaItems = ideaItems.filter((x) => x.id !== btn.dataset.ideaDel);
+      ws.querySelectorAll('.idea-dossier-card').forEach((card) => {
+        card.onclick = (e) => {
+          if (e.target.closest('button')) return;
+          selectedIdeaTreeId = card.dataset.dossier;
           renderAll();
         };
+        card.onkeydown = (e) => { if (e.key === 'Enter') { selectedIdeaTreeId = card.dataset.dossier; renderAll(); } };
+      });
+      ws.querySelectorAll('[data-idea-card-relay]').forEach((btn) => {
+        btn.onclick = (e) => { e.stopPropagation(); setIdeaAsTomorrowRelay(btn.dataset.ideaCardRelay).then(() => { renderAll(); }); };
+      });
+      ws.querySelectorAll('[data-idea-card-edit]').forEach((btn) => {
+        btn.onclick = (e) => { e.stopPropagation(); const f = ideaItems.find((x) => x.id === btn.dataset.ideaCardEdit); if (f) openEditModal('idea', f); };
       });
     }
 
+    function renderIdeaEvolutionPage(ws, idea) {
+      const nodes = buildIdeaEvolutionNodes(idea);
+      const horizon = ideaNextHorizon(idea);
+      const isTree = ideaEvoVisualMode === 'tree';
+      const horizonHtml = horizon ? `
+        <div class="evo-horizon" id="evoHorizon">
+          <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.5px;">🎯 远方下一站 · 接力灯塔${horizon.isDefault ? '（48h MVP 默认指引）' : ''}</div>
+          <div style="font-size:13.5px;font-weight:600;line-height:1.5;margin:4px 0 10px;">${escapeHtml(horizon.text)}</div>
+          ${horizon.fromDate ? `<div style="font-size:10.5px;color:var(--ink-muted);margin-bottom:10px;">来自 ${horizon.fromDate} 存档 · 未完成</div>` : ''}
+          <button type="button" class="btn btn-primary" id="evoHorizonDoneBtn" style="height:28px;font-size:11.5px;">✓ 已完成此步，化为实操枝干</button>
+        </div>` : '';
+
+      const nodeBadge = (n) => {
+        if (n.kind === 'seed') return { label: '', cls: 'dot-seed' };
+        if (n.kind === 'pivot') return { label: '方向拐点', cls: 'node-pivot' };
+        if (n.kind === 'milestone') return { label: '关键里程碑', cls: 'node-milestone' };
+        if (n.kind === 'daily_relay') return { label: '日结映射', cls: 'node-daily' };
+        if (n.kind === 'stage') return { label: '阶段跃迁', cls: 'node-stage' };
+        if (n.kind === 'thought') return { label: '思维深化', cls: 'node-thought' };
+        return { label: '实操推进', cls: 'node-action' };
+      };
+
+      const nodeCard = (n) => {
+        const b = nodeBadge(n);
+        const fromDaily = n.dailyDate || (n.kind === 'daily_relay' ? '' : '');
+        const branchCls = n.branch === 'mind' ? 'wing-mind' : n.branch === 'trunk' ? 'wing-trunk' : 'wing-action';
+        const stationCls = n.branch === 'mind' ? 'station-mind' : n.branch === 'trunk' ? 'station-trunk' : 'station-action';
+        return `
+          <div class="evo-node ${n.kind === 'seed' ? 'seed-node' : ''} ${branchCls} ${stationCls}" data-nodeid="${escapeHtml(n.id)}">
+            <div class="evo-node-badge"><span class="node-pill ${b.cls}">${b.label ? escapeHtml(b.label) : '🌱'}</span>${n.statusTo ? `<span class="tag tag-neutral">→ ${escapeHtml(cleanLabel(n.statusTo))}</span>` : ''}</div>
+            <div class="evo-node-time">${escapeHtml(n.at || '')}${n.isLegacyNotes ? ' · 旧笔记兼容' : ''}</div>
+            ${n.title ? `<div class="evo-node-title">${escapeHtml(n.title)}</div>` : ''}
+            ${n.sub ? `<div class="evo-node-sub">${escapeHtml(n.sub)}</div>` : ''}
+            <div class="evo-node-content">${escapeHtml(n.content || '')}</div>
+            ${fromDaily ? `<button type="button" class="chip daily-map-chip" data-daily-map="${fromDaily}">📌 来自 ${fromDaily} 今日小结 ↗</button>` : ''}
+            ${(n.kind !== 'seed' && n.kind !== 'stage' && n.id !== 'legacy_notes') ? `<div class="evo-node-tools"><button type="button" class="text-btn" data-node-edit="${escapeHtml(n.id)}">编辑</button><button type="button" class="text-btn" data-node-del="${escapeHtml(n.id)}" style="color:var(--danger);">删除</button></div>` : ''}
+          </div>`;
+      };
+
+      // 生长树按时间顺序逐行渲染：中央主干(trunk) + 左(脑)右(手)弧形分枝
+      // 桌面端：mind 卡片在左、SVG 从右脊柱弧形连到左卡片；action 卡片在右、SVG 从左脊柱连到右卡片。
+      // 手机端：仅用 spine左→card右 的通用小弧(.svg-mobile)。
+      const branchSvg = (desktopD, desktopCx, color) => `
+        <svg class="evo-svg-branch svg-desktop" viewBox="0 0 56 36" style="width:56px;height:36px;flex:0 0 auto;"><path d="${desktopD}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/><circle cx="${desktopCx}" cy="28" r="4" fill="${color}"/></svg>
+        <svg class="evo-svg-branch svg-mobile" viewBox="0 0 56 36" style="width:44px;height:36px;flex:0 0 auto;"><path d="M0,28 C22,28 32,10 54,10" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/><circle cx="3" cy="28" r="4" fill="${color}"/></svg>`;
+      const treeRows = nodes.map((n) => {
+        if (n.branch === 'trunk') {
+          return `
+            <div class="evo-tree-row branch-trunk">
+              <div class="evo-tree-card branch-trunk">
+                <span class="evo-ring"></span>
+                ${nodeCard(n)}
+              </div>
+            </div>`;
+        }
+        if (n.branch === 'mind') {
+          return `
+            <div class="evo-tree-row branch-mind">
+              <div class="evo-tree-card branch-mind">${nodeCard(n)}</div>
+              <div class="evo-branch-conn branch-mind">${branchSvg('M56,28 C34,28 24,10 2,10', '53', 'var(--warn)')}</div>
+            </div>`;
+        }
+        return `
+          <div class="evo-tree-row branch-action">
+            <div class="evo-branch-conn branch-action">${branchSvg('M0,28 C22,28 32,10 54,10', '3', 'var(--info)')}</div>
+            <div class="evo-tree-card branch-action">${nodeCard(n)}</div>
+          </div>`;
+      }).join('');
+
+      // 延伸轨道按时间倒序逐站渲染（最新站 → 最底部起点发车站）
+      const trackStationLabel = (n, idx, total) => {
+        const K = total - idx;
+        const kind = n.branch === 'mind' ? '思想轨' : n.branch === 'trunk' ? '里程碑站台' : '实操轨';
+        return `第 ${K} 站 · ${kind}`;
+      };
+      const trackRows = nodes.map((n, idx) => {
+        const label = trackStationLabel(n, idx, nodes.length);
+        const isTrunk = n.branch === 'trunk';
+        const stationTag = `<span class="tag ${isTrunk ? 'tag-p3' : n.branch === 'mind' ? 'tag-p1' : 'tag-p2'}" style="font-size:10px;">${label}</span>`;
+        return `
+          <div class="evo-station-row ${isTrunk ? 'row-trunk' : n.branch === 'mind' ? 'row-mind' : 'row-action'}">
+            ${stationTag}
+            ${nodeCard(n)}
+          </div>`;
+      }).reverse().join('');
+
+      const composerDefaultChecked = false;
+
+      ws.innerHTML = `
+        <div class="idea-evo-page">
+          <div class="idea-evo-topbar">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+              <button class="btn" id="evoBackBtn">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span>返回全部闪念</span>
+              </button>
+              <select class="native-select" id="evoStatusSel">
+                ${IDEA_STATUSES.map((st) => `<option value="${st}" ${idea.status === st ? 'selected' : ''}>${escapeHtml(cleanLabel(st))}</option>`).join('')}
+              </select>
+              <span class="tag tag-neutral">${escapeHtml(cleanLabel(idea.track))}</span>
+              <span class="tag tag-neutral">${idea.score ? idea.score.toFixed(1) : '-'} 分</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div class="evo-mode-seg" style="display:inline-flex;background:var(--bg-subtle);padding:3px;border-radius:8px;border:1px solid var(--border);">
+                <button class="btn ${isTree ? 'btn-primary' : 'btn-ghost'}" style="height:28px;border:none;" data-evomode="tree">🌳 生长树</button>
+                <button class="btn ${!isTree ? 'btn-primary' : 'btn-ghost'}" style="height:28px;border:none;" data-evomode="track">🛤️ 延伸轨道</button>
+              </div>
+              <button class="btn" id="evoRelayBtn">⚡ 设为明日第一棒</button>
+              <button class="btn" id="evoEditBtn">编辑原信息</button>
+              <button class="btn" id="evoDelBtn" style="color:var(--danger);">删除</button>
+            </div>
+          </div>
+
+          <div class="idea-seed-banner">
+            <div style="flex:1;min-width:0;">
+              <div class="evobanner-title">${escapeHtml(idea.title)}</div>
+              <div class="quote-block" style="font-size:14px;">${escapeHtml(idea.raw)}</div>
+              ${renderImageThumbsHtml(idea.images)}
+              ${idea.audios?.length ? `<button type="button" class="btn" style="height:26px;font-size:11px;margin-top:6px;" data-play-idea="${idea.id}">播放语音备忘</button>` : ''}
+            </div>
+            <div class="evobanner-ai">
+              <button type="button" class="text-btn" id="evoAiToggle">展开 AI 可行性评估与 48h MVP ▾</button>
+              <div class="evo-ai-body" id="evoAiBody" style="display:none;">
+                ${idea.critique ? `<div class="sec-block"><div class="sec-head"><span class="sec-title">可行性评估</span></div><div class="sec-content">${escapeHtml(idea.critique)}</div></div>` : ''}
+                ${idea.mvpAction ? `<div class="callout callout-ok"><div style="font-weight:700;font-size:11.5px;color:var(--ok);margin-bottom:3px;">48 小时最小验证行动</div><div>${escapeHtml(idea.mvpAction)}</div></div>` : ''}
+              </div>
+            </div>
+          </div>
+
+          ${isTree ? `
+            <div class="evo-tree-canvas">
+              <div class="evo-legend">
+                <span class="legend-l"><span class="legend-dot dot-mind"></span>💭 思维变化 · 方向拐点</span>
+                <span class="legend-c">🌱 中央主干 · 初心与里程碑</span>
+                <span class="legend-r"><span class="legend-dot dot-action"></span>🛠️ 实操推进 · 日结映射 · 阶段跃迁</span>
+              </div>
+              <div class="evo-tree-flow">
+                ${treeRows}
+              </div>
+              ${horizonHtml}
+            </div>` : `
+            <div class="evo-track-canvas">
+              <div class="evo-track-perspective">
+                <svg viewBox="0 0 640 110" style="width:100%;max-height:110px;display:block;margin:0 auto;" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <radialGradient id="evoBeaconGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="var(--accent-soft)"></stop>
+                      <stop offset="100%" stop-color="rgba(0,0,0,0)"></stop>
+                    </radialGradient>
+                    <linearGradient id="evoRailL" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="var(--warn)"></stop>
+                      <stop offset="100%" stop-color="var(--border-strong)"></stop>
+                    </linearGradient>
+                    <linearGradient id="evoRailR" x1="1" y1="0" x2="0" y2="0">
+                      <stop offset="0%" stop-color="var(--info)"></stop>
+                      <stop offset="100%" stop-color="var(--border-strong)"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="320" cy="16" r="26" fill="url(#evoBeaconGlow)"></circle>
+                  <circle cx="320" cy="16" r="4.5" fill="var(--accent)"></circle>
+                  <line x1="306" y1="20" x2="120" y2="108" stroke="var(--border-strong)" stroke-width="2.5"></line>
+                  <line x1="306" y1="20" x2="120" y2="108" stroke="url(#evoRailL)" stroke-width="2.5" stroke-dasharray="3 5" opacity="0.65"></line>
+                  <line x1="334" y1="20" x2="520" y2="108" stroke="var(--border-strong)" stroke-width="2.5"></line>
+                  <line x1="334" y1="20" x2="520" y2="108" stroke="url(#evoRailR)" stroke-width="2.5" stroke-dasharray="3 5" opacity="0.65"></line>
+                  <line x1="291" y1="26" x2="349" y2="26" stroke="var(--border-strong)" stroke-width="1.2" opacity="0.45"></line>
+                  <line x1="270" y1="35" x2="370" y2="35" stroke="var(--border-strong)" stroke-width="1.5" opacity="0.58"></line>
+                  <line x1="243" y1="47" x2="397" y2="47" stroke="var(--border-strong)" stroke-width="1.8" opacity="0.7"></line>
+                  <line x1="210" y1="62" x2="430" y2="62" stroke="var(--border-strong)" stroke-width="2.2" opacity="0.82"></line>
+                  <line x1="168" y1="81" x2="472" y2="81" stroke="var(--border-strong)" stroke-width="2.6" opacity="0.92"></line>
+                  <line x1="120" y1="103" x2="520" y2="103" stroke="var(--border-strong)" stroke-width="3"></line>
+                </svg>
+              </div>
+              ${horizonHtml}
+              <div class="evo-rail-corridor">
+                ${trackRows}
+              </div>
+              <div class="evo-track-start">🌱 起点发车站 · 最初闪念</div>
+            </div>`}
+
+          <div class="evo-composer-card">
+            <div class="daily-card-title">🌱 生长新节点</div>
+            <div class="evo-composer-types">
+              <button type="button" class="node-type-btn active" data-nkind="thought">💭 思维变化</button>
+              <button type="button" class="node-type-btn" data-nkind="pivot">🔀 方向拐点</button>
+              <button type="button" class="node-type-btn" data-nkind="progress">🛠️ 实操进展</button>
+              <button type="button" class="node-type-btn" data-nkind="milestone">🏆 关键里程碑</button>
+            </div>
+            <input class="input" id="evoNodeTitle" placeholder="节点标题（选填，如 放弃3D建模改用单页SVG）" />
+            <textarea class="textarea" id="evoNodeContent" placeholder="详细内容（必填）" style="min-height:64px;font-size:16px;"></textarea>
+            <div class="evo-composer-opts">
+              <label class="evo-check"><input type="checkbox" id="evoAlsoDaily" ${composerDefaultChecked ? 'checked' : ''} /> ☑ 同步记入今日小结</label>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:11.5px;color:var(--ink-sub);">顺带推进阶段至</span>
+                <select class="native-select" id="evoStatusTo"><option value="">保持当前</option>${IDEA_STATUSES.filter((s) => s !== '🧊 冷冻库').map((st) => `<option value="${st}">${escapeHtml(cleanLabel(st))}</option>`).join('')}</select>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+              <button class="btn btn-primary" id="evoAddNodeBtn" style="height:32px;">🌱 生长演进节点</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      wireImageThumbs(ws);
+      ws.querySelectorAll('[data-play-idea]').forEach((btn) => { btn.onclick = () => playAttachmentOrTts(idea); });
+
+      document.getElementById('evoBackBtn').onclick = () => { selectedIdeaTreeId = ''; renderAll(); };
+      document.getElementById('evoRelayBtn').onclick = () => { setIdeaAsTomorrowRelay(idea.id).then(() => renderAll()); };
+      // 顶部形态切换（移动端/平板 desk-header 隐藏时也能一键切换树与轨道）
+      ws.querySelectorAll('[data-evomode]').forEach((b) => {
+        b.onclick = () => {
+          ideaEvoVisualMode = b.dataset.evomode;
+          localStorage.setItem('pb_evo_mode', ideaEvoVisualMode);
+          renderAll();
+        };
+      });
+      document.getElementById('evoEditBtn').onclick = () => openEditModal('idea', idea);
+      document.getElementById('evoDelBtn').onclick = async () => {
+        if (!confirm('确定删除这条灵感记录？')) return;
+        await apiJson(`/api/ideas/${idea.id}`, { method: 'DELETE' });
+        ideaItems = ideaItems.filter((x) => x.id !== idea.id);
+        selectedIdeaTreeId = '';
+        selectedIdeaId = ideaItems[0]?.id || '';
+        renderAll();
+      };
+      const statusSel = document.getElementById('evoStatusSel');
+      statusSel.onchange = () => optimisticMoveIdeaStatus(idea.id, statusSel.value);
+
+      document.getElementById('evoAiToggle').onclick = () => {
+        const body = document.getElementById('evoAiBody');
+        const showing = body.style.display !== 'none';
+        body.style.display = showing ? 'none' : 'block';
+        document.getElementById('evoAiToggle').textContent = showing ? '展开 AI 可行性评估与 48h MVP ▾' : '收起 AI 可行性评估与 48h MVP ▴';
+      };
+
+      // 日结映射徽章 → 跳到 daily 并定位
+      ws.querySelectorAll('[data-daily-map]').forEach((btn) => {
+        btn.onclick = () => {
+          const dk = btn.dataset.dailyMap;
+          selectedIdeaTreeId = '';
+          activeSpace = 'daily';
+          selectedDailyDate = dk;
+          dailyDraft = null;
+          renderAll();
+        };
+      });
+
+      // 节点编辑/删除
+      ws.querySelectorAll('[data-node-edit]').forEach((btn) => {
+        btn.onclick = () => {
+          const nid = btn.dataset.nodeEdit;
+          const node = nodes.find((n) => n.id === nid);
+          if (!node) return;
+          const newTitle = prompt('节点标题', node.title || '');
+          if (newTitle === null) return;
+          const newContent = prompt('节点内容', node.content || '');
+          if (newContent === null) return;
+          apiJson(`/api/ideas/${idea.id}/node`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'edit', node: { id: nid, title: newTitle, content: newContent } }),
+          }).then((res) => {
+            if (!res.ok) throw new Error(res.message);
+            const i = ideaItems.findIndex((x) => x.id === idea.id);
+            if (i >= 0) ideaItems[i] = res.item;
+            writeBootstrapSnapshot({ ok: true, corpus: corpusCards, ideas: ideaItems, reflections: reflectionItems, reviews: reviewItems });
+            renderAll();
+          }).catch((err) => showToast(err.message));
+        };
+      });
+      ws.querySelectorAll('[data-node-del]').forEach((btn) => {
+        btn.onclick = () => {
+          const nid = btn.dataset.nodeDel;
+          if (!confirm('确定删除该演进节点？')) return;
+          apiJson(`/api/ideas/${idea.id}/node`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', nodeId: nid }),
+          }).then((res) => {
+            if (!res.ok) throw new Error(res.message);
+            const i = ideaItems.findIndex((x) => x.id === idea.id);
+            if (i >= 0) ideaItems[i] = res.item;
+            writeBootstrapSnapshot({ ok: true, corpus: corpusCards, ideas: ideaItems, reflections: reflectionItems, reviews: reviewItems });
+            renderAll();
+          }).catch((err) => showToast(err.message));
+        };
+      });
+
+      // 灯塔完成按钮
+      const horizonDoneBtn = document.getElementById('evoHorizonDoneBtn');
+      if (horizonDoneBtn) horizonDoneBtn.onclick = async () => {
+        if (!horizon) return;
+        const node = { kind: 'progress', branch: 'action', title: '接力灯塔完成', content: horizon.text, isNextRelay: false };
+        const res = await apiJson(`/api/ideas/${idea.id}/node`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'add', node, alsoLogDaily: true }),
+        });
+        if (!res.ok) return showToast(res.message);
+        const i = ideaItems.findIndex((x) => x.id === idea.id);
+        if (i >= 0) ideaItems[i] = res.item;
+        if (res.daily) {
+          const di = dailyItems.findIndex((d) => d.dateKey === (res.daily.dateKey || getTodayUtc8()));
+          if (di >= 0) dailyItems[di] = res.daily; else dailyItems.unshift(res.daily);
+        }
+        writeBootstrapSnapshot({ ok: true, corpus: corpusCards, ideas: ideaItems, reflections: reflectionItems, reviews: reviewItems });
+        renderAll();
+        showToast('已化为实操枝干并同步今日小结');
+      };
+
+      // 生长新节点
+      let curKind = 'thought';
+      ws.querySelectorAll('.node-type-btn').forEach((btn) => {
+        btn.onclick = () => {
+          curKind = btn.dataset.nkind;
+          ws.querySelectorAll('.node-type-btn').forEach((x) => x.classList.toggle('active', x === btn));
+          const alsoDaily = document.getElementById('evoAlsoDaily');
+          alsoDaily.checked = (curKind === 'progress' || curKind === 'milestone');
+        };
+      });
+      document.getElementById('evoAddNodeBtn').onclick = async () => {
+        const title = document.getElementById('evoNodeTitle').value.trim();
+        const content = document.getElementById('evoNodeContent').value.trim();
+        if (!content) return showToast('请填写节点详细内容');
+        const alsoDaily = document.getElementById('evoAlsoDaily').checked;
+        const statusTo = document.getElementById('evoStatusTo').value;
+        const btn = document.getElementById('evoAddNodeBtn');
+        btn.disabled = true;
+        try {
+          const res = await apiJson(`/api/ideas/${idea.id}/node`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'add', node: { kind: curKind, title, content }, statusTo: statusTo || '', alsoLogDaily: alsoDaily }),
+          });
+          if (!res.ok) throw new Error(res.message);
+          const i = ideaItems.findIndex((x) => x.id === idea.id);
+          if (i >= 0) ideaItems[i] = res.item;
+          if (res.daily) {
+            const di = dailyItems.findIndex((d) => d.dateKey === (res.daily.dateKey || getTodayUtc8()));
+            if (di >= 0) dailyItems[di] = res.daily; else dailyItems.unshift(res.daily);
+          }
+          writeBootstrapSnapshot({ ok: true, corpus: corpusCards, ideas: ideaItems, reflections: reflectionItems, reviews: reviewItems });
+          document.getElementById('evoNodeTitle').value = '';
+          document.getElementById('evoNodeContent').value = '';
+          renderAll();
+          showToast('已生长新演进节点');
+        } catch (err) { showToast(err.message); } finally { btn.disabled = false; }
+      };
+    }
+
+
+    function buildIdeaEvolutionNodes(idea) {
+      const nodes = [];
+      const root = {
+        id: 'root',
+        kind: 'seed',
+        branch: 'trunk',
+        title: '最初闪念诞生',
+        content: idea.raw || '',
+        sub: idea.context || '',
+        at: formatDate(idea.createdAt),
+        ts: idea.createdAt || 0,
+      };
+      nodes.push(root);
+
+      const hist = Array.isArray(idea.stageHistory) ? idea.stageHistory : [];
+      const richNodes = hist.filter((h) => h && h.kind && h.content);
+
+      // 兼容旧版纯文本 notes：若 stageHistory 无任何带 content 的富节点，则生成旧笔记兼容节点
+      if ((idea.notes || '').trim() && richNodes.length === 0) {
+        nodes.push({
+          id: 'legacy_notes',
+          kind: 'thought',
+          branch: 'mind',
+          title: '早期思考与推进手记',
+          content: idea.notes,
+          at: formatDate(idea.updatedAt || idea.createdAt),
+          ts: (idea.createdAt || 0) + 1,
+          isLegacyNotes: true,
+        });
+      }
+
+      // 解析 stageHistory：富节点 + 旧版状态流转
+      for (const h of hist) {
+        if (!h) continue;
+        if (h.kind && h.content) {
+          const isMind = h.kind === 'thought' || h.kind === 'pivot';
+          const isTrunk = h.kind === 'milestone';
+          const branch = h.branch || (isTrunk ? 'trunk' : isMind ? 'mind' : 'action');
+          nodes.push({
+            id: h.id || ('nd_' + h.ts),
+            kind: h.kind,
+            branch,
+            title: h.title || '',
+            sub: '',
+            content: h.content || '',
+            at: h.at || formatDate(h.ts),
+            ts: h.ts || 0,
+            dailyDate: h.dailyDate || '',
+            statusTo: h.statusTo || '',
+          });
+        } else if (h.from && h.to && !(h.from === '新建' && h.to === '🌱 刚冒头')) {
+          nodes.push({
+            id: 'stage_' + (h.ts || Math.random().toString(36).slice(2, 8)),
+            kind: 'stage',
+            branch: 'action',
+            title: '孵化阶段跃迁',
+            sub: '',
+            content: cleanLabel(h.from) + ' ➔ ' + cleanLabel(h.to),
+            at: h.at || formatDate(h.ts),
+            ts: h.ts || 0,
+          });
+        }
+      }
+
+      nodes.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      return nodes;
+    }
+
+    function ideaNextHorizon(idea) {
+      // 最新关联且未完成的 nextRelay
+      for (const d of dailyItems) {
+        const relays = (d.nextRelays || []).filter((r) => r.ideaId === idea.id && !r.done);
+        if (relays.length) {
+          const latest = relays[relays.length - 1];
+          return { text: latest.text || '', fromDate: d.dateKey, isDefault: false };
+        }
+      }
+      if ((idea.mvpAction || '').trim()) {
+        return { text: idea.mvpAction, fromDate: '', isDefault: true };
+      }
+      return null;
+    }
+
+    function ideaNodeCount(idea) {
+      let n = 0;
+      const hist = Array.isArray(idea.stageHistory) ? idea.stageHistory : [];
+      for (const h of hist) {
+        if (!h) continue;
+        if (h.kind && h.content) n += 1;
+        else if (h.from && h.to && !(h.from === '新建' && h.to === '🌱 刚冒头')) n += 1;
+      }
+      if ((idea.notes || '').trim() && !hist.some((h) => h && h.kind && h.content)) n += 1;
+      return n;
+    }
+
+    function ideaRelayActive(idea) {
+      return dailyItems.some((d) => (d.nextRelays || []).some((r) => r.ideaId === idea.id && !r.done));
+    }
+
+    function getActiveIdeas() {
+      return ideaItems.filter((x) => x.status !== '🧊 冷冻库');
+    }
+
+    async function setIdeaAsTomorrowRelay(ideaId) {
+      const idea = ideaItems.find((x) => x.id === ideaId);
+      if (!idea) return;
+      const todayKey = getTodayUtc8();
+      const existing = dailyItems.find((d) => d.dateKey === todayKey);
+      const base = existing || { id: '', kind: 'daily', dateKey: todayKey, headline: '', doneItems: [], sparkNote: '', nextRelays: [], rawCaptures: [] };
+      const relays = [...(base.nextRelays || [])];
+      if (!relays.some((r) => r.ideaId === ideaId && !r.done)) {
+        relays.push({ id: 'r_' + Date.now().toString(36), text: idea.mvpAction || `推进「${idea.title}」的下一步`, ideaId, ideaTitle: idea.title, done: false, ts: Date.now() });
+      }
+      const res = await saveDailyLocal(todayKey, { headline: base.headline, doneItems: base.doneItems || [], sparkNote: base.sparkNote || '', nextRelays: relays });
+      showToast(`已将「${idea.title}」设为明日第一棒`);
+    }
+
+    // 统一保存今日小结（调用 /api/daily/save 并同步更新 dailyItems + ideaItems + 快照）
+    async function saveDailyLocal(dateKey, payload, opts = {}) {
+      const body = { dateKey, ...payload };
+      if (opts.resolvePrevRelay) body.resolvePrevRelay = opts.resolvePrevRelay;
+      if (opts.syncIdeaNodes) body.syncIdeaNodes = opts.syncIdeaNodes;
+      const res = await apiJson('/api/daily/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error(res.message || '保存失败');
+      if (res.daily) {
+        const idx = dailyItems.findIndex((d) => d.dateKey === (res.daily.dateKey || dateKey));
+        if (idx >= 0) dailyItems[idx] = res.daily;
+        else dailyItems.unshift(res.daily);
+        dailyItems.sort((a, b) => String(b.dateKey || '').localeCompare(String(a.dateKey || '')));
+      }
+      if (Array.isArray(res.updatedIdeas)) {
+        for (const up of res.updatedIdeas) {
+          const i = ideaItems.findIndex((x) => x.id === up.id);
+          if (i >= 0) ideaItems[i] = up;
+        }
+      }
+      writeBootstrapSnapshot({ ok: true, corpus: corpusCards, ideas: ideaItems, reflections: reflectionItems, reviews: reviewItems });
+      return res;
+    }
+
+    function renderDailyWorkspace() {
+      const ws = document.getElementById('workspaceArea');
+      let current = dailyItems.find((d) => d.dateKey === selectedDailyDate) || null;
+      // 草稿态优先：若 dailyDraft 存在且指向当前日期，则合并展示
+      let headline = current ? current.headline || '' : '';
+      let doneItems = current ? (current.doneItems || []).map((x) => ({ ...x })) : [];
+      let sparkNote = current ? (current.sparkNote || '') : '';
+      let nextRelays = current ? (current.nextRelays || []).map((x) => ({ ...x })) : [];
+      if (dailyDraft && dailyDraft.dateKey === selectedDailyDate) {
+        headline = dailyDraft.headline ?? headline;
+        doneItems = dailyDraft.doneItems ?? doneItems;
+        sparkNote = dailyDraft.sparkNote ?? sparkNote;
+        nextRelays = dailyDraft.nextRelays ?? nextRelays;
+      }
+
+      // 昨日交接棒：selectedDailyDate 之前最近一天中未完成 nextRelays
+      const elders = dailyItems.filter((d) => d.dateKey < selectedDailyDate).sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+      const pendingRelays = [];
+      for (const d of elders) {
+        for (const r of (d.nextRelays || [])) {
+          if (r && !r.done) pendingRelays.push({ ...r, srcDate: d.dateKey });
+        }
+      }
+
+      // 当日知识库自动足迹
+      const dayStart = (() => { const [y, m, d] = selectedDailyDate.split('-').map(Number); return Date.UTC(y, m - 1, d) - 8 * 3600 * 1000; })();
+      const dayEnd = dayStart + 86400000;
+      const reviewedCnt = corpusCards.filter((c) => c.lastReview && Number(c.lastReview) >= dayStart && Number(c.lastReview) < dayEnd).length;
+      const newCorpusCnt = corpusCards.filter((c) => c.createdAt && Number(c.createdAt) >= dayStart && Number(c.createdAt) < dayEnd).length;
+      const newIdeas = ideaItems.filter((i) => i.createdAt && Number(i.createdAt) >= dayStart && Number(i.createdAt) < dayEnd);
+      const advancedIdeas = ideaItems.filter((i) => i.updatedAt && Number(i.updatedAt) >= dayStart && Number(i.updatedAt) < dayEnd && Number(i.createdAt) < dayStart);
+      const newReflections = reflectionItems.filter((r) => r.createdAt && Number(r.createdAt) >= dayStart && Number(r.createdAt) < dayEnd);
+
+      const activeIdeas = getActiveIdeas();
+      const ideaOptions = activeIdeas.map((i) => `<option value="${i.id}">${escapeHtml(i.title)}</option>`).join('');
+
+      const statusColor = (st) => {
+        if (st === '🧊 冷冻库') return 'tag-neutral';
+        if (st === '💰 已落地') return 'tag-p3';
+        if (st === '🚀 实操推进') return 'tag-p1';
+        if (st === '🔍 验证中') return 'tag-p2';
+        return 'tag-neutral';
+      };
+
+      const ignitionHtml = pendingRelays.length ? `
+        <section class="relay-ignition-card">
+          <div class="relay-ignition-head">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:15.5px;">昨日留下的第一棒 · 从这里直接接着干</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);">${pendingRelays.map((r) => `来自 ${r.srcDate.slice(5).replace('-', '/')} 存档`).join(' · ')}</div>
+          </div>
+          <div class="relay-ignition-list">
+            ${pendingRelays.map((r) => `
+              <div class="relay-ignition-row" data-rid="${escapeHtml(r.id)}" data-srcdate="${r.srcDate}">
+                <div style="min-width:0;flex:1;">
+                  <div style="font-weight:600;line-height:1.4;">${escapeHtml(r.text || '')}</div>
+                  ${r.ideaId ? `<button type="button" class="chip idea-chip" data-idea-jump="${escapeHtml(r.ideaId)}">💡 ${escapeHtml(r.ideaTitle || '')} ↗</button>` : ''}
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0;">
+                  <button type="button" class="btn btn-primary" style="height:28px;font-size:11.5px;" data-relay-done>✓ 已接棒完成</button>
+                  <button type="button" class="btn" style="height:28px;font-size:11.5px;" data-relay-carry>↷ 顺延到明日</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>` : '';
+
+      // 右侧活跃闪念池行
+      const ideaPoolHtml = activeIdeas.length ? activeIdeas.map((i) => `
+        <div class="idea-pool-row">
+          <button type="button" class="idea-pool-title" data-idea-jump="${escapeHtml(i.id)}">${escapeHtml(i.title)}</button>
+          <div style="font-size:10.5px;color:var(--ink-muted);">${cleanLabel(i.status)} · ${ideaNodeCount(i)} 节点</div>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="btn" style="height:24px;font-size:11px;padding:0 8px;" data-idea-log="${escapeHtml(i.id)}">+ 记进展</button>
+            <button type="button" class="btn" style="height:24px;font-size:11px;padding:0 8px;" data-idea-relay="${escapeHtml(i.id)}">设第一棒</button>
+          </div>
+        </div>`).join('') : `<div style="font-size:11.5px;color:var(--ink-muted);padding:8px 0;">暂无活跃闪念，去灵感画廊种一颗种子吧。</div>`;
+
+      const timelineHtml = dailyItems.length ? dailyItems.map((d) => `
+        <button type="button" class="daily-timeline-row ${d.dateKey === selectedDailyDate ? 'active' : ''}" data-daily-row="${d.dateKey}">
+          <span style="font-weight:700;font-family:var(--font-display);">${d.dateKey.slice(5).replace('-', '/')}</span>
+          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(d.headline || '（无定调）')}</span>
+          <span style="font-size:10.5px;color:var(--ink-muted);flex-shrink:0;">完成 ${(d.doneItems || []).length} ➔ 接力 ${(d.nextRelays || []).length}</span>
+        </button>`).join('') : `<div style="font-size:11.5px;color:var(--ink-muted);">还没有历史日结，今晚收工来存一段。</div>`;
+
+      // 草稿状态内存变量（供添加/删除即时渲染用）
+      let doneKind = 'progress';
+      const localState = { headline, doneItems, sparkNote, nextRelays };
+
+      ws.innerHTML = `
+        <div class="daily-studio">
+          <div class="daily-main">
+            ${ignitionHtml}
+
+            <section class="daily-card">
+              <div class="daily-card-title">当日知识库自动足迹（Auto-Pulse）</div>
+              <div class="daily-pulse">
+                <span class="pulse-chip"><b>${reviewedCnt}</b> 张语料闪卡复习</span>
+                <span class="pulse-chip"><b>${newCorpusCnt}</b> 条新语料录入</span>
+                <span class="pulse-chip"><b>${newIdeas.length}</b> 个新闪念</span>
+                <span class="pulse-chip"><b>${advancedIdeas.length}</b> 个闪念有推进</span>
+                <span class="pulse-chip"><b>${newReflections.length}</b> 条随想感悟</span>
+              </div>
+              ${advancedIdeas.length ? `<div style="font-size:11.5px;color:var(--ink-sub);margin-top:4px;">💡 有推进：${advancedIdeas.map((i) => escapeHtml(i.title)).join('、')}</div>` : ''}
+              ${newIdeas.length ? `<div style="font-size:11.5px;color:var(--ink-sub);margin-top:2px;">🌱 新冒出：${newIdeas.map((i) => escapeHtml(i.title)).join('、')}</div>` : ''}
+            </section>
+
+            <section class="daily-card">
+              <div class="daily-card-title">三格断点存档器</div>
+              <div class="daily-ai-parse">
+                <input class="input" id="dailyAiRaw" placeholder="随手写一整段，例如：今天把语料总览改好了，明天先画5个易错音的SVG..." />
+                <button type="button" class="btn btn-primary" id="dailyAiParseBtn">✨ AI 智能拆解填入</button>
+              </div>
+
+              <div class="daily-field">
+                <label class="field-label">① 今日一句定调</label>
+                <input class="input" id="dailyHeadline" value="${escapeHtml(headline)}" placeholder="如：打通词库总览 · 理清口型网页 SVG 路线" />
+              </div>
+
+              <div class="daily-field">
+                <label class="field-label">② 今日推进了什么</label>
+                <div class="daily-done-list">
+                  ${doneItems.map((it, idx) => `
+                    <div class="daily-done-row" data-doneidx="${idx}">
+                      <span style="color:var(--ok);font-weight:700;flex-shrink:0;">✓</span>
+                      <span style="flex:1;line-height:1.5;">${escapeHtml(it.text || '')}</span>
+                      <span class="tag ${it.nodeKind === 'thought' ? 'tag-p2' : 'tag-p3'}" style="flex-shrink:0;">${it.nodeKind === 'thought' ? '思考' : '实操'}</span>
+                      ${it.ideaId ? `<button type="button" class="chip idea-chip" data-idea-jump="${escapeHtml(it.ideaId)}" style="flex-shrink:0;">💡 ${escapeHtml(it.ideaTitle || '')}</button>` : ''}
+                      <button type="button" class="btn btn-icon-only" data-done-del="${idx}" style="flex-shrink:0;width:26px;color:var(--danger);">×</button>
+                    </div>`).join('') || `<div style="font-size:11.5px;color:var(--ink-muted);">今天还没记推进项。</div>`}
+                </div>
+                <div class="daily-add-row">
+                  <input class="input" id="dailyDoneInput" placeholder="回车添加推进项" />
+                  <select class="native-select" id="dailyDoneIdea"><option value="">不关联闪念</option>${ideaOptions}</select>
+                  <div style="display:inline-flex;gap:4px;flex-shrink:0;">
+                    <button type="button" class="btn ${doneKind === 'thought' ? 'btn-primary' : ''}" style="height:26px;font-size:11px;padding:0 8px;" id="dailyDoneKindToggle">🛠️ 实操进展</button>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="dailyDoneAdd" style="height:26px;font-size:11.5px;padding:0 10px;">+ 添加</button>
+                </div>
+              </div>
+
+              <div class="daily-field">
+                <label class="field-label">③ 卡点 / 踩坑与新收获</label>
+                <textarea class="textarea" id="dailySpark" style="min-height:64px;" placeholder="今天卡在哪了、试出了什么关键结论...">${escapeHtml(sparkNote)}</textarea>
+              </div>
+
+              <div class="daily-field">
+                <label class="field-label">④ 明日第一棒 · 断点存档</label>
+                <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px;">写清楚明天打开电脑/手机第一件接着干的具体小动作（越具体第二天启动越快）</div>
+                <div class="daily-relay-list">
+                  ${nextRelays.map((r, idx) => `
+                    <div class="daily-relay-row" data-relayidx="${idx}">
+                      <span style="color:var(--accent);font-weight:700;flex-shrink:0;">⟶</span>
+                      <span style="flex:1;line-height:1.5;">${escapeHtml(r.text || '')}</span>
+                      ${r.ideaId ? `<button type="button" class="chip idea-chip" data-idea-jump="${escapeHtml(r.ideaId)}" style="flex-shrink:0;">💡 ${escapeHtml(r.ideaTitle || '')}</button>` : ''}
+                      <button type="button" class="btn btn-icon-only" data-relay-del="${idx}" style="flex-shrink:0;width:26px;color:var(--danger);">×</button>
+                    </div>`).join('')}
+                </div>
+                <div class="daily-add-row">
+                  <input class="input" id="dailyRelayInput" placeholder="明天第一件接着干的小动作" />
+                  <select class="native-select" id="dailyRelayIdea"><option value="">不关联闪念</option>${ideaOptions}</select>
+                  <button type="button" class="btn btn-primary" id="dailyRelayAdd" style="height:26px;font-size:11.5px;padding:0 10px;">+ 设为第一棒</button>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+                <button class="btn btn-primary" id="dailySaveBtn" style="height:34px;">💾 保存今日小结（同步更新关联闪念轨迹）</button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="daily-side">
+            <section class="daily-card">
+              <div class="daily-card-title">活跃闪念快捷接力池</div>
+              <div class="idea-pool">${ideaPoolHtml}</div>
+            </section>
+            <section class="daily-card">
+              <div class="daily-card-title">每日轨迹时间轴</div>
+              <div class="daily-timeline">${timelineHtml}</div>
+            </section>
+          </aside>
+        </div>
+      `;
+
+      function commitDraft() {
+        dailyDraft = { dateKey: selectedDailyDate, headline: document.getElementById('dailyHeadline').value, doneItems: localState.doneItems, sparkNote: document.getElementById('dailySpark').value, nextRelays: localState.nextRelays };
+      }
+      function reRender() {
+        dailyDraft = { dateKey: selectedDailyDate, headline: document.getElementById('dailyHeadline').value, doneItems: localState.doneItems, sparkNote: document.getElementById('dailySpark').value, nextRelays: localState.nextRelays };
+        renderDailyWorkspace();
+      }
+
+      // 点火台接线
+      ws.querySelectorAll('[data-relay-done]').forEach((btn) => {
+        btn.onclick = async () => {
+          const row = btn.closest('.relay-ignition-row');
+          const rid = row.dataset.rid;
+          const srcDate = row.dataset.srcdate;
+          const relay = pendingRelays.find((r) => r.id === rid);
+          if (!relay) return;
+          btn.disabled = true;
+          try {
+            // 追加到今日 doneItems + 自动长出实操节点
+            const newDone = { id: 'd_' + Date.now().toString(36), text: relay.text || '', ideaId: relay.ideaId || '', ideaTitle: relay.ideaTitle || '', nodeKind: 'progress', ts: Date.now() };
+            await saveDailyLocal(selectedDailyDate, {
+              headline: document.getElementById('dailyHeadline').value,
+              doneItems: [...localState.doneItems, newDone],
+              sparkNote: document.getElementById('dailySpark').value,
+              nextRelays: localState.nextRelays,
+            }, { resolvePrevRelay: { prevDateKey: srcDate, relayId: rid, done: true } });
+            dailyDraft = null;
+            await loadBootstrap(true);
+            renderAll();
+            showToast('已接棒完成并同步至闪念生长树');
+          } catch (err) { showToast(err.message); btn.disabled = false; }
+        };
+      });
+      ws.querySelectorAll('[data-relay-carry]').forEach((btn) => {
+        btn.onclick = () => {
+          const row = btn.closest('.relay-ignition-row');
+          const rid = row.dataset.rid;
+          const relay = pendingRelays.find((r) => r.id === rid);
+          if (!relay) return;
+          if (!localState.nextRelays.some((r) => r.text === relay.text)) {
+            localState.nextRelays.push({ id: 'r_' + Date.now().toString(36), text: relay.text || '', ideaId: relay.ideaId || '', ideaTitle: relay.ideaTitle || '', done: false, ts: Date.now() });
+          }
+          reRender();
+          showToast('已顺延到今日明日第一棒');
+        };
+      });
+
+      // 关联闪念胶囊 / 标题点击直达生长树
+      ws.querySelectorAll('[data-idea-jump]').forEach((el) => {
+        el.onclick = () => {
+          const id = el.dataset.ideaJump;
+          commitDraft();
+          activeSpace = 'ideas';
+          selectedIdeaTreeId = id;
+          renderAll();
+        };
+      });
+
+      // 快捷添加推进项
+      const doneKindToggle = document.getElementById('dailyDoneKindToggle');
+      doneKindToggle.onclick = () => { doneKind = doneKind === 'thought' ? 'progress' : 'thought'; doneKindToggle.classList.toggle('btn-primary', doneKind === 'thought'); doneKindToggle.textContent = doneKind === 'thought' ? '💭 思维推演' : '🛠️ 实操进展'; };
+      const addDone = () => {
+        const inp = document.getElementById('dailyDoneInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        const ideaSel = document.getElementById('dailyDoneIdea');
+        const ideaId = ideaSel.value;
+        const ideaTitle = ideaId ? (ideaItems.find((x) => x.id === ideaId)?.title || '') : '';
+        localState.doneItems.push({ id: 'd_' + Date.now().toString(36), text: val, ideaId, ideaTitle, nodeKind: doneKind, ts: Date.now() });
+        inp.value = '';
+        reRender();
+      };
+      document.getElementById('dailyDoneAdd').onclick = addDone;
+      document.getElementById('dailyDoneInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDone(); } });
+      ws.querySelectorAll('[data-done-del]').forEach((btn) => {
+        btn.onclick = () => { localState.doneItems.splice(Number(btn.dataset.doneDel), 1); reRender(); };
+      });
+
+      // 明日第一棒添加
+      const addRelay = () => {
+        const inp = document.getElementById('dailyRelayInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        const ideaSel = document.getElementById('dailyRelayIdea');
+        const ideaId = ideaSel.value;
+        const ideaTitle = ideaId ? (ideaItems.find((x) => x.id === ideaId)?.title || '') : '';
+        localState.nextRelays.push({ id: 'r_' + Date.now().toString(36), text: val, ideaId, ideaTitle, done: false, ts: Date.now() });
+        inp.value = '';
+        reRender();
+      };
+      document.getElementById('dailyRelayAdd').onclick = addRelay;
+      document.getElementById('dailyRelayInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addRelay(); } });
+      ws.querySelectorAll('[data-relay-del]').forEach((btn) => {
+        btn.onclick = () => { localState.nextRelays.splice(Number(btn.dataset.relayDel), 1); reRender(); };
+      });
+
+      // AI 智能拆解
+      document.getElementById('dailyAiParseBtn').onclick = async () => {
+        const raw = document.getElementById('dailyAiRaw').value.trim();
+        if (!raw) return showToast('请先输入一段话');
+        const b = document.getElementById('dailyAiParseBtn');
+        b.disabled = true;
+        try {
+          const res = await apiJson('/api/daily/parse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ raw }) });
+          if (!res.ok || !res.parsed) throw new Error(res.message || '拆解失败');
+          const p = res.parsed;
+          if (p.headline) localState.headline = p.headline;
+          const done = Array.isArray(p.doneItems) ? p.doneItems : [];
+          for (const d of done) {
+            localState.doneItems.push({ id: 'd_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: d.text || '', ideaId: d.ideaId || '', ideaTitle: d.ideaTitle || '', nodeKind: d.nodeKind === 'thought' ? 'thought' : 'progress', ts: Date.now() });
+          }
+          if (p.sparkNote) localState.sparkNote = localState.sparkNote ? localState.sparkNote + '\n' + p.sparkNote : p.sparkNote;
+          const relays = Array.isArray(p.nextRelays) ? p.nextRelays : [];
+          for (const r of relays) {
+            localState.nextRelays.push({ id: 'r_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: r.text || '', ideaId: r.ideaId || '', ideaTitle: r.ideaTitle || '', done: false, ts: Date.now() });
+          }
+          dailyDraft = { dateKey: selectedDailyDate, headline: localState.headline, doneItems: localState.doneItems, sparkNote: localState.sparkNote, nextRelays: localState.nextRelays };
+          renderDailyWorkspace();
+          showToast('AI 已拆解填入三格');
+        } catch (err) { showToast(err.message); } finally { b.disabled = false; }
+      };
+
+      // 活跃闪念池：记进展 / 设第一棒
+      ws.querySelectorAll('[data-idea-log]').forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.ideaLog;
+          const idea = ideaItems.find((x) => x.id === id);
+          if (!idea) return;
+          const inp = document.getElementById('dailyDoneInput');
+          const sel = document.getElementById('dailyDoneIdea');
+          sel.value = id;
+          inp.focus();
+          showToast(`已聚焦「${idea.title}」，输入进展后回车添加`);
+        };
+      });
+      ws.querySelectorAll('[data-idea-relay]').forEach((btn) => {
+        btn.onclick = () => { setIdeaAsTomorrowRelay(btn.dataset.ideaRelay).then(() => { dailyDraft = null; renderAll(); }); };
+      });
+
+      // 历史时间轴切换
+      ws.querySelectorAll('[data-daily-row]').forEach((btn) => {
+        btn.onclick = () => { selectedDailyDate = btn.dataset.dailyRow; dailyDraft = null; renderAll(); };
+      });
+
+      // 主动保存
+      document.getElementById('dailySaveBtn').onclick = async () => {
+        const b = document.getElementById('dailySaveBtn');
+        b.disabled = true;
+        try {
+          const h = document.getElementById('dailyHeadline').value;
+          const sn = document.getElementById('dailySpark').value;
+          await saveDailyLocal(selectedDailyDate, { headline: h, doneItems: localState.doneItems, sparkNote: sn, nextRelays: localState.nextRelays });
+          dailyDraft = null;
+          renderAll();
+          showToast('已存档今日小结并同步至闪念生长树');
+        } catch (err) { showToast(err.message); } finally { b.disabled = false; }
+      };
+
+      // 打字即时入草稿（防丢失）
+      ['dailyHeadline', 'dailySpark'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', commitDraft);
+      });
+    }
     document.getElementById('closeNoteBtn').onclick = () => document.getElementById('noteModal').classList.remove('open');
     document.getElementById('saveIdeaNoteBtn').onclick = async () => {
       if (!editingIdeaId) return;
@@ -6848,6 +8089,7 @@
       if (!q) {
         cmdList = [
           { type: '快捷指令', title: '记一笔闪念（AI 自动分流）', sub: '支持英语语料 / 技术搞钱点子 / 随想', run: () => openCaptureSheet('auto') },
+          { type: '快捷指令', title: '进入今日小结 · 断点接力台', sub: '今日轨迹 / 明日第一棒 / 闪念接力', run: () => { activeSpace = 'daily'; selectedDailyDate = getTodayUtc8(); dailyDraft = null; renderAll(); } },
           { type: '快捷指令', title: '随机漫步重温一条过往随想', sub: '跳转至随想馆并随机抽卡', run: () => { activeSpace = 'reflections'; triggerRandomReflection(); } },
           { type: '快捷指令', title: '批量导入历史英语笔记', sub: '零飞书自动化额度并发导入', run: () => document.getElementById('batchModal').classList.add('open') },
           { type: '快捷指令', title: '前往周期进化复盘看板', sub: '月度 / 季度 / 年度双窗口对比', run: () => { activeSpace = 'reviews'; renderAll(); } },
@@ -6895,6 +8137,24 @@
                 activeSpace = 'ideas';
                 ideaFilter = 'all';
                 selectedIdeaId = it.id;
+                selectedIdeaTreeId = it.id;
+                renderAll();
+              },
+            });
+          });
+
+        dailyItems
+          .filter((d) => (d.headline || '').toLowerCase().includes(q) || (d.dateKey || '').includes(q) || (d.doneItems || []).some((x) => (x.text || '').toLowerCase().includes(q)) || (d.nextRelays || []).some((x) => (x.text || '').toLowerCase().includes(q)))
+          .slice(0, 6)
+          .forEach((d) => {
+            cmdList.push({
+              type: '今日小结',
+              title: `${d.dateKey} ${d.headline || '（无定调）'}`,
+              sub: `完成 ${(d.doneItems || []).length} 项 · 接力 ${(d.nextRelays || []).length} 项`,
+              run: () => {
+                activeSpace = 'daily';
+                selectedDailyDate = d.dateKey;
+                dailyDraft = null;
                 renderAll();
               },
             });
@@ -6930,7 +8190,7 @@
               <span class="tag tag-neutral" style="flex-shrink:0;">${escapeHtml(item.type)}</span>
             </button>
           `).join('')
-        : `<div style="padding:24px;text-align:center;font-size:13px;color:var(--ink-muted);">未找到匹配的语料、灵感或随想</div>`;
+        : `<div style="padding:24px;text-align:center;font-size:13px;color:var(--ink-muted);">未找到匹配的语料、灵感、日结或随想</div>`;
 
       cmdResults.querySelectorAll('[data-cidx]').forEach((btn) => {
         btn.onclick = () => {
@@ -7439,6 +8699,11 @@
         }
         if (document.querySelector('.modal-backdrop.open')) {
           document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+          return;
+        }
+        if (selectedIdeaTreeId) {
+          selectedIdeaTreeId = '';
+          renderAll();
           return;
         }
         if (zoomedSubKey) {

@@ -57,6 +57,7 @@ export const PROMPTS = {
 1. "corpus"：英语单词、短语、英语句子、试卷题目截图、语法错题笔记、中译英表达询问、听力连读；
 2. "idea"：软件/脚本/工具开发点子、网页/产品截图、白板架构草图、商业变现/副业赚钱思路、AI效率工作流；
 3. "reflection"：书籍金句摘抄拍照、手写日记、人际交往体会、情感关系困惑、自我反思、心态觉察或生活感悟。
+4. "daily"：今日工作/学习小结、今天做了什么完成了什么的复盘汇报、结合今日进度安排明天从哪接着开始的计划（注意：单纯一个软件/赚钱脑洞归 "idea"，单纯心理情绪感悟归 "reflection"，包含"今天做了/完成了/推进了...明天接着/准备..."或明确今日总结盘点的归 "daily"）。
 
 请严格输出 JSON 对象，包含 "category"、"extractedRaw" 及对应类别的完整分析字段：
 - "extractedRaw"：若用户上传了图片且未手打完整正文，请准确提取图片中最核心的原句/英语表达/点子描述/书摘文字（若用户同时写了补充文字则自然融合）；若无图片则原样返回用户输入。
@@ -66,7 +67,9 @@ export const PROMPTS = {
 - 若 category 为 "idea"，必须包含：
   "title"(12字内标题), "track"("💻 技术开发"|"💰 搞钱副业"|"🤖 AI与自动化"|"📦 效率产品"), "score"(1~10之间数字如8.4), "critique"("【核心亮点】...\\n【风险预警】..."), "mvpAction"(48h内2小时可完成的最小验证动作)
 - 若 category 为 "reflection"，必须包含：
-  "thesis"(15字内核心命题), "dimension"("🤝 人际与博弈"|"❤️ 情感与关系"|"🧘 自我觉察"|"📈 认知模型"|"🌿 情绪树洞"), "insight"(客观深刻的心理机制与认知盲区剖析，不灌鸡汤), "anchor"(下次遇到同类场景的一句清醒口诀或微习惯)`,
+  "thesis"(15字内核心命题), "dimension"("🤝 人际与博弈"|"❤️ 情感与关系"|"🧘 自我觉察"|"📈 认知模型"|"🌿 情绪树洞"), "insight"(客观深刻的心理机制与认知盲区剖析，不灌鸡汤), "anchor"(下次遇到同类场景的一句清醒口诀或微习惯)
+- 若 category 为 "daily"，必须包含：
+  "headline"(16字内今日一句话定调), "doneItems"(["今天完成的具体事项1", "事项2"]), "sparkNote"(今日卡点、踩坑或关键收获，若无则空字符串), "nextRelays"(["明天第一棒具体从哪接着干1"])`,
 
   extractCorpus: `你是英语备考笔记整理助手。用户会粘贴一段以前零散记录的英语笔记（可能含序号、中英混杂、真题出处、乱序段落或表格）。
 请将其中每一条独立的“英语词块/短语/句子/错题/待译中文表达”提取出来，输出严格的 JSON 对象：
@@ -146,6 +149,29 @@ export const PROMPTS = {
     "stop_doing_list": ["下期停止做的低效内耗行为1"]
   }
 }`,
+
+  dailyParse: `你是个人知识库的「每日断点存档与闪念映射助手」。用户会输入一段随手记录的今日小结或进度流水，同时系统会提供用户当前库里已有的「闪念/灵感列表 (id + title)」。
+请将用户输入精准拆解为以下严格的 JSON 对象：
+{
+  "headline": "16字以内的今日推进定调短标题",
+  "doneItems": [
+    {
+      "text": "今天实际完成或推进的具体事项（精炼清晰）",
+      "ideaId": "若该事项明显对应某个已有闪念则填其真实 id，否则填 \\"\\"",
+      "ideaTitle": "对应已有闪念的 title，无则填 \\"\\"",
+      "nodeKind": "progress 或 thought（实操动作用 progress，思路想通/方案推演用 thought）"
+    }
+  ],
+  "sparkNote": "提取文中提到的卡点、问题、经验收获或心得（若无则空字符串）",
+  "nextRelays": [
+    {
+      "text": "明天打开电脑/手机第一件接着干的具体断点动作（若用户未明说，可根据今日推进顺推一步最小接力动作；若完全无关则空数组）",
+      "ideaId": "若对应某个已有闪念则填其真实 id，否则填 \\"\\"",
+      "ideaTitle": "对应已有闪念的 title，无则填 \\"\\""
+    }
+  ]
+}
+铁律：ideaId 只能从系统提供的已有闪念列表中原样选取，严禁编造不存在的 id！`,
 };
 
 export function extractText(val) {
@@ -312,6 +338,18 @@ export function isObviousCorpusInput(raw, context = '') {
       if (allLinesOk && /^[A-Za-z][A-Za-z0-9'’".,?!;:\-\s\/…()]*[（(\s][\u4e00-\u9fa5]/.test(s)) return true;
     }
   }
+  return false;
+}
+
+// 确定性日结预判：在排除语料的前提下，识别「今日小结 / 每日复盘 / 明日接力」类输入。
+function isObviousDailyInput(raw, context = '') {
+  if (isObviousCorpusInput(raw, context)) return false;
+  const r = String(raw || '').trim();
+  const ctx = String(context || '');
+  if (/今日小结|每日复盘|明日接力/.test(ctx)) return true;
+  if (/^(今日小结|今日复盘|今日总结)/.test(r)) return true;
+  if (/(今天|今日).{0,30}(做了|做完|完成|搞定|弄完|推进|刷了|写了|整理了)/.test(r) &&
+      /(明天|明日|下一步).{0,20}(接着|继续|先|准备|开始|打算)/.test(r)) return true;
   return false;
 }
 
@@ -510,6 +548,41 @@ export function normalizeReview(item) {
     report: safeJsonParse(extractText(f['完整复盘结构化数据']), null),
     carryover: safeJsonParse(extractText(f['下期追踪锚点']), null),
     postscript: extractText(f['我的当期手记批注']),
+    createdAt: Number(f['生成时间']) || Date.now(),
+  };
+}
+
+// 东八区（UTC+8）当天日期字符串，形如 `2026-01-05`
+function todayUtc8Str(ts = Date.now()) {
+  const d = new Date(ts + 8 * 3600 * 1000);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+// 判断是否为「今日小结（断点接力）」记录：复用 TBL_REVIEWS，以 `周期标识 = DAILY-YYYY-MM-DD` 标识
+export function isDailyReviewRecord(item) {
+  return extractText((item.fields || {})['周期标识']).startsWith('DAILY-');
+}
+
+// 将飞书原始记录规范化为「今日小结」结构化对象
+export function normalizeDailyLog(item) {
+  const f = item.fields || {};
+  const rawKey = extractText(f['周期标识']);
+  const dateKey = rawKey.replace(/^DAILY-/, '');
+  const parsedData = safeJsonParse(extractText(f['完整复盘结构化数据']), {}) || {};
+  const parsedCarry = safeJsonParse(extractText(f['下期追踪锚点']), {}) || {};
+  return {
+    id: item.record_id || item.id,
+    kind: 'daily',
+    dateKey,
+    headline: extractText(f['阶段进化定调']) || parsedData.headline || '',
+    doneItems: Array.isArray(parsedData.doneItems) ? parsedData.doneItems : [],
+    sparkNote: String(parsedData.sparkNote ?? extractText(f['我的当期手记批注']) ?? ''),
+    nextRelays: Array.isArray(parsedCarry.nextRelays) ? parsedCarry.nextRelays : [],
+    rawCaptures: Array.isArray(parsedData.rawCaptures) ? parsedData.rawCaptures : [],
+    updatedAt: Number(parsedData.updatedAt || f['生成时间']) || Date.now(),
     createdAt: Number(f['生成时间']) || Date.now(),
   };
 }
@@ -938,6 +1011,150 @@ export async function handleApiRequest(request, env, ctx) {
       return patchImmediateMedia(normalizeReflection(d.record), fileTokens, Boolean(hasImage));
     }
 
+    // ================= 内部协同函数：Idea 轨迹节点 & 今日小结 =================
+
+    // 向灵感 stageHistory 追加/更新富演进节点（100% 兼容旧版 { from, to, at, ts } 节点）
+    async function appendNodesToIdea(ideaId, nodesToAppend, optionalStatusTo = '') {
+      if (!ideaId) return null;
+      const existingData = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`);
+      const existingIdea = normalizeIdea(existingData.record);
+      const curHist = Array.isArray(existingIdea.stageHistory) ? existingIdea.stageHistory : [];
+      let nextHist = curHist.slice();
+      for (const node of nodesToAppend) {
+        if (!node || !node.id) continue;
+        const idx = nextHist.findIndex((n) => n && n.id === node.id);
+        if (idx >= 0) {
+          nextHist[idx] = { ...nextHist[idx], ...node };
+        } else {
+          nextHist.push({ ...node });
+        }
+      }
+      const fields = {
+        '状态流转轨迹': JSON.stringify(nextHist),
+        '最后推进时间': Date.now(),
+      };
+      if (optionalStatusTo && optionalStatusTo !== existingIdea.status) {
+        fields['推进状态'] = optionalStatusTo;
+      }
+      await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields }),
+      });
+      const refreshed = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`);
+      return normalizeIdea(refreshed.record);
+    }
+
+    // 保存今日小结（断点接力）：复用 TBL_REVIEWS，`周期标识 = DAILY-YYYY-MM-DD`（绝不写 `周期维度` 单选列）
+    async function upsertDailyRecord({ dateKey, headline, doneItems, sparkNote, nextRelays, rawCapture, mergeMode = false }) {
+      if (!TBL_REVIEWS) throw new Error('尚未配置 TABLE_ID_REVIEWS');
+      const targetDate = /^\d{4}-\d{2}-\d{2}$/.test(dateKey || '') ? dateKey : todayUtc8Str();
+      const periodKey = 'DAILY-' + targetDate;
+
+      const rawList = await listAllRecords(TBL_REVIEWS);
+      let existing = null;
+      for (const rec of rawList) {
+        if (extractText((rec.fields || {})['周期标识']) === periodKey) {
+          existing = rec;
+          break;
+        }
+      }
+
+      let finalDone = Array.isArray(doneItems) ? doneItems : [];
+      let finalSpark = String(sparkNote ?? '');
+      let finalRelays = Array.isArray(nextRelays) ? nextRelays : [];
+      let finalRawCaptures = [];
+      let existingHeadline = String(headline ?? '');
+
+      if (existing) {
+        const ex = normalizeDailyLog(existing);
+        const prevDone = Array.isArray(ex.doneItems) ? ex.doneItems : [];
+        const prevRelays = Array.isArray(ex.nextRelays) ? ex.nextRelays : [];
+        const prevRaw = Array.isArray(ex.rawCaptures) ? ex.rawCaptures : [];
+        if (mergeMode) {
+          // 同一天多次「记一笔」追加：绝不覆盖当天早些时候记下的内容
+          const seenText = new Set(prevDone.map((x) => String(x?.text ?? '').trim()).filter(Boolean));
+          const appendedDone = finalDone.filter((x) => {
+            const t = String(x?.text ?? '').trim();
+            if (!t) return false;
+            return !seenText.has(t);
+          });
+          finalDone = [...prevDone, ...appendedDone];
+
+          const prevSpark = String(ex.sparkNote ?? '');
+          finalSpark = prevSpark ? prevSpark + '\n' + finalSpark : finalSpark;
+
+          finalRelays = [...prevRelays, ...finalRelays];
+          finalRawCaptures = [...prevRaw];
+          existingHeadline = existingHeadline || ex.headline || '';
+        } else {
+          // mergeMode === false：以传入值为准完整保存
+          existingHeadline = existingHeadline || ex.headline || '';
+          if (rawCapture) finalRawCaptures = [rawCapture];
+        }
+      }
+
+      const now = Date.now();
+      if (rawCapture) {
+        finalRawCaptures = finalRawCaptures.filter((x) => x !== rawCapture);
+        finalRawCaptures.push(rawCapture);
+      }
+
+      const distinctDone = [];
+      const doneSeen = new Set();
+      for (const x of finalDone) {
+        const t = String(x?.text ?? '').trim();
+        const key = t || JSON.stringify(x);
+        if (!key || doneSeen.has(key)) continue;
+        doneSeen.add(key);
+        distinctDone.push(x);
+      }
+      finalDone = distinctDone;
+
+      let finalHeadline = String(existingHeadline ?? '').trim();
+      if (!finalHeadline) {
+        const firstDone = finalDone.find((x) => String(x?.text ?? '').trim());
+        const firstRelay = finalRelays.find((x) => String(x?.text ?? '').trim());
+        const firstText = String((firstDone?.text ?? firstRelay?.text) ?? '').trim();
+        finalHeadline = firstText
+          ? `推进 ${finalDone.length} 项 · 明日接力已就绪`
+          : `今日小结 ${targetDate}`;
+      }
+
+      const fields = {
+        '周期标识': periodKey,
+        '起始日期': targetDate,
+        '结束日期': targetDate,
+        '阶段进化定调': finalHeadline.slice(0, 60),
+        '完整复盘结构化数据': JSON.stringify({
+          kind: 'daily_v1',
+          dateKey: targetDate,
+          headline: finalHeadline,
+          doneItems: finalDone,
+          sparkNote: finalSpark,
+          rawCaptures: finalRawCaptures,
+          updatedAt: now,
+        }),
+        '下期追踪锚点': JSON.stringify({ nextRelays: finalRelays }),
+        '我的当期手记批注': finalSpark,
+      };
+
+      if (existing) {
+        await feishuJson(`${tblUrl(TBL_REVIEWS)}/records/${existing.record_id || existing.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields }),
+        });
+      } else {
+        await feishuJson(`${tblUrl(TBL_REVIEWS)}/records`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields }),
+        });
+      }
+      return normalizeDailyLog({ fields, record_id: existing ? (existing.record_id || existing.id) : undefined });
+    }
+
     // ================= ROUTES =================
 
     // 1. GET /api/bootstrap — load all 4 spaces in parallel (slim payload)
@@ -963,7 +1180,13 @@ export async function handleApiRequest(request, env, ctx) {
         corpus: slimCorpus,
         ideas: rawIdeas.map(normalizeIdea).filter((x) => x.raw.length > 0),
         reflections: rawReflections.map(normalizeReflection).filter((x) => x.raw.length > 0),
+        dailies: rawReviews
+          .filter(isDailyReviewRecord)
+          .map(normalizeDailyLog)
+          .filter((x) => x.dateKey.length > 0)
+          .sort((a, b) => b.dateKey.localeCompare(a.dateKey)),
         reviews: rawReviews
+          .filter((r) => !isDailyReviewRecord(r))
           .map(normalizeReview)
           .filter((x) => x.periodKey.length > 0)
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)),
@@ -979,14 +1202,110 @@ export async function handleApiRequest(request, env, ctx) {
 
     // 2. POST /api/capture — Unified Quick Capture (Text + Audio + Photo/Screenshot Vision!)
     //    body.async === true  ➔ respond 202 instantly (~0.3s), run AI routing + Feishu insert in background (ctx.waitUntil)
+    async function captureToDaily({ raw, context }) {
+      const ideasList = (await listAllRecords(TBL_IDEAS).catch(() => []))
+        .map(normalizeIdea)
+        .map((it) => ({ id: it.id, title: it.title, status: it.status }));
+
+      let parsed = null;
+      try {
+        parsed = await callDeepSeek(
+          PROMPTS.dailyParse,
+          `用户今日小结原文：${raw || ''}\n\n用户现有闪念/灵感列表 (id + title)：\n${JSON.stringify(ideasList)}`,
+          true
+        );
+      } catch (_) {
+        parsed = null;
+      }
+
+      // 兜底：AI 失败时把 raw 作为一条 doneItem 保存，绝不丢数据
+      if (!parsed || typeof parsed !== 'object') {
+        parsed = {
+          headline: '',
+          doneItems: [{ id: 'd_' + Date.now(), text: String(raw || '').trim() }],
+          sparkNote: '',
+          nextRelays: [],
+        };
+      }
+
+      const validIdeaIds = new Set(ideasList.map((x) => x.id));
+      const tmpDone = Array.isArray(parsed.doneItems) ? parsed.doneItems : [];
+      const tmpRelays = Array.isArray(parsed.nextRelays) ? parsed.nextRelays : [];
+
+      const doneItems = tmpDone.map((x) => {
+        if (!x || typeof x !== 'object') return { id: 'd_' + Date.now().toString(36), text: String(x ?? '').trim() };
+        const ideaId = validIdeaIds.has(x.ideaId) ? x.ideaId : '';
+        return {
+          id: x.id || 'd_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          text: String(x.text ?? '').trim(),
+          ideaId,
+          ideaTitle: ideaId ? String(x.ideaTitle ?? '').trim() : '',
+          nodeKind: ['progress', 'thought', 'milestone'].includes(x.nodeKind) ? x.nodeKind : 'progress',
+          ts: Date.now(),
+        };
+      }).filter((x) => x.text);
+
+      const nextRelays = tmpRelays.map((x) => {
+        if (!x || typeof x !== 'object') return { id: 'r_' + Date.now().toString(36), text: String(x ?? '').trim() };
+        const ideaId = validIdeaIds.has(x.ideaId) ? x.ideaId : '';
+        return {
+          id: x.id || 'r_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          text: String(x.text ?? '').trim(),
+          ideaId,
+          ideaTitle: ideaId ? String(x.ideaTitle ?? '').trim() : '',
+          done: false,
+          ts: Date.now(),
+        };
+      }).filter((x) => x.text);
+
+      const savedDaily = await upsertDailyRecord({
+        dateKey: todayUtc8Str(),
+        headline: String(parsed.headline ?? ''),
+        doneItems,
+        sparkNote: String(parsed.sparkNote ?? ''),
+        nextRelays,
+        rawCapture: String(raw || '').trim(),
+        mergeMode: true,
+      });
+
+      const updatedIdeas = [];
+      for (const item of doneItems) {
+        if (!item.ideaId) continue;
+        try {
+          const updated = await appendNodesToIdea(
+            item.ideaId,
+            [{
+              id: `daily_${savedDaily.dateKey}_${item.id}`,
+              kind: 'daily_relay',
+              branch: item.nodeKind === 'thought' ? 'mind' : 'action',
+              title: item.ideaTitle || '',
+              content: item.text,
+              statusTo: '',
+              dailyDate: savedDaily.dateKey,
+              at: savedDaily.dateKey.slice(5),
+              ts: Date.now(),
+            }],
+            ''
+          );
+          updatedIdeas.push(updated);
+        } catch (_) {}
+      }
+
+      return { category: 'daily', item: savedDaily, updatedIdeas };
+    }
+
     async function processCapture({ mode, raw, context, fileTokens, imageDataUrl, forceModule }) {
       // 确定性语料直通：无图片 + auto 模式下，若命中英语学习语料特征，直接走 corpus 通道，
       // 跳过 autoRouter，杜绝偶发 AI 误判为 idea。
       if (!imageDataUrl && mode === 'auto' && isObviousCorpusInput(raw, context)) {
         mode = 'corpus';
       }
+      // 确定性日结直通：无图片 + auto 模式下，若命中今日小结/复盘特征，直接走 daily 通道
+      if (!imageDataUrl && mode === 'auto' && isObviousDailyInput(raw, context)) {
+        mode = 'daily';
+      }
 
-      // Multimodal fast-path when an image is uploaded (works for auto, corpus, idea, or reflection!)
+      // Multimodal fast-path when an image is uploaded (works for auto, corpus, idea, reflection, or daily!)
       if (imageDataUrl || mode === 'auto') {
         const lockHint =
           mode !== 'auto'
@@ -998,11 +1317,14 @@ export async function handleApiRequest(request, env, ctx) {
           true,
           imageDataUrl || ''
         );
-        const fallbackCat = isObviousCorpusInput(raw, context) ? 'corpus' : 'idea';
-        const detected = mode !== 'auto' ? mode : (['corpus', 'idea', 'reflection'].includes(routed?.category) ? routed.category : fallbackCat);
+        const fallbackCat = isObviousCorpusInput(raw, context) ? 'corpus' : (isObviousDailyInput(raw, context) ? 'daily' : 'idea');
+        const detected = mode !== 'auto' ? mode : (['corpus', 'idea', 'reflection', 'daily'].includes(routed?.category) ? routed.category : fallbackCat);
         const finalRaw = String(routed?.extractedRaw || raw || '图片闪记').trim();
         if (forceModule && routed) routed.module = forceModule;
 
+        if (detected === 'daily') {
+          return captureToDaily({ raw: finalRaw, context });
+        }
         if (detected === 'corpus') {
           // 若 AI 路由未产出 analysis，回退调用 PROMPTS.corpus 补全完整四宫格 aiXml 再入库
           let aiXml = '';
@@ -1059,6 +1381,9 @@ export async function handleApiRequest(request, env, ctx) {
         const aiData = await callDeepSeek(PROMPTS.reflection, `当下感悟：${raw}\n当时心境：${context || '日常感悟'}`, true).catch(() => null);
         return { category: 'reflection', item: await insertReflectionRecord({ raw, context, fileTokens, aiData }) };
       }
+      if (mode === 'daily') {
+        return captureToDaily({ raw, context });
+      }
       throw new Error('未知记录类型');
     }
 
@@ -1081,6 +1406,20 @@ export async function handleApiRequest(request, env, ctx) {
           raw: raw || '图片闪记（待查看附件原图）',
           context,
           fileTokens,
+        });
+      }
+      if (mode === 'daily') {
+        return captureToDaily({ raw: raw || '图片闪记（待查看附件原图）', context }).catch(() => {
+          // 兜底再兜底：AI 全挂时把原文作为一条日结 doneItem 落库
+          return upsertDailyRecord({
+            dateKey: todayUtc8Str(),
+            headline: '',
+            doneItems: [{ id: 'd_' + Date.now(), text: String(raw || '').trim() }],
+            sparkNote: '',
+            nextRelays: [],
+            rawCapture: String(raw || '').trim(),
+            mergeMode: true,
+          }).then((d) => ({ category: 'daily', item: d, updatedIdeas: [] }));
         });
       }
       return insertIdeaRecord({
@@ -1107,7 +1446,7 @@ export async function handleApiRequest(request, env, ctx) {
       if (!raw && !imageDataUrl) {
         return jsonResp(400, { ok: false, message: '请输入文字或上传一张图片' });
       }
-      if (!['auto', 'corpus', 'idea', 'reflection'].includes(mode)) {
+      if (!['auto', 'corpus', 'idea', 'reflection', 'daily'].includes(mode)) {
         return jsonResp(400, { ok: false, message: '未知记录类型' });
       }
 
@@ -1120,7 +1459,231 @@ export async function handleApiRequest(request, env, ctx) {
       }
 
       const result = await processCapture(payload);
-      return jsonResp(200, { ok: true, category: result.category, item: result.item, card: result.category === 'corpus' ? result.item : undefined });
+      return jsonResp(200, { ok: true, category: result.category, item: result.item, updatedIdeas: result.updatedIdeas || undefined, card: result.category === 'corpus' ? result.item : undefined });
+    }
+
+    // 2.1 POST /api/daily/save — 今日小结工作台完整编辑保存 + 同步生长 Idea 轨迹节点
+    if (request.method === 'POST' && pathname === '/api/daily/save') {
+      const body = await request.json();
+      const targetDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.dateKey || '').trim()) ? String(body.dateKey).trim() : todayUtc8Str();
+
+      // 若传入 resolvePrevRelay，标记上一日结中对应接力项为已完成
+      if (body.resolvePrevRelay && body.resolvePrevRelay.prevDateKey && body.resolvePrevRelay.relayId) {
+        const prevKey = 'DAILY-' + String(body.resolvePrevRelay.prevDateKey).trim();
+        const prevList = await listAllRecords(TBL_REVIEWS).catch(() => []);
+        const prevRec = prevList.find((r) => extractText((r.fields || {})['周期标识']) === prevKey);
+        if (prevRec) {
+          const prevDaily = normalizeDailyLog(prevRec);
+          const prevRelays = Array.isArray(prevDaily.nextRelays) ? prevDaily.nextRelays : [];
+          let changed = false;
+          const nextRelays = prevRelays.map((r) => {
+            if (r && r.id === body.resolvePrevRelay.relayId) {
+              changed = true;
+              return { ...r, done: true, doneDate: targetDate };
+            }
+            return r;
+          });
+          if (changed) {
+            const prevFields = {
+              '下期追踪锚点': JSON.stringify({ nextRelays }),
+              '生成时间': Date.now(),
+            };
+            await feishuJson(`${tblUrl(TBL_REVIEWS)}/records/${prevRec.record_id || prevRec.id}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ fields: prevFields }),
+            });
+          }
+        }
+      }
+
+      const doneItems = Array.isArray(body.doneItems) ? body.doneItems : [];
+      const nextRelays = Array.isArray(body.nextRelays) ? body.nextRelays : [];
+
+      const savedDaily = await upsertDailyRecord({
+        dateKey: targetDate,
+        headline: String(body.headline ?? ''),
+        doneItems,
+        sparkNote: String(body.sparkNote ?? ''),
+        nextRelays,
+        rawCapture: '',
+        mergeMode: false,
+      });
+
+      const updatedIdeas = [];
+      // 显式传入的 syncIdeaNodes 优先
+      const extraNodes = Array.isArray(body.syncIdeaNodes) ? body.syncIdeaNodes : [];
+      const byIdea = {};
+      for (const n of extraNodes) {
+        if (!n || !n.ideaId) continue;
+        (byIdea[n.ideaId] = byIdea[n.ideaId] || []).push(n);
+      }
+      // 自动从带 ideaId 的 doneItems 生成 daily_relay 节点（稳定 ID）
+      for (const item of doneItems) {
+        if (!item || !item.ideaId) continue;
+        const node = {
+          id: `daily_${targetDate}_${item.id || 'd_' + Date.now().toString(36)}`,
+          kind: 'daily_relay',
+          branch: item.nodeKind === 'thought' ? 'mind' : 'action',
+          title: item.ideaTitle || '',
+          content: String(item.text ?? '').trim(),
+          statusTo: '',
+          dailyDate: targetDate,
+          at: targetDate.slice(5),
+          ts: Date.now(),
+        };
+        (byIdea[item.ideaId] = byIdea[item.ideaId] || []).push(node);
+      }
+      for (const ideaId of Object.keys(byIdea)) {
+        try {
+          const updated = await appendNodesToIdea(ideaId, byIdea[ideaId], '');
+          updatedIdeas.push(updated);
+        } catch (_) {}
+      }
+
+      return jsonResp(200, { ok: true, daily: savedDaily, updatedIdeas });
+    }
+
+    // 2.2 POST /api/daily/parse — 一段话 AI 拆解填入今日小结
+    if (request.method === 'POST' && pathname === '/api/daily/parse') {
+      const body = await request.json();
+      const raw = String(body.raw || '').trim();
+      if (!raw) return jsonResp(400, { ok: false, message: '请输入待拆解的日结原文' });
+
+      const ideasList = (await listAllRecords(TBL_IDEAS).catch(() => []))
+        .map(normalizeIdea)
+        .map((it) => ({ id: it.id, title: it.title, track: it.track, status: it.status }));
+
+      const parsed = await callDeepSeek(
+        PROMPTS.dailyParse,
+        `用户今日小结原文：${raw}\n\n用户现有闪念/灵感列表 (id + title)：\n${JSON.stringify(ideasList)}`,
+        true
+      );
+
+      const validIdeaIds = new Set(ideasList.map((x) => x.id));
+      const cleanItems = (arr) =>
+        (Array.isArray(arr) ? arr : []).map((x) => {
+          if (!x || typeof x !== 'object') return { text: String(x ?? '').trim(), ideaId: '', ideaTitle: '', nodeKind: 'progress' };
+          const ideaId = validIdeaIds.has(x.ideaId) ? x.ideaId : '';
+          const o = {
+            text: String(x.text ?? '').trim(),
+            ideaId,
+            ideaTitle: ideaId ? String(x.ideaTitle ?? '').trim() : '',
+          };
+          if (o.nodeKind === undefined && x.nodeKind) o.nodeKind = x.nodeKind;
+          return o;
+        });
+      const out = {
+        headline: String(parsed?.headline ?? ''),
+        doneItems: cleanItems(parsed?.doneItems),
+        sparkNote: String(parsed?.sparkNote ?? ''),
+        nextRelays: cleanItems(parsed?.nextRelays),
+      };
+      return jsonResp(200, { ok: true, parsed: out });
+    }
+
+    // 2.3 POST /api/ideas/:id/node — 灵感生长树/延伸轨道节点增删改 + 可选反向同步今日小结
+    const ideaNodeMatch = pathname.match(/^\/api\/ideas\/([a-zA-Z0-9_-]+)\/node$/);
+    if (request.method === 'POST' && ideaNodeMatch) {
+      const ideaId = ideaNodeMatch[1];
+      const body = await request.json();
+      const action = String(body.action || 'add').trim();
+      const node = body.node || {};
+
+      const existingData = await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`);
+      const existingIdea = normalizeIdea(existingData.record);
+      const curHist = Array.isArray(existingIdea.stageHistory) ? existingIdea.stageHistory.slice() : [];
+      const statusTo = String(body.statusTo || '').trim();
+
+      let updatedIdea = existingIdea;
+      let updatedDaily = null;
+
+      if (action === 'add') {
+        const newNode = {
+          id: node.id || 'nd_' + Date.now().toString(36),
+          kind: node.kind || 'thought',
+          branch: node.branch || (['thought', 'pivot'].includes(node.kind) ? 'mind' : 'action'),
+          title: String(node.title || '').trim(),
+          content: String(node.content || '').trim(),
+          statusTo: statusTo || '',
+          dailyDate: body.alsoLogDaily ? todayUtc8Str() : (node.dailyDate || ''),
+          at: fmtMmDd(Date.now()),
+          ts: Date.now(),
+        };
+        curHist.push(newNode);
+        const nf = {
+          '状态流转轨迹': JSON.stringify(curHist),
+          '最后推进时间': Date.now(),
+        };
+        if (statusTo && statusTo !== existingIdea.status) {
+          nf['推进状态'] = statusTo;
+        }
+        await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: nf }),
+        });
+        updatedIdea = normalizeIdea((await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`)).record);
+
+        if (body.alsoLogDaily === true) {
+          const isNext = Boolean(node.isNextRelay);
+          if (isNext) {
+            updatedDaily = await upsertDailyRecord({
+              dateKey: todayUtc8Str(),
+              headline: '',
+              doneItems: [],
+              sparkNote: '',
+              nextRelays: [{ id: 'r_' + Date.now().toString(36), text: newNode.content, ideaId, ideaTitle: existingIdea.title, done: false, ts: Date.now() }],
+              rawCapture: '',
+              mergeMode: true,
+            });
+          } else {
+            updatedDaily = await upsertDailyRecord({
+              dateKey: todayUtc8Str(),
+              headline: '',
+              doneItems: [{ id: 'd_' + Date.now().toString(36), text: newNode.content, ideaId, ideaTitle: existingIdea.title, nodeKind: newNode.kind === 'thought' ? 'thought' : 'progress', ts: Date.now() }],
+              sparkNote: '',
+              nextRelays: [],
+              rawCapture: '',
+              mergeMode: true,
+            });
+          }
+        }
+      } else if (action === 'edit') {
+        const targetId = node.id || body.nodeId;
+        const idx = curHist.findIndex((n) => n && n.id === targetId);
+        if (idx >= 0) {
+          const old = curHist[idx];
+          const merged = { ...old };
+          if (node.title !== undefined) merged.title = String(node.title || '').trim();
+          if (node.content !== undefined) merged.content = String(node.content || '').trim();
+          if (node.kind !== undefined) merged.kind = node.kind;
+          if (node.branch !== undefined) merged.branch = node.branch;
+          merged.ts = Date.now();
+          curHist[idx] = merged;
+        }
+        const nf = { '状态流转轨迹': JSON.stringify(curHist), '最后推进时间': Date.now() };
+        if (statusTo && statusTo !== existingIdea.status) nf['推进状态'] = statusTo;
+        await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: nf }),
+        });
+        updatedIdea = normalizeIdea((await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`)).record);
+      } else if (action === 'delete') {
+        const targetId = body.nodeId;
+        const nextHist = curHist.filter((n) => !(n && n.id === targetId));
+        await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { '状态流转轨迹': JSON.stringify(nextHist), '最后推进时间': Date.now() } }),
+        });
+        updatedIdea = normalizeIdea((await feishuJson(`${tblUrl(TBL_IDEAS)}/records/${ideaId}`)).record);
+      } else {
+        return jsonResp(400, { ok: false, message: '未知节点操作 action（应为 add/edit/delete）' });
+      }
+
+      return jsonResp(200, { ok: true, item: updatedIdea, daily: updatedDaily || null });
     }
 
     // 2.5 GET /api/quota — Real-time AI Balance (multi-provider aware)
@@ -1665,7 +2228,13 @@ export async function handleApiRequest(request, env, ctx) {
       const allCorpus = rawCorpus.map(normalizeCorpus).filter((x) => x.raw.length > 0);
       const allIdeas = rawIdeas.map(normalizeIdea).filter((x) => x.raw.length > 0);
       const allReflections = rawReflections.map(normalizeReflection).filter((x) => x.raw.length > 0);
-      const allReviews = rawReviews.map(normalizeReview);
+      // 仅统计周期复盘记录，剔除 DAILY-* 日结，避免其干扰月度/季度/年度基线查找
+      const allReviews = rawReviews.filter((r) => !isDailyReviewRecord(r)).map(normalizeReview);
+      // 提取落在当前周期窗口内的所有日结记录
+      const dailyLogs = rawReviews
+        .filter(isDailyReviewRecord)
+        .map(normalizeDailyLog)
+        .filter((d) => d.dateKey.length > 0);
 
       const inWin = (ts) => Number(ts) >= win.startMs && Number(ts) <= win.endMs;
 
@@ -1747,6 +2316,20 @@ export async function handleApiRequest(request, env, ctx) {
         })
         .join('\n');
 
+      const dailyLines = dailyLogs
+        .filter((d) => d.dateKey >= win.startStr && d.dateKey <= win.endStr)
+        .sort((a, b) => a.dateKey.localeCompare(b.dateKey))
+        .map((d) => {
+          const done = (Array.isArray(d.doneItems) ? d.doneItems : []).map((x) => x?.text || '').filter(Boolean).join('；');
+          const relay = (Array.isArray(d.nextRelays) ? d.nextRelays : []).map((x) => x?.text || '').filter(Boolean).join('；');
+          const parts = [`[${d.dateKey.slice(5)}] ${d.headline || '当日小结'}`];
+          if (done) parts.push(`完成：${done}`);
+          if (d.sparkNote) parts.push(`卡点/收获：${d.sparkNote}`);
+          if (relay) parts.push(`明日接力：${relay}`);
+          return parts.join('\n  ');
+        })
+        .join('\n');
+
       const userPayload = `【复盘任务元数据】
 - 当前复盘周期：${win.periodKey}（粒度：${win.periodTypeCn}，${win.startStr} 至 ${win.endStr}）
 - 对照基线周期：${prevReview ? prevReview.periodKey : '无上期存档（首次基线建档，请重点对比本期内的旧惯性与新突破）'}
@@ -1769,7 +2352,10 @@ ${prevReview?.carryover ? JSON.stringify(prevReview.carryover, null, 2) : '无�
 ${refLines || '（本期暂无随想记录）'}
 
 【四、 本期「技术与搞钱灵感库」记录与推进明细】
-${ideaLines || '（本期暂无灵感记录）'}`;
+${ideaLines || '（本期暂无灵感记录）'}
+
+【五、 本期「今日小结与断点接力」每日真实轨迹】
+${dailyLines || '（本期暂无今日小结记录）'}`;
 
       const report = await callDeepSeek(PROMPTS.periodicReview, userPayload, true);
 

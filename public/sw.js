@@ -1,4 +1,4 @@
-const CACHE = 'pb-shell-v4';
+const CACHE = 'pb-shell-v5';
 const PRECACHE = ['/', '/index.html', '/manifest.json', '/icon.svg', '/icon-light.svg'];
 
 self.addEventListener('install', (e) => {
